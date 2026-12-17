@@ -1910,14 +1910,15 @@
     {
       "id": 22,
       "region": 3,
-      "titulo": "Helado de tres bolas",
+      "titulo": "Bolas de helado",
       "minimo": 8,
       "ensena": "Hay un pedido combinado: los colores de los circulitos dicen cuánto de cada sabor. El matraz entra y sale de una medida en una.",
       "intro": [],
       "guia": [],
       "fin": {
-        "q": "miga",
-        "t": "¡Tres bolas y ninguna se cae!"
+        "q": "zappy",
+        "t": "Dulce, exacto y elegante.",
+        "voz": "fin_pool_10"
       },
       "ingenio": {
         "tipo": "vacia",

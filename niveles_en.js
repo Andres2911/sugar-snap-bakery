@@ -255,11 +255,11 @@
       }
     },
     22: {
-      "titulo": "Three-Scoop Ice Cream",
+      "titulo": "Ice Cream Scoops",
       "ensena": "There is a mixed order: the colors of the little circles show how much of each flavor. The flask takes and gives one measure at a time.",
       "intro": [],
       "guia": [],
-      "fin": "Three scoops and none of them fell!",
+      "fin": "Sweet, exact and elegant.",
       "ingenio": "Leave the third container on top empty",
       "nombres": {
         "T2": "The Matcha Tiramisu",

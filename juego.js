@@ -19,7 +19,7 @@
     L: { base: '#f7d93b', luz: '#fff3a3', sombra: '#b89a0c' },
     B: { base: '#3d7bf2', luz: '#9ec0ff', sombra: '#1f4fb0' }
   };
-  var RETRATO = { grumble: 'assets/grumble.png', miga: 'assets/miga.png', zippy: 'assets/zippy.png', zappy: 'assets/zappy.png' };
+  var RETRATO = { grumble: 'assets/grumble.webp', miga: 'assets/miga.webp', zippy: 'assets/zippy.webp', zappy: 'assets/zappy.webp' };
   // Posición de cada nivel sobre el mapa ilustrado (porcentaje del ancho/alto de la imagen)
   var NODOS = [[11.1, 88.1], [18.6, 79.5], [27.65, 75.1], [37.5, 76.2], [47.75, 75.7], [51.6, 62.7],
     [56.75, 50.8], [63.85, 46.3], [71.25, 48.1], [78.75, 51.25], [85.85, 47.9], [83.1, 39.2]];
@@ -719,7 +719,7 @@
         var pie = tiene ? '<span class="nombre">' + nombreDulce(p) + '</span>'
           : p[3] ? '<span class="nombre bloq">' + T('vit_nivel', { n: p[3] }) + '</span>'
           : '<button class="comprar' + (confirmar === p[0] ? ' confirmar' : '') + (prog.monedas < p[4] ? ' caro' : '') + '" data-id="' + p[0] + '">' + (confirmar === p[0] ? T('vit_confirmar', { p: p[4] }) : MONEDA_SVG + p[4]) + '</button>';
-        return '<div class="estante ' + rz + (tiene ? ' tiene' : '') + '" data-id="' + p[0] + '"><img src="assets/vitrina/' + p[0] + '.png" alt="' + (tiene ? nombreDulce(p) : '') + '" loading="lazy">' +
+        return '<div class="estante ' + rz + (tiene ? ' tiene' : '') + '" data-id="' + p[0] + '"><img src="assets/vitrina/' + p[0] + '.webp" alt="' + (tiene ? nombreDulce(p) : '') + '" loading="lazy">' +
           '<span class="rareza">' + T('rareza_' + rz) + '</span>' + pie + '</div>';
       }).join('');
       var mesas = TX.MESAS.map(function (x) {
@@ -761,7 +761,7 @@
         var est = e.target.closest('.estante.tiene');
         if (est) {
           var p = TX.VITRINA.filter(function (x) { return x[0] === est.getAttribute('data-id'); })[0];
-          lam.innerHTML = '<div class="lamina-in"><img src="assets/vitrina/lamina_' + p[0] + '.jpg" alt="' + nombreDulce(p) + '"><b>' + nombreDulce(p) + '</b><small>' + T('toca_seguir') + '</small></div>';
+          lam.innerHTML = '<div class="lamina-in"><img src="assets/vitrina/lamina_' + p[0] + '.webp" alt="' + nombreDulce(p) + '"><b>' + nombreDulce(p) + '</b><small>' + T('toca_seguir') + '</small></div>';
           lam.hidden = false; SON.toque();
         } else if (confirmar && !e.target.closest('.comprar')) { confirmar = null; dibujar(m); }
       });
@@ -814,7 +814,7 @@
     for (var k = hay; k < faltan; k++) {
       var espejo = k % 2 === 1, tono = TONO_PANEL[k] || ('hue-rotate(' + (k * 47 % 360) + 'deg)');
       var pn = document.createElement('div'); pn.className = 'panel-mapa p' + (k + 1);
-      pn.innerHTML = '<img class="capa mapa-gris" src="assets/mapa.jpg" alt="" draggable="false"><img class="capa mapa-color" src="assets/mapa.jpg" alt="" draggable="false"><i class="caramelo-deco" style="left:' + (espejo ? 16.75 : 83.25) + '%;top:30%"></i>';
+      pn.innerHTML = '<img class="capa mapa-gris" src="assets/mapa.webp" alt="" draggable="false"><img class="capa mapa-color" src="assets/mapa.webp" alt="" draggable="false"><i class="caramelo-deco" style="left:' + (espejo ? 16.75 : 83.25) + '%;top:30%"></i>';
       pn.querySelectorAll('img').forEach(function (im) {
         im.style.transform = espejo ? 'scaleX(-1)' : '';
         im.style.filter = tono + (im.classList.contains('mapa-gris') ? ' grayscale(.6)' : '');
@@ -851,7 +851,7 @@
       else col.style.opacity = 0;
     });
     pintarVidas();
-    $('b-mapa-seguir').textContent = actual ? T('jugar_nivel', { n: actual.id }) : T('reino_restaurado');
+    $('b-mapa-seguir').textContent = actual ? T('jugar_nivel', { n: actual.id }) : T('infinito');
     tituloMapa();
   }
   // Miga camina por el mapa hasta el nivel que toca
@@ -926,6 +926,8 @@
   // ───────────────────────── Análisis en segundo plano (pistas instantáneas) ─────────────────────────
   var trabajador = null, sinTrabajador = false, distancias = {};
   function analizarNivel(n) {
+    // El Obrador sin fin y el reto del día reutilizan números de nivel con tableros distintos: se analizan de nuevo
+    if (n.modo) delete distancias[n.id];
     if (n.id in distancias) { J.dist = distancias[n.id]; return; }
     var id = n.id;
     function respaldo() {
@@ -941,8 +943,12 @@
       if (!trabajador) {
         trabajador = new Worker('analisis.js');
         trabajador.onmessage = function (e) {
+          if (e.data.pista) { respuestaPista(e.data.pista, e.data.acc); return; }
           distancias[e.data.id] = e.data.completo ? e.data.dist : null;
-          if (J && J.n.id === e.data.id) { J.dist = distancias[e.data.id]; revisarCallejon(); }
+          if (J && J.n.id === e.data.id) {
+            J.dist = distancias[e.data.id]; revisarCallejon();
+            if (J.dist && J.esperandoPista) respuestaPista(J.esperandoPista, siguienteAccion());
+          }
         };
         trabajador.onerror = function (ev) { if (ev && ev.preventDefault) ev.preventDefault(); trabajador = null; respaldo(); };
       }
@@ -992,7 +998,7 @@
     var c = $('objetivos'); c.innerHTML = '';
     (J.n.objetivos || []).forEach(function (o) {
       var b = document.createElement('button'); b.className = 'ficha'; b.setAttribute('data-obj', o.id);
-      b.innerHTML = '<span class="ficha-img">' + (o.tipo === 'turbina' ? MOLINILLO_SVG : '<img src="assets/' + o.img + '.png" alt="">') + '</span>' +
+      b.innerHTML = '<span class="ficha-img">' + (o.tipo === 'turbina' ? MOLINILLO_SVG : '<img src="assets/' + o.img + '.webp" alt="">') + '</span>' +
         '<span class="ficha-num"></span><span class="ficha-mat" style="background:' + fondoSabores(o) + '">' + (o.pide ? '' : iconoMateria(o.materia, 11)) + '</span>';
       b.addEventListener('click', function () { SON.toque(); anillo(o.id, '#ffffff', false); explicaObjetivo(o); });
       c.appendChild(b);
@@ -1367,7 +1373,7 @@
     } else {
       var bota = el('g', { class: 'bota' }, gr);
       el('ellipse', { cx: o.x, cy: o.y + r * 0.92, rx: r * 0.9, ry: r * 0.22, fill: '#5a3324', opacity: 0.18 }, bota);
-      el('image', { class: 'img-dormida', href: 'assets/' + o.img + '.png', x: o.x - r, y: o.y - r, width: 2 * r, height: 2 * r }, bota);
+      el('image', { class: 'img-dormida', href: 'assets/' + o.img + '.webp', x: o.x - r, y: o.y - r, width: 2 * r, height: 2 * r }, bota);
     }
     var tur = o.tipo === 'turbina', ancho = o.necesita * 14;
     var x0 = tur ? o.x + r + 14 : o.x - ancho / 2 + 7, py = tur ? o.y - (o.necesita - 1) * 7 : o.y + r + 14;
@@ -2048,7 +2054,7 @@
       var titulo = T(motivo === 'callejon' ? 'pierde_t_callejon' : 'pierde_t_movs');
       var texto = T(motivo === 'callejon' ? 'pierde_callejon' : motivo === 'faltan' ? 'pierde_faltan' : 'pierde_movs', datos);
       var quedan = vidas();
-      abrirModal('<div class="derrota"><img src="assets/grumble.png" alt=""><div><small>' + T('pierde_sub') + '</small><h2>' + titulo + '</h2></div></div>' +
+      abrirModal('<div class="derrota"><img src="assets/grumble.webp" alt=""><div><small>' + T('pierde_sub') + '</small><h2>' + titulo + '</h2></div></div>' +
         '<p class="sub">' + texto + '</p>' +
         (J.n.libre ? '' : '<p class="vidas-derrota">' + CORAZON_SVG + T(quedan ? 'pierde_vida' : 'pierde_ultima', { n: quedan }) + '</p>') +
         '<div class="acciones"><button class="btn" id="b-d-reintentar">' + T('reintentar') + '</button></div>' +
@@ -2130,10 +2136,25 @@
       fill: '#fff6ea', stroke: '#5a3324', 'stroke-width': 2.2, 'stroke-linejoin': 'round' }, g);
   }
   function pista() {
-    if (!activo() || J.guia || J.ocupado) return;
+    if (!activo() || J.guia || J.ocupado || J.esperandoPista) return;
     $('b-pista').classList.remove('pulso');
     J.ultimaAccion = Date.now();
-    var acc = siguienteAccion();
+    if (!J.dist && trabajador && !sinTrabajador) {
+      // El análisis aún no ha llegado: la búsqueda se hace en segundo plano para no congelar la pantalla
+      var c = J.esperandoPista = M.clave(J.s);
+      $('b-pista').classList.add('pensando');
+      try { trabajador.postMessage({ pista: c, nivel: J.n, estado: J.s }); } catch (e) { respuestaPista(c, siguienteAccion()); return; }
+      setTimeout(function () { if (J && J.esperandoPista === c) respuestaPista(c, siguienteAccion()); }, 9000);
+      return;
+    }
+    darPista(siguienteAccion());
+  }
+  function respuestaPista(clave, acc) {
+    if (!J || J.esperandoPista !== clave) return;
+    J.esperandoPista = null; $('b-pista').classList.remove('pensando');
+    if (activo() && !J.guia && !J.ocupado && M.clave(J.s) === clave) darPista(acc);
+  }
+  function darPista(acc) {
     if (!acc) { if (!comprobarDerrota()) perder('callejon'); return; }
     var clave = M.clave(J.s);
     J.pistas++;
@@ -2323,7 +2344,7 @@
     var sello = function (si, letra, titulo, txt, i) {
       return '<div class="sello' + (si ? ' si' : '') + '" style="animation-delay:' + (i * 0.12) + 's"><span class="disco">' + (si ? '★' : letra) + '</span><b>' + titulo + '</b><small>' + txt + '</small></div>';
     };
-    var frag = n.jefe && n.region <= 4 ? '<div class="fragmento"><img src="assets/ic_tarta.png" alt=""></div><p class="sub"><b>' + T('v_fragmento') + '</b> ' + T('v_fragmento_sub', { n: fragmentos() }) + '</p>' : '';
+    var frag = n.jefe && n.region <= 4 ? '<div class="fragmento"><img src="assets/ic_tarta.webp" alt=""></div><p class="sub"><b>' + T('v_fragmento') + '</b> ' + T('v_fragmento_sub', { n: fragmentos() }) + '</p>' : '';
     var logros = logrosNuevos.length ? '<div class="v-logros"><b>' + T('v_logros') + '</b>' + logrosNuevos.map(function (l) { return '<span>' + IC.trofeo + ' ' + logroDatos(l).t + '</span>'; }).join('') + '</div>' : '';
     var totalP = puntosTotales(), rAct = rangoDe(totalP), rSig = RANGOS[rAct + 1];
     var bloquePuntos = '<div class="v-puntos"><svg class="estrella-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5L2.5 9.3l6.6-.8Z" fill="#ffd34d" stroke="#9a5e0c" stroke-width="1.8" stroke-linejoin="round"/></svg>' +
@@ -2337,7 +2358,7 @@
       sello(dom, '≤' + J.limite, T('s_dominio'), T('s_dominio_d', { n: J.limite }), 1) +
       sello(ing, '?', T('s_ingenio'), tx.ingenio || T('s_ingenio'), 2) + '</div>' +
       '<div class="v-premios"><div class="v-monedas" id="v-monedas">' + MONEDA_SVG + '<b>+<span id="v-cuenta">0</span></b><small>' + T('v_monedas') + '</small></div>' +
-      (dulce ? '<button class="v-dulce' + (dulceNuevo ? ' nuevo' : '') + '" id="v-dulce"><img src="assets/vitrina/' + dulce[0] + '.png" alt=""><span><small>' + T(dulceNuevo ? 'v_nuevo_dulce' : 'v_dulce') + '</small><b>' + nombreDulce(dulce) + '</b><em>' + T('v_ver_receta') + '</em></span></button>' : '') + '</div>' +
+      (dulce ? '<button class="v-dulce' + (dulceNuevo ? ' nuevo' : '') + '" id="v-dulce"><img src="assets/vitrina/' + dulce[0] + '.webp" alt=""><span><small>' + T(dulceNuevo ? 'v_nuevo_dulce' : 'v_dulce') + '</small><b>' + nombreDulce(dulce) + '</b><em>' + T('v_ver_receta') + '</em></span></button>' : '') + '</div>' +
       bloquePuntos + logros +
       '<div class="acciones"><button class="btn sec peq" id="b-v-repetir">' + T('v_repetir') + '</button><button class="btn sec peq" id="b-v-mapa">' + T('v_mapa') + '</button>' +
       (sig ? '<button class="btn peq" id="b-v-sig">' + (n.modo === 'infinito' ? T('v_siguiente_inf', { n: n.k + 1 }) : T('v_siguiente', { n: sig.id })) + '</button>' : '') + '</div>' +
@@ -2357,7 +2378,7 @@
         setTimeout(function () { cuenta.textContent = monedas; }, 1400);
       }, 1200);
       var vd = m.querySelector('#v-dulce'), lam = m.querySelector('#lamina');
-      if (vd) vd.addEventListener('click', function () { SON.toque(); lam.innerHTML = '<div class="lamina-in"><img src="assets/vitrina/lamina_' + dulce[0] + '.jpg" alt=""><b>' + nombreDulce(dulce) + '</b><small>' + T('toca_seguir') + '</small></div>'; lam.hidden = false; });
+      if (vd) vd.addEventListener('click', function () { SON.toque(); lam.innerHTML = '<div class="lamina-in"><img src="assets/vitrina/lamina_' + dulce[0] + '.webp" alt=""><b>' + nombreDulce(dulce) + '</b><small>' + T('toca_seguir') + '</small></div>'; lam.hidden = false; });
       lam.addEventListener('click', function () { lam.hidden = true; });
       m.querySelector('#b-v-repetir').addEventListener('click', function () { SON.toque(); cerrarModal(); cargarNivel(n.modo ? n : n.id); });
       m.querySelector('#b-v-mapa').addEventListener('click', function () { SON.toque(); cerrarModal(); abrirMapa(); });
@@ -2438,7 +2459,7 @@
   var IMG_MEZCLA = ['p21', 'p24', 'p25', 'p27', 'p13', 'p18', 'p17', 'p20', 'p11', 'p28'];
   // Viste un tablero recién creado: nombres de los dulces, textos en los dos idiomas, ambiente y reto de Ingenio
   function vestirModo(res, modo, k) {
-    var n = res.nivel, id = modo === 'infinito' ? 1000 + k : 5000, nombresEn = {}, aleat = semillaDe(id, k || 7);
+    var n = res.nivel, id = modo === 'infinito' ? 1000 + k : 5000 + (k || 0), nombresEn = {}, aleat = semillaDe(id, k || 7);
     var corto = function (m, en) { return TX.MATERIAS[en ? 'en' : 'es'][m][0].split(' ')[0]; };
     n.objetivos.forEach(function (o) {
       if (o.tipo === 'turbina') { o.nombre = 'El Molinillo de Merengue'; nombresEn[o.id] = 'The Meringue Pinwheel'; return; }
@@ -2468,7 +2489,7 @@
   }
   function tInfinito(k) { return k <= 61 ? 11 + k : 48 + (semillaDe(prog.infinito.sal, k) % 25); }
   function abrirPreparando() {
-    abrirModal('<div class="preparando"><img src="assets/grumble.png" alt=""><h2>' + T('preparando') + '</h2><p class="sub">' + T('preparando_sub') + '</p><i class="girando"></i></div>');
+    abrirModal('<div class="preparando"><img src="assets/grumble.webp" alt=""><h2>' + T('preparando') + '</h2><p class="sub">' + T('preparando_sub') + '</p><i class="girando"></i></div>');
   }
   function jugarInfinito() {
     if (!infinitoAbierto()) { toast('<span class="toast-ic">' + IC.candado + '</span><span><b>' + T('infinito_bloq') + '</b></span>'); return; }
@@ -2488,7 +2509,7 @@
     var d = hoy();
     if (prog.diario.hecho === d) { toast('<span class="toast-ic">' + IC.hecho + '</span><span><b>' + T('diario_hecho') + '</b><small>' + T('diario_vuelve') + '</small></span>'); return; }
     if (vidas() <= 0) { ventanaSinVidas(jugarDiario); return; }
-    if (prog.diario.nivel && prog.diario.fecha === d) { EN[5000] = prog.diario.nivelEn; cargarNivel(prog.diario.nivel); return; }
+    if (prog.diario.nivel && prog.diario.fecha === d) { EN[prog.diario.nivel.id] = prog.diario.nivelEn; cargarNivel(prog.diario.nivel); return; }
     var num = Number(d.replace(/-/g, ''));
     abrirPreparando();
     tableroDiario(function (res) {
@@ -2535,7 +2556,7 @@
   }, 15000);
   function avisoDescanso() {
     frase('descanso');
-    abrirModal('<div class="derrota"><img src="assets/grumble.png" alt=""><div><small>' + T('descanso_sub') + '</small><h2>' + T('descanso_t') + '</h2></div></div>' +
+    abrirModal('<div class="derrota"><img src="assets/grumble.webp" alt=""><div><small>' + T('descanso_sub') + '</small><h2>' + T('descanso_t') + '</h2></div></div>' +
       '<p class="sub">' + T('descanso') + '</p><div class="acciones"><button class="btn sec peq" id="b-desc-no">' + T('seguir_jugando') + '</button><button class="btn peq" id="b-desc-si">' + T('descanso_si') + '</button></div>', function (m) {
       m.querySelector('#b-desc-no').addEventListener('click', function () { SON.toque(); cerrarModal(); });
       m.querySelector('#b-desc-si').addEventListener('click', function () { SON.toque(); cerrarModal(); callarVoz(); pintarPortada(); mostrar('pantalla-portada', null, 'portada'); });
@@ -2572,7 +2593,7 @@
   $('b-mapa-volver').addEventListener('click', function () { SON.toque(); pintarPortada(); mostrar('pantalla-portada', null, 'portada'); });
   $('b-mapa-vitrina').addEventListener('click', function () { SON.toque(); ventanaVitrina(); });
   $('b-cofre').addEventListener('click', function () { SON.toque(); ventanaCofre(); });
-  $('b-mapa-seguir').addEventListener('click', function () { var s = siguienteNivel(); SON.toque(); if (s) cargarNivel(s.id); else ventanaVitrina(); });
+  $('b-mapa-seguir').addEventListener('click', function () { var s = siguienteNivel(); SON.toque(); if (s) cargarNivel(s.id); else jugarInfinito(); }); // con el mapa completo, lleva al Obrador sin fin
   $('b-nivel-volver').addEventListener('click', function () {
     SON.toque();
     if (partidaEmpezada()) { confirmarVida(T('salir_t'), T('salir_vida'), T('si_salir'), function () { gastarVida(); callarVoz(); abrirMapa(); }); return; }
