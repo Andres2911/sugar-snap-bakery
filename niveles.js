@@ -34,7 +34,7 @@
         { q: 'grumble', t: 'Esta dona está dormida. Los 3 circulitos de debajo dicen lo que pide: 3 medidas de Caramelo, la materia con la llama naranja.', foco: ['T1'], nota: 'objetivos' },
         { q: 'grumble', t: 'El caramelo está en el frasco de la izquierda, pero el tubo que llega a la dona sale del frasco de la derecha.', foco: ['A', 'B'] },
         { q: 'zippy', t: 'Arrastra el frasco de la izquierda hasta el de la derecha. También vale tocar uno y después el otro.', foco: ['A', 'B'], espera: { t: 'v', a: 'A', b: 'B' }, nota: 'trasvasar' },
-        { q: 'zippy', t: '¡Eso es! Ahora toca el botón rosa: es el grifo, y vacía el frasco por su tubo.', foco: ['gB'], espera: { t: 'g', g: 'gB' }, nota: 'grifo' }
+        { q: 'zippy', t: '¡Eso es! Ahora toca el grifo dorado: abre el paso y el caramelo baja por su tubo.', foco: ['gB'], espera: { t: 'g', g: 'gB' }, nota: 'grifo' }
       ],
       fin: { q: 'grumble', t: '¡Mira cómo brilla! Cada cosa que despiertas devuelve un trocito de magia al reino.' },
       ingenio: { tipo: 'sinPistas', txt: 'Resolver sin pistas' },
@@ -59,7 +59,7 @@
         { q: 'zippy', t: 'Mira este frasco: abajo del todo hay Menta (la gota turquesa) y encima hay Caramelo (la llama).', foco: ['B'] },
         { q: 'zappy', t: 'El grifo siempre saca lo que está ABAJO. Si lo abres ahora saldría la Menta, y la dona sólo quiere Caramelo.', foco: ['gB', 'T1'], nota: 'abajo' },
         { q: 'zappy', t: 'La rueda dorada es la válvula: su flecha elige por qué tubo sale. Tócala para que apunte hacia la Reserva.', foco: ['v-gB', 'D'], espera: { t: 'valv', g: 'gB', r: 1 }, nota: 'valvula' },
-        { q: 'zippy', t: '¡La flecha va a la Reserva! Ahora abre el grifo rosa para apartar la Menta.', foco: ['gB'], espera: { t: 'g', g: 'gB', r: 1 } },
+        { q: 'zippy', t: '¡La flecha va a la Reserva! Ahora abre el grifo para apartar la Menta.', foco: ['gB'], espera: { t: 'g', g: 'gB', r: 1 } },
         { q: 'zippy', t: 'La Menta está guardada y el Caramelo ha quedado abajo. Gira la válvula hacia la dona.', foco: ['v-gB', 'T1'], espera: { t: 'valv', g: 'gB', r: 0 } },
         { q: 'zappy', t: 'Último paso: abre el grifo.', foco: ['gB'], espera: { t: 'g', g: 'gB', r: 0 } }
       ],
@@ -149,7 +149,7 @@
       ],
       guia: [
         { q: 'grumble', t: 'Esto es un alambique: tiene fuego debajo. Dentro, 1 Caramelo + 1 Menta se convierten en 2 de Vapor.', foco: ['R'], nota: 'alambique' },
-        { q: 'zippy', t: 'El vapor sube y sale por la chimenea: el botón lila de arriba. El molinillo gira con él.', foco: ['cR', 'TV'], nota: 'chimenea' },
+        { q: 'zippy', t: 'El vapor sube y sale por la chimenea: el grifo de arriba. El molinillo gira con él.', foco: ['cR', 'TV'], nota: 'chimenea' },
         { q: 'zappy', t: 'La estrella rosa es una compuerta. Se abre cuando el molinillo vuelve a girar (mira la línea rosa).', foco: ['K'], nota: 'compuerta' }
       ],
       fin: { q: 'grumble', t: '¡Tu primera receta! Ya la tienes apuntada en el recetario.' },
@@ -176,7 +176,7 @@
       ],
       guia: [
         { q: 'grumble', t: 'El alambique tiene un sello de chocolate duro: tapa la boca y la chimenea.', foco: ['B'], nota: 'sello' },
-        { q: 'zippy', voz: 'mudo', t: 'Vierte Caramelo encima: su calor lo funde y el caramelo entra entero. ¡La Chispa está ahí justo para eso!', foco: ['K', 'B'] },
+        { q: 'zippy', t: 'Vierte Caramelo encima: su calor lo funde y el caramelo entra entero. ¡La Chispa está ahí justo para eso!', foco: ['K', 'B'] },
         { q: 'zappy', t: 'El horno necesita el puente de la báscula y la compuerta del molinillo. Usa todo lo aprendido.', foco: ['P', 'Q'] }
       ],
       fin: { q: 'grumble', t: '¡El horno arde otra vez! Aquí dentro estaba el primer Fragmento del Corazón.' },

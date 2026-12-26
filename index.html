@@ -422,8 +422,6 @@ img { max-width: 100%; }
 .grifo .perilla { transition: transform .15s; transform-box: fill-box; transform-origin: center; }
 .grifo:active .perilla { transform: scale(.85); }
 .tubo-inactivo { opacity: .78; filter: saturate(.3) brightness(1.04); }
-.objetivo .img-dormida { filter: grayscale(1) brightness(1.12) contrast(.75); opacity: .85; transition: filter 1s, opacity 1s; }
-.objetivo.vivo .img-dormida { opacity: 1; filter: none; }
 .objetivo.vivo .halo { opacity: 1; }
 .halo { opacity: 0; transition: opacity 1s; }
 .objetivo.vivo .giro { animation: gira 2.4s linear infinite; transform-box: fill-box; transform-origin: center; }
@@ -1034,29 +1032,26 @@ img { max-width: 100%; }
 .nombre-pieza { fill: #fff; stroke: #1b0745; stroke-width: 3.5px; paint-order: stroke fill; }
 .rotulo { font-size: 11px; fill: #fff; stroke: #1b0745; stroke-width: 4px; }
 .t-borde { stroke: #1b0745; } .t-cuerpo { stroke: #efe4ff; } .t-cuerpo.cristal { stroke: #a5f3ff; } .t-cuerpo.vapor { stroke: #fff; } .canal { stroke: #b79fe6; transition: stroke .25s; } .t-luz { stroke-opacity: .9; }
-.tubo.lista .canal { stroke: color-mix(in srgb, var(--fl) 45%, #fff); }
+.tubo.lista .canal { stroke: var(--fl); stroke-opacity: .55; }
 .sentido path { fill: none; stroke: #fff; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; opacity: .5; }
 .tubo.lista .sentido path { stroke: var(--fs); stroke-width: 3; opacity: 1; animation: corre 1.1s linear infinite; }
 @keyframes corre { 0%, 100% { opacity: .22; } 40% { opacity: 1; } }
 .tubo-inactivo { opacity: 1; filter: none; }
 .tubo-inactivo .t-cuerpo { stroke: #6a57a0; } .tubo-inactivo .canal { stroke: #3a2769; } .tubo-inactivo .t-luz { stroke-opacity: .18; } .tubo-inactivo .sentido { display: none; }
-.tubo-inactivo > rect, .tubo-inactivo > g, .tubo-inactivo > path[fill^="url"] { filter: grayscale(.7) brightness(.62); }
-.tubo-toque:hover ~ * { filter: brightness(1.1); }
+.tubo-inactivo > rect, .tubo-inactivo > g, .tubo-inactivo > path[fill^="url"] { opacity: .42; }
 .ruta-pista .canal, .tubo.lista.ruta-pista .canal { stroke: #ffe14a; }
 .cuanto { font-family: var(--f-display); font-size: 15px; fill: #fff; stroke: #1b0745; stroke-width: 3.6px; paint-order: stroke fill; }
 .aura { fill: none; stroke: #fff; stroke-width: 2.5; opacity: 0; transform-box: fill-box; transform-origin: center; }
 .grifo.lista .aura { animation: aura 2.2s ease-out infinite; }
 @keyframes aura { 0% { transform: scale(.8); opacity: .8; } 60%, 100% { transform: scale(1.5); opacity: 0; } }
-.grifo:not(.lista) .petalos { filter: grayscale(.75) brightness(.8); }
-.grifo .petalos { transition: transform .6s cubic-bezier(.3, 1.4, .5, 1), filter .25s; }
+.grifo:not(.lista) .petalos circle { fill: #8f86a6; } .grifo:not(.lista) .petalos path + path { stroke: #a79dbd; }
+.grifo .petalos { transition: transform .6s cubic-bezier(.3, 1.4, .5, 1); }
 .grifo:active .petalos { transform: rotate(35deg); } .grifo.abriendo .petalos { transform: rotate(270deg); }
 .domo { transition: fill .25s; } .grifo:active .perilla, .valvula:active .cuerpo-valv { transform: scale(.88); }
 .cuerpo-valv { transition: transform .12s; transform-box: fill-box; transform-origin: center; }
 .rotor { transition: transform .42s cubic-bezier(.3, 1.7, .5, 1); }
 .tapon-in { transform: scale(0); transition: transform .3s cubic-bezier(.3, 1.7, .5, 1); } .tapon.puesto .tapon-in { transform: scale(1); }
 .objetivo { cursor: pointer; }
-.objetivo .img-dormida { filter: grayscale(var(--gris, .8)) brightness(.96); opacity: 1; }
-.objetivo.vivo .img-dormida { filter: saturate(1.15); }
 @media (max-height: 700px) { .mostrador .bicho { height: calc(100% - 42px); } }
 @media (orientation: landscape) and (min-aspect-ratio: 5/4) { .escenario { background: #4a1fa8; } }
 </style>

@@ -999,7 +999,7 @@
     hablar(primera && n.id > 3 ? TN(n).intro : []).then(function () {
       if (!J || J.n !== n) return;
       if (n.guia && n.guia.length && !prog.guias[id]) iniciarGuia();
-      else if (J.prisa && !prog.notas.prisa) { prog.notas.prisa = Date.now(); guardar(); avisar(T('prisa_d'), 'zippy', 6000); }
+      else if (J.prisa && !prog.notas.prisa) { prog.notas.prisa = Date.now(); guardar(); avisar(T('prisa_d'), 'zippy', 6000); frase('prisa', true); }
       else if (primera && !$('consejo').offsetHeight) avisar(TN(n).ensena, 'grumble', 5000);
     });
   }
@@ -1424,22 +1424,36 @@
     for (var c = 0; c < 4; c++) el('circle', { class: 'chispa-fuego', cx: -14 + c * 9, cy: -6, r: 1.4 + (c % 2) * 0.6, fill: c % 2 ? '#fff1a8' : '#ffb52e', style: 'animation-delay:-' + (c * 0.37).toFixed(2) + 's' }, fz);
   }
 
+  // Devuelve (o quita) el color a un dulce: sube de abajo arriba, como si se llenara
+  function colorear(ro, vivo, animado) {
+    if (ro.aspas) ro.aspas.forEach(function (a, k) { a.setAttribute('fill', vivo ? (k % 2 ? '#fff6ea' : '#ff2e7e') : (k % 2 ? '#6d6484' : '#3a3150')); });
+    if (!ro.corte) return;
+    var pon = function (p) { ro.corte.setAttribute('height', ro.alto * p); ro.corte.setAttribute('y', ro.y0 - ro.alto * p); };
+    var turno = ro.turno = (ro.turno || 0) + 1;
+    if (!vivo || !animado || reducido) { pon(vivo ? 1 : 0); return; }
+    var t0 = performance.now();
+    (function paso() { if (ro.turno !== turno) return; var p = Math.min(1, (performance.now() - t0) / 750); pon(1 - Math.pow(1 - p, 2)); if (p < 1) requestAnimationFrame(paso); })();
+    setTimeout(function () { if (ro.turno === turno) pon(1); }, 900); // por si la pestaña no pinta
+  }
   function construirObjetivo(o) {
     var r = radio(o);
     var gr = el('g', { class: 'objetivo', 'data-id': o.id, tabindex: 0, role: 'button' }, capas.objetivos);
     el('circle', { class: 'halo', cx: o.x, cy: o.y, r: r * 1.55, fill: 'url(#halo)' }, gr);
     if (o.tipo === 'turbina') {
       el('rect', { x: o.x - 3, y: o.y, width: 6, height: r, fill: '#e3a83b', stroke: '#2a0f52', 'stroke-width': 2 }, gr);
-      var aspa = el('g', { class: 'giro img-dormida' }, gr);
+      var aspa = el('g', { class: 'giro' }, gr), aspas = [];
       for (var k = 0; k < 4; k++) {
-        el('path', { d: 'M' + o.x + ',' + o.y + ' Q' + (o.x + r * 0.15) + ',' + (o.y - r * 0.95) + ' ' + (o.x + r * 0.85) + ',' + (o.y - r * 0.75) + ' Q' + (o.x + r * 0.55) + ',' + (o.y - r * 0.2) + ' ' + o.x + ',' + o.y + 'Z',
+        aspas[k] = el('path', { d: 'M' + o.x + ',' + o.y + ' Q' + (o.x + r * 0.15) + ',' + (o.y - r * 0.95) + ' ' + (o.x + r * 0.85) + ',' + (o.y - r * 0.75) + ' Q' + (o.x + r * 0.55) + ',' + (o.y - r * 0.2) + ' ' + o.x + ',' + o.y + 'Z',
           fill: k % 2 ? '#fff6ea' : '#ff2e7e', stroke: '#2a0f52', 'stroke-width': 2.2, 'stroke-linejoin': 'round', transform: 'rotate(' + (k * 90) + ' ' + o.x + ' ' + o.y + ')' }, aspa);
       }
       el('circle', { cx: o.x, cy: o.y, r: 6, fill: '#ffd877', stroke: '#2a0f52', 'stroke-width': 2 }, aspa);
     } else {
       var bota = el('g', { class: 'bota' }, gr);
       el('ellipse', { cx: o.x, cy: o.y + r * 0.92, rx: r * 0.9, ry: r * 0.22, fill: '#2a0f52', opacity: 0.18 }, bota);
-      el('image', { class: 'img-dormida', href: 'assets/' + o.img + '.webp', x: o.x - r, y: o.y - r, width: 2 * r, height: 2 * r }, bota);
+      // Dormido = imagen propia sin color; encima, la de color recortada: sólo se descubre al completar el pedido
+      el('image', { href: 'assets/dormido/' + o.img + '.webp', x: o.x - r, y: o.y - r, width: 2 * r, height: 2 * r }, bota);
+      var rid = 'color-' + o.id, corte = el('rect', { x: o.x - r - 2, y: o.y + r + 2, width: 2 * r + 4, height: 0 }, el('clipPath', { id: rid }, bota));
+      el('image', { href: 'assets/' + o.img + '.webp', x: o.x - r, y: o.y - r, width: 2 * r, height: 2 * r, 'clip-path': 'url(#' + rid + ')' }, bota);
     }
     var tur = o.tipo === 'turbina', ancho = o.necesita * 14;
     var x0 = tur ? o.x + r + 14 : o.x - ancho / 2 + 7, py = tur ? o.y - (o.necesita - 1) * 7 : o.y + r + 14;
@@ -1462,7 +1476,7 @@
     var di = function () { if (activo()) brinco(gr, false); vibrar(8); explicaObjetivo(o); };
     gr.addEventListener('click', di);
     gr.addEventListener('keydown', function (e) { if (e.key === 'Enter') di(); });
-    R.obj[o.id] = { g: gr, pips: pips, icono: icg, vivo: null };
+    R.obj[o.id] = { g: gr, pips: pips, icono: icg, vivo: null, aspas: aspas, corte: corte, y0: o.y + r + 2, alto: 2 * r + 4 };
   }
 
   function construirCompuerta(c) {
@@ -1751,8 +1765,7 @@
       var ro = R.obj[o.id], vivo = !!s.hecho[o.id];
       var sab = sabores(o), visto = {};
       ro.pips.forEach(function (p, i) { var k = sab[i]; visto[k] = (visto[k] || 0) + 1; var lleno = o.pide ? visto[k] <= s.tiene[o.id][k] : i < s.tiene[o.id]; p.setAttribute('fill', lleno ? COLOR[k].base : '#fff'); });
-      ro.g.style.setProperty('--gris', (0.8 * (1 - M.recibido(o, s) / o.necesita)).toFixed(2)); // cada medida le devuelve color
-      if (ro.vivo !== vivo) { ro.g.classList.toggle('vivo', vivo); ro.icono.style.display = vivo ? 'none' : ''; ro.vivo = vivo; }
+      if (ro.vivo !== vivo) { ro.g.classList.toggle('vivo', vivo); ro.icono.style.display = vivo ? 'none' : ''; colorear(ro, vivo, ro.vivo === false); ro.vivo = vivo; }
       ro.g.setAttribute('aria-label', T('objetivo_aria', { o: nombreObj(o), a: M.recibido(o, s), b: o.necesita, m: o.pide ? listaSabores(o) : matNombre(o.materia) }));
     });
     var quedan = J.max ? Math.max(0, J.max - J.movs) : 0, pocos = !!J.max && quedan <= 2 && !J.fin;
@@ -1995,7 +2008,7 @@
     var txt = T(J.max && !gano ? 'energia_movs' : 'energia_monedas');
     c.querySelector('i').style.width = '100%'; c.classList.add('llena'); vibrar([20, 40, 20]);
     [659, 880, 1175].forEach(function (f, i) { tono(f, 0.16, 'triangle', 0.07, null, i * 0.06); });
-    var d = document.createElement('div'); d.className = 'cadena-fx energia-fx'; d.innerHTML = '<b>' + txt + '</b><small>' + T('energia') + '</small>'; $('mesa').appendChild(d);
+    var d = document.createElement('div'); frase('energia'); d.className = 'cadena-fx energia-fx'; d.innerHTML = '<b>' + txt + '</b><small>' + T('energia') + '</small>'; $('mesa').appendChild(d);
     setTimeout(function () { d.remove(); }, 1500);
     setTimeout(function () { c.classList.remove('llena'); if (J === partida) pintarEnergia(); }, 700);
     if (!J.fin) $('t-movs').querySelector('span').textContent = J.max ? Math.max(0, J.max - J.movs) : 0;
@@ -2017,6 +2030,7 @@
     if (J.cadena < 2) return;
     var pts = 10 * J.cadena; J.bonus += pts;
     if (J.cadena === 2) mision('cadena', 1);
+    if (J.cadena === 3) frase('cadena');
     anotar('cadena');
     var d = document.createElement('div'); d.className = 'cadena-fx'; d.innerHTML = '<b>' + T('cadena', { n: J.cadena }) + '</b><small>' + T('cadena_pts', { n: pts }) + '</small>';
     $('mesa').appendChild(d); setTimeout(function () { d.remove(); }, 1300);
@@ -2209,10 +2223,11 @@
         var final = M.ganado(J.n, J.s), o = objetivo(e.id);
         if (!final) SON.restaura();
         revisarPrisa(e.id); sumarEnergia(15);
-        if (e0 && e0.k === 'fluye' && e0.n === o.necesita && o.necesita > 1) { J.bonus += 25; if (!(J.prisaOk && J.prisa === e.id)) setTimeout(function () { if (J && SVG) cartel(o.x, o.y - radio(o) - 12, T('de_una'), 'premio'); }, 650); }
+        var deUna = e0 && e0.k === 'fluye' && e0.n === o.necesita && o.necesita > 1;
+        if (deUna) { J.bonus += 25; if (!(J.prisaOk && J.prisa === e.id)) setTimeout(function () { if (J && SVG) cartel(o.x, o.y - radio(o) - 12, T('de_una'), 'premio'); }, 650); }
         volarDulce(o); vibrar([18, 40, 30]); mision('servir', 1);
         estallido(o.x, o.y, COLOR[o.materia].base); texto(o.x, o.y - radio(o) - 6, T('restaurado'));
-        if (!J.guia && !final) frase(['genial', 'bien_hecho', 'desperto'][Math.floor(Math.random() * 3)]);
+        if (!J.guia && !final) frase(J.prisaOk && J.prisa === e.id ? 'prisa_ok' : deUna ? 'de_una' : ['genial', 'bien_hecho', 'desperto'][Math.floor(Math.random() * 3)]);
         revisarLogros({ restaurado: true });
         var go = R.obj[e.id].g; go.style.transformBox = 'fill-box'; go.style.transformOrigin = 'center';
         if (!reducido) go.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.22) rotate(-6deg)', offset: 0.35 }, { transform: 'scale(.94) rotate(3deg)', offset: 0.65 }, { transform: 'scale(1)' }], { duration: 650, easing: 'ease-out' });
@@ -2456,7 +2471,7 @@
     if (p.espera && p.espera.t === 'valv' && J.valv[p.espera.g] === p.espera.r) { anotar(p.nota); avanzarGuia(); return; }
     var nueva = anotar(p.nota);
     mostrarPaso(nueva);
-    if (J.n.guia[J.guia.i].voz !== 'mudo') decir('n' + J.n.id + '_guia_' + J.guia.i); // 'mudo': la grabación contaba la regla antigua
+    decir('n' + J.n.id + '_guia_' + J.guia.i);
     callarAviso();
     enfocar(p.foco || []); senalarPaso(p.espera);
   }
