@@ -349,14 +349,14 @@ function rellenar(base, p, r) {
   const suma = (m, k) => { cuenta[m] = (cuenta[m] || 0) + k; };
   sinTurb.forEach(o => { if (o.pide) for (const m in o.pide) suma(m, o.pide[m]); else suma(o.materia, o.necesita); });
   n.objetivos.filter(o => o.tipo === 'turbina').forEach(o => { suma('C', o.necesita / 2); suma('M', o.necesita / 2); });
-  n.vasijas.forEach(v => { if (v.sellada) suma('C', 1); });
-  (n.compuertas || []).forEach(c => { if (c.tipo === 'chocolate') suma('C', 1); });
+  // Fundir no gasta caramelo, pero hace falta tener al menos una medida para hacerlo
+  const falta = !cuenta.C && (n.vasijas.some(v => v.sellada) || (n.compuertas || []).some(c => c.tipo === 'chocolate')); if (falta) suma('C', 1);
   // Básculas sin grifo: su contrapeso se queda en ellas (es intencionado y se ve), así que se añade aparte
   n.vasijas.filter(v => v.bascula).forEach(v => {
     v.bascula.umbral = 1 + Math.floor(r() * (p.pool ? 3 : 4));
     if (p.pool && !n.grifos.some(g => g.de === v.id)) suma(elegir(r, Object.keys(cuenta).filter(m => m !== 'U').concat(['C']).slice(0, 4)), v.bascula.umbral);
   });
-  if (r() < 0.45) suma(elegir(r, Object.keys(cuenta)), 1); // como mucho una medida de margen
+  if (!falta && r() < 0.45) suma(elegir(r, Object.keys(cuenta)), 1); // como mucho una medida de margen
   const bolsa = barajar(r, [].concat(...Object.keys(cuenta).map(m => Array(cuenta[m]).fill(m))));
   // 3) Capacidades y reparto en los recipientes de arriba (los de abajo empiezan vacíos casi siempre)
   const arriba = n.vasijas.filter(v => v.y === 300), abajo = n.vasijas.filter(v => v.y !== 300);

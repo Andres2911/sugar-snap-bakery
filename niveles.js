@@ -170,13 +170,13 @@
     },
     {
       id: 6, region: 1, jefe: true, titulo: 'El Horno Ancestral', receta: 6, minimo: 5,
-      ensena: 'Un sello de chocolate duro tapa la boca y la chimenea. Una medida de caramelo vertida encima lo funde (y se gasta).',
+      ensena: 'Un sello de chocolate duro tapa la boca y la chimenea. El calor del caramelo vertido encima lo funde, sin gastarse.',
       intro: [
         { q: 'grumble', t: 'El Horno Ancestral. Mi abuela horneaba aquí el pastel del Corazón Primordial.' }
       ],
       guia: [
         { q: 'grumble', t: 'El alambique tiene un sello de chocolate duro: tapa la boca y la chimenea.', foco: ['B'], nota: 'sello' },
-        { q: 'zippy', t: 'Verter Caramelo encima lo funde, pero gasta 1 medida. ¡La Chispa está ahí justo para eso!', foco: ['K', 'B'] },
+        { q: 'zippy', voz: 'mudo', t: 'Vierte Caramelo encima: su calor lo funde y el caramelo entra entero. ¡La Chispa está ahí justo para eso!', foco: ['K', 'B'] },
         { q: 'zappy', t: 'El horno necesita el puente de la báscula y la compuerta del molinillo. Usa todo lo aprendido.', foco: ['P', 'Q'] }
       ],
       fin: { q: 'grumble', t: '¡El horno arde otra vez! Aquí dentro estaba el primer Fragmento del Corazón.' },
@@ -1752,9 +1752,7 @@
           "id": "A",
           "forma": "frasco",
           "cap": 3,
-          "capas": [
-            "C"
-          ],
+          "capas": [],
           "x": 60,
           "y": 300
         },
@@ -1762,11 +1760,7 @@
           "id": "B",
           "forma": "frasco",
           "cap": 4,
-          "capas": [
-            "G",
-            "C",
-            "G"
-          ],
+          "capas": ["G", "C", "G"],
           "x": 180,
           "y": 300
         },
@@ -1774,10 +1768,7 @@
           "id": "C",
           "forma": "frasco",
           "cap": 4,
-          "capas": [
-            "G",
-            "C"
-          ],
+          "capas": ["G", "C"],
           "x": 300,
           "y": 300
         },
@@ -2065,10 +2056,7 @@
           "id": "A",
           "forma": "frasco",
           "cap": 4,
-          "capas": [
-            "U",
-            "U"
-          ],
+          "capas": ["U", "U"],
           "x": 45,
           "y": 300,
           "sellada": true
@@ -2077,11 +2065,7 @@
           "id": "B",
           "forma": "frasco",
           "cap": 4,
-          "capas": [
-            "C",
-            "U",
-            "U"
-          ],
+          "capas": ["C", "U", "U"],
           "x": 135,
           "y": 300
         },
@@ -2089,10 +2073,7 @@
           "id": "C",
           "forma": "frasco",
           "cap": 4,
-          "capas": [
-            "U",
-            "C"
-          ],
+          "capas": ["U", "C"],
           "x": 225,
           "y": 300
         },
@@ -2100,10 +2081,7 @@
           "id": "D",
           "forma": "frasco",
           "cap": 4,
-          "capas": [
-            "C",
-            "C"
-          ],
+          "capas": ["C", "C"],
           "x": 315,
           "y": 300
         }
@@ -3109,7 +3087,7 @@
       "id": 29,
       "region": 4,
       "titulo": "Fundición en las alturas",
-      "minimo": 9,
+      "minimo": 8,
       "ensena": "Un bloque de chocolate tapa un tubo: sólo el Caramelo lo funde. El matraz entra y sale de una medida en una.",
       "intro": [],
       "guia": [],
@@ -3127,9 +3105,7 @@
           "id": "A",
           "forma": "frasco",
           "cap": 4,
-          "capas": [
-            "M"
-          ],
+          "capas": ["M"],
           "x": 60,
           "y": 300
         },
@@ -3137,10 +3113,7 @@
           "id": "B",
           "forma": "matraz",
           "cap": 3,
-          "capas": [
-            "C",
-            "C"
-          ],
+          "capas": ["C"],
           "x": 180,
           "y": 300
         },
@@ -3148,11 +3121,7 @@
           "id": "C",
           "forma": "frasco",
           "cap": 5,
-          "capas": [
-            "C",
-            "C",
-            "M"
-          ],
+          "capas": ["C", "C", "M"],
           "x": 300,
           "y": 300
         }
@@ -3401,7 +3370,7 @@
       "id": 31,
       "region": 4,
       "titulo": "El almacén flotante",
-      "minimo": 10,
+      "minimo": 9,
       "ensena": "Un bloque de chocolate tapa un tubo: sólo el Caramelo lo funde. Usa la Reserva para apartar lo que estorba.",
       "intro": [],
       "guia": [],
@@ -3419,12 +3388,7 @@
           "id": "A",
           "forma": "frasco",
           "cap": 5,
-          "capas": [
-            "G",
-            "M",
-            "C",
-            "C"
-          ],
+          "capas": ["G", "M", "C"],
           "x": 95,
           "y": 300
         },
@@ -3432,9 +3396,7 @@
           "id": "B",
           "forma": "frasco",
           "cap": 5,
-          "capas": [
-            "M"
-          ],
+          "capas": ["M"],
           "x": 265,
           "y": 300
         },
@@ -3749,12 +3711,7 @@
           "id": "A",
           "forma": "frasco",
           "cap": 4,
-          "capas": [
-            "M",
-            "M",
-            "M",
-            "M"
-          ],
+          "capas": ["M", "M", "M", "M"],
           "x": 60,
           "y": 300
         },
@@ -3762,11 +3719,7 @@
           "id": "B",
           "forma": "frasco",
           "cap": 4,
-          "capas": [
-            "M",
-            "G",
-            "C"
-          ],
+          "capas": ["M", "G"],
           "x": 180,
           "y": 300,
           "sellada": true
@@ -3775,10 +3728,7 @@
           "id": "C",
           "forma": "frasco",
           "cap": 5,
-          "capas": [
-            "C",
-            "C"
-          ],
+          "capas": ["C", "C"],
           "x": 300,
           "y": 300
         }
@@ -3894,7 +3844,7 @@
       "id": 34,
       "region": 4,
       "titulo": "Tuberías del cielo",
-      "minimo": 10,
+      "minimo": 11,
       "ensena": "La válvula elige por qué tubo sale el grifo: piensa a dónde va cada medida. Un tubo devuelve materia a otro frasco de arriba: úsalo para reordenar las capas.",
       "intro": [],
       "guia": [],
@@ -3912,11 +3862,7 @@
           "id": "A",
           "forma": "frasco",
           "cap": 4,
-          "capas": [
-            "C",
-            "M",
-            "M"
-          ],
+          "capas": ["C", "M", "M"],
           "x": 60,
           "y": 300
         },
@@ -3924,11 +3870,7 @@
           "id": "B",
           "forma": "frasco",
           "cap": 4,
-          "capas": [
-            "M",
-            "G",
-            "M"
-          ],
+          "capas": ["M", "G", "M"],
           "x": 180,
           "y": 300
         },
@@ -3936,9 +3878,7 @@
           "id": "C",
           "forma": "frasco",
           "cap": 4,
-          "capas": [
-            "G"
-          ],
+          "capas": ["G"],
           "x": 300,
           "y": 300
         }
@@ -4266,7 +4206,7 @@
       "region": 4,
       "jefe": true,
       "titulo": "El Corazón Primordial",
-      "minimo": 12,
+      "minimo": 11,
       "ensena": "Un bloque de chocolate tapa un tubo: sólo el Caramelo lo funde. Un tubo devuelve materia a otro frasco de arriba: úsalo para reordenar las capas.",
       "intro": [
         {
@@ -4292,11 +4232,7 @@
           "id": "A",
           "forma": "frasco",
           "cap": 4,
-          "capas": [
-            "C",
-            "G",
-            "C"
-          ],
+          "capas": ["C", "G", "C"],
           "x": 60,
           "y": 300
         },
@@ -4304,11 +4240,7 @@
           "id": "B",
           "forma": "frasco",
           "cap": 3,
-          "capas": [
-            "G",
-            "C",
-            "C"
-          ],
+          "capas": ["G", "C", "C"],
           "x": 180,
           "y": 300
         },
@@ -4316,11 +4248,7 @@
           "id": "C",
           "forma": "frasco",
           "cap": 5,
-          "capas": [
-            "C",
-            "G",
-            "C"
-          ],
+          "capas": ["C", "G", "C"],
           "x": 300,
           "y": 300
         }
@@ -4465,7 +4393,7 @@
       "id": 37,
       "region": 5,
       "titulo": "La Feria de los Sabores",
-      "minimo": 12,
+      "minimo": 13,
       "ensena": "Un bloque de chocolate tapa un tubo: sólo el Caramelo lo funde.",
       "intro": [
         {
@@ -4500,10 +4428,7 @@
           "id": "B",
           "forma": "frasco",
           "cap": 3,
-          "capas": [
-            "G",
-            "G"
-          ],
+          "capas": ["G", "G"],
           "x": 135,
           "y": 300
         },
@@ -4511,9 +4436,7 @@
           "id": "C",
           "forma": "frasco",
           "cap": 4,
-          "capas": [
-            "G"
-          ],
+          "capas": ["G"],
           "x": 225,
           "y": 300
         },
@@ -4521,13 +4444,7 @@
           "id": "D",
           "forma": "frasco",
           "cap": 5,
-          "capas": [
-            "G",
-            "M",
-            "G",
-            "C",
-            "M"
-          ],
+          "capas": ["G", "M", "G", "C", "M"],
           "x": 315,
           "y": 300
         }
@@ -4622,7 +4539,7 @@
       "id": 38,
       "region": 5,
       "titulo": "Puesto de macarons",
-      "minimo": 12,
+      "minimo": 13,
       "ensena": "La cápsula sólo se llena y se vacía por tubos. Un sello de chocolate tapa un frasco: fúndelo vertiendo Caramelo.",
       "intro": [],
       "guia": [],
@@ -4640,11 +4557,7 @@
           "id": "A",
           "forma": "frasco",
           "cap": 5,
-          "capas": [
-            "M",
-            "C",
-            "C"
-          ],
+          "capas": ["M", "C", "C"],
           "x": 45,
           "y": 300
         },
@@ -4652,12 +4565,7 @@
           "id": "B",
           "forma": "frasco",
           "cap": 4,
-          "capas": [
-            "G",
-            "M",
-            "C",
-            "G"
-          ],
+          "capas": ["G", "M", "C", "G"],
           "x": 135,
           "y": 300
         },
@@ -4779,7 +4687,7 @@
       "id": 39,
       "region": 5,
       "titulo": "Regaliz y chocolate",
-      "minimo": 12,
+      "minimo": 10,
       "ensena": "Alimenta la Semilla de Matcha y brotará el puente de regaliz. Un bloque de chocolate tapa un tubo: sólo el Caramelo lo funde.",
       "intro": [],
       "guia": [],
@@ -4796,11 +4704,7 @@
           "id": "A",
           "forma": "frasco",
           "cap": 4,
-          "capas": [
-            "G",
-            "G",
-            "G"
-          ],
+          "capas": ["G", "G", "G"],
           "x": 60,
           "y": 300
         },
@@ -4808,11 +4712,7 @@
           "id": "B",
           "forma": "frasco",
           "cap": 4,
-          "capas": [
-            "C",
-            "C",
-            "G"
-          ],
+          "capas": ["C", "C", "G"],
           "x": 180,
           "y": 300
         },
@@ -4931,7 +4831,7 @@
       "id": 40,
       "region": 5,
       "titulo": "La noria de nata",
-      "minimo": 13,
+      "minimo": 16,
       "ensena": "Un bloque de chocolate tapa un tubo: sólo el Caramelo lo funde. El matraz entra y sale de una medida en una.",
       "intro": [],
       "guia": [],
@@ -4949,11 +4849,7 @@
           "id": "A",
           "forma": "frasco",
           "cap": 5,
-          "capas": [
-            "M",
-            "G",
-            "C"
-          ],
+          "capas": ["M", "G", "C"],
           "x": 60,
           "y": 300
         },
@@ -4961,11 +4857,7 @@
           "id": "B",
           "forma": "frasco",
           "cap": 4,
-          "capas": [
-            "M",
-            "M",
-            "G"
-          ],
+          "capas": ["M", "M", "G"],
           "x": 180,
           "y": 300
         },
@@ -4973,10 +4865,7 @@
           "id": "C",
           "forma": "matraz",
           "cap": 3,
-          "capas": [
-            "M",
-            "M"
-          ],
+          "capas": ["M", "M"],
           "x": 300,
           "y": 300
         }
@@ -5289,13 +5178,7 @@
           "id": "A",
           "forma": "frasco",
           "cap": 5,
-          "capas": [
-            "C",
-            "M",
-            "C",
-            "M",
-            "M"
-          ],
+          "capas": ["M", "C", "M", "M"],
           "x": 60,
           "y": 300,
           "sellada": true
@@ -5304,11 +5187,7 @@
           "id": "B",
           "forma": "frasco",
           "cap": 5,
-          "capas": [
-            "G",
-            "C",
-            "M"
-          ],
+          "capas": ["G", "C", "M"],
           "x": 180,
           "y": 300
         },
@@ -5471,13 +5350,7 @@
           "id": "A",
           "forma": "frasco",
           "cap": 5,
-          "capas": [
-            "G",
-            "M",
-            "M",
-            "C",
-            "G"
-          ],
+          "capas": ["G", "M", "M", "C", "G"],
           "x": 60,
           "y": 300
         },
@@ -5485,11 +5358,7 @@
           "id": "B",
           "forma": "frasco",
           "cap": 4,
-          "capas": [
-            "C",
-            "C",
-            "M"
-          ],
+          "capas": ["C", "M"],
           "x": 180,
           "y": 300
         },
@@ -5497,10 +5366,7 @@
           "id": "C",
           "forma": "alambique",
           "cap": 4,
-          "capas": [
-            "C",
-            "C"
-          ],
+          "capas": ["C", "C"],
           "x": 300,
           "y": 300
         }
@@ -6378,12 +6244,7 @@
           "id": "A",
           "forma": "frasco",
           "cap": 4,
-          "capas": [
-            "C",
-            "C",
-            "M",
-            "G"
-          ],
+          "capas": ["C", "C", "M", "G"],
           "x": 60,
           "y": 300
         },
@@ -6391,10 +6252,7 @@
           "id": "B",
           "forma": "alambique",
           "cap": 4,
-          "capas": [
-            "M",
-            "M"
-          ],
+          "capas": ["M", "M"],
           "x": 180,
           "y": 300
         },
@@ -6402,11 +6260,7 @@
           "id": "C",
           "forma": "frasco",
           "cap": 5,
-          "capas": [
-            "C",
-            "M",
-            "C"
-          ],
+          "capas": ["C", "M", "C"],
           "x": 300,
           "y": 300,
           "sellada": true
@@ -6731,10 +6585,7 @@
           "id": "A",
           "forma": "frasco",
           "cap": 4,
-          "capas": [
-            "M",
-            "F"
-          ],
+          "capas": ["M", "F"],
           "x": 45,
           "y": 300
         },
@@ -6742,12 +6593,7 @@
           "id": "B",
           "forma": "frasco",
           "cap": 5,
-          "capas": [
-            "C",
-            "C",
-            "M",
-            "C"
-          ],
+          "capas": ["C", "C", "M", "C"],
           "x": 135,
           "y": 300
         },
@@ -6755,11 +6601,7 @@
           "id": "C",
           "forma": "frasco",
           "cap": 3,
-          "capas": [
-            "M",
-            "C",
-            "M"
-          ],
+          "capas": ["M", "M"],
           "x": 225,
           "y": 300
         },
@@ -7242,7 +7084,7 @@
       "id": 53,
       "region": 6,
       "titulo": "El arrecife de azúcar",
-      "minimo": 17,
+      "minimo": 18,
       "ensena": "Un bloque de chocolate tapa un tubo: sólo el Caramelo lo funde. La Uva pesa 2 y se hunde al fondo.",
       "intro": [],
       "guia": [],
@@ -7261,13 +7103,7 @@
           "id": "A",
           "forma": "frasco",
           "cap": 5,
-          "capas": [
-            "U",
-            "U",
-            "F",
-            "F",
-            "G"
-          ],
+          "capas": ["U", "U", "F", "F", "G"],
           "x": 60,
           "y": 300
         },
@@ -7275,11 +7111,7 @@
           "id": "B",
           "forma": "frasco",
           "cap": 5,
-          "capas": [
-            "C",
-            "G",
-            "U"
-          ],
+          "capas": ["C", "G", "U"],
           "x": 180,
           "y": 300
         },
@@ -7287,9 +7119,7 @@
           "id": "C",
           "forma": "frasco",
           "cap": 3,
-          "capas": [
-            "G"
-          ],
+          "capas": ["G"],
           "x": 300,
           "y": 300
         }
@@ -7412,7 +7242,7 @@
       "id": 54,
       "region": 6,
       "titulo": "Marea alta",
-      "minimo": 17,
+      "minimo": 20,
       "ensena": "Un bloque de chocolate tapa un tubo: sólo el Caramelo lo funde. Alimenta la Semilla de Matcha y brotará el puente de regaliz.",
       "intro": [],
       "guia": [],
@@ -7430,11 +7260,7 @@
           "id": "A",
           "forma": "frasco",
           "cap": 3,
-          "capas": [
-            "G",
-            "M",
-            "C"
-          ],
+          "capas": ["G", "M", "C"],
           "x": 60,
           "y": 300
         },
@@ -7442,10 +7268,7 @@
           "id": "B",
           "forma": "frasco",
           "cap": 5,
-          "capas": [
-            "G",
-            "M"
-          ],
+          "capas": ["G", "M"],
           "x": 180,
           "y": 300
         },
@@ -7453,10 +7276,7 @@
           "id": "C",
           "forma": "frasco",
           "cap": 3,
-          "capas": [
-            "F",
-            "M"
-          ],
+          "capas": ["F", "M"],
           "x": 300,
           "y": 300
         }
@@ -8863,10 +8683,7 @@
           "id": "A",
           "forma": "frasco",
           "cap": 3,
-          "capas": [
-            "C",
-            "M"
-          ],
+          "capas": ["C", "M"],
           "x": 30,
           "y": 300
         },
@@ -8882,11 +8699,7 @@
           "id": "C",
           "forma": "frasco",
           "cap": 3,
-          "capas": [
-            "U",
-            "U",
-            "C"
-          ],
+          "capas": ["U", "U", "C"],
           "x": 180,
           "y": 300,
           "sellada": true
@@ -8895,11 +8708,7 @@
           "id": "E",
           "forma": "frasco",
           "cap": 5,
-          "capas": [
-            "L",
-            "U",
-            "M"
-          ],
+          "capas": ["L", "U", "M"],
           "x": 255,
           "y": 300
         },
@@ -9044,10 +8853,7 @@
           "id": "A",
           "forma": "frasco",
           "cap": 3,
-          "capas": [
-            "U",
-            "U"
-          ],
+          "capas": ["U", "U"],
           "x": 30,
           "y": 300
         },
@@ -9055,10 +8861,7 @@
           "id": "B",
           "forma": "frasco",
           "cap": 3,
-          "capas": [
-            "F",
-            "C"
-          ],
+          "capas": ["F", "C"],
           "x": 105,
           "y": 300
         },
@@ -9074,11 +8877,7 @@
           "id": "E",
           "forma": "frasco",
           "cap": 4,
-          "capas": [
-            "F",
-            "F",
-            "F"
-          ],
+          "capas": ["F", "F", "F"],
           "x": 255,
           "y": 300
         },
@@ -9086,9 +8885,7 @@
           "id": "F",
           "forma": "frasco",
           "cap": 1,
-          "capas": [
-            "U"
-          ],
+          "capas": ["U"],
           "x": 330,
           "y": 300
         },
@@ -9226,7 +9023,7 @@
       "id": 64,
       "region": 7,
       "titulo": "Ventisca dulce",
-      "minimo": 18,
+      "minimo": 19,
       "ensena": "Un bloque de chocolate tapa un tubo: sólo el Caramelo lo funde. El matraz entra y sale de una medida en una.",
       "intro": [],
       "guia": [],
@@ -9245,11 +9042,7 @@
           "id": "A",
           "forma": "frasco",
           "cap": 5,
-          "capas": [
-            "L",
-            "M",
-            "L"
-          ],
+          "capas": ["L", "M", "L"],
           "x": 60,
           "y": 300
         },
@@ -9257,10 +9050,7 @@
           "id": "B",
           "forma": "frasco",
           "cap": 3,
-          "capas": [
-            "C",
-            "M"
-          ],
+          "capas": ["C", "M"],
           "x": 180,
           "y": 300
         },
@@ -9268,11 +9058,7 @@
           "id": "C",
           "forma": "matraz",
           "cap": 5,
-          "capas": [
-            "M",
-            "M",
-            "M"
-          ],
+          "capas": ["M", "M", "M"],
           "x": 300,
           "y": 300
         }
@@ -9579,7 +9365,7 @@
       "id": 66,
       "region": 7,
       "titulo": "Cornisa estrecha",
-      "minimo": 13,
+      "minimo": 12,
       "ensena": "La báscula abre su puente al llegar al peso marcado. Un sello de chocolate tapa un frasco: fúndelo vertiendo Caramelo.",
       "intro": [],
       "guia": [],
@@ -9597,10 +9383,7 @@
           "id": "A",
           "forma": "frasco",
           "cap": 2,
-          "capas": [
-            "L",
-            "G"
-          ],
+          "capas": ["L", "G"],
           "x": 60,
           "y": 300,
           "sellada": true
@@ -9609,10 +9392,7 @@
           "id": "B",
           "forma": "frasco",
           "cap": 5,
-          "capas": [
-            "L",
-            "C"
-          ],
+          "capas": ["L", "C"],
           "x": 180,
           "y": 300
         },
@@ -9620,11 +9400,7 @@
           "id": "C",
           "forma": "frasco",
           "cap": 4,
-          "capas": [
-            "L",
-            "C",
-            "G"
-          ],
+          "capas": ["L", "G"],
           "x": 300,
           "y": 300
         },
@@ -9929,7 +9705,7 @@
       "id": 68,
       "region": 7,
       "titulo": "Teleférico de caramelo",
-      "minimo": 15,
+      "minimo": 16,
       "ensena": "El matraz entra y sale de una medida en una. Un sello de chocolate tapa un frasco: fúndelo vertiendo Caramelo.",
       "intro": [],
       "guia": [],
@@ -9948,10 +9724,7 @@
           "id": "A",
           "forma": "frasco",
           "cap": 3,
-          "capas": [
-            "C",
-            "G"
-          ],
+          "capas": ["G"],
           "x": 45,
           "y": 300
         },
@@ -9959,11 +9732,7 @@
           "id": "B",
           "forma": "matraz",
           "cap": 5,
-          "capas": [
-            "C",
-            "G",
-            "G"
-          ],
+          "capas": ["C", "G", "G"],
           "x": 135,
           "y": 300
         },
@@ -9971,9 +9740,7 @@
           "id": "C",
           "forma": "frasco",
           "cap": 1,
-          "capas": [
-            "G"
-          ],
+          "capas": ["G"],
           "x": 225,
           "y": 300,
           "sellada": true
@@ -9982,9 +9749,7 @@
           "id": "E",
           "forma": "frasco",
           "cap": 2,
-          "capas": [
-            "G"
-          ],
+          "capas": ["G"],
           "x": 315,
           "y": 300
         }
@@ -10268,7 +10033,7 @@
       "id": 70,
       "region": 7,
       "titulo": "La cueva de cristal",
-      "minimo": 14,
+      "minimo": 11,
       "ensena": "La báscula abre su puente al llegar al peso marcado. Un sello de chocolate tapa un frasco: fúndelo vertiendo Caramelo.",
       "intro": [],
       "guia": [],
@@ -10287,11 +10052,7 @@
           "id": "A",
           "forma": "frasco",
           "cap": 3,
-          "capas": [
-            "G",
-            "G",
-            "F"
-          ],
+          "capas": ["G", "G", "F"],
           "x": 60,
           "y": 300
         },
@@ -10299,9 +10060,7 @@
           "id": "B",
           "forma": "frasco",
           "cap": 2,
-          "capas": [
-            "C"
-          ],
+          "capas": ["C"],
           "x": 180,
           "y": 300
         },
@@ -10309,11 +10068,7 @@
           "id": "C",
           "forma": "frasco",
           "cap": 5,
-          "capas": [
-            "F",
-            "G",
-            "G"
-          ],
+          "capas": ["G", "F", "G"],
           "x": 300,
           "y": 300,
           "sellada": true
@@ -10459,7 +10214,7 @@
       "id": 71,
       "region": 7,
       "titulo": "Casi en la cima",
-      "minimo": 17,
+      "minimo": 19,
       "ensena": "Alimenta la Semilla de Matcha y brotará el puente de regaliz. Un bloque de chocolate tapa un tubo: sólo el Caramelo lo funde.",
       "intro": [],
       "guia": [],
@@ -10478,12 +10233,7 @@
           "id": "A",
           "forma": "frasco",
           "cap": 5,
-          "capas": [
-            "G",
-            "M",
-            "L",
-            "G"
-          ],
+          "capas": ["G", "M", "L", "G"],
           "x": 60,
           "y": 300
         },
@@ -10491,9 +10241,7 @@
           "id": "B",
           "forma": "frasco",
           "cap": 3,
-          "capas": [
-            "C"
-          ],
+          "capas": ["C"],
           "x": 180,
           "y": 300
         },
@@ -10501,11 +10249,7 @@
           "id": "C",
           "forma": "frasco",
           "cap": 5,
-          "capas": [
-            "M",
-            "L",
-            "M"
-          ],
+          "capas": ["M", "L", "M"],
           "x": 300,
           "y": 300
         }
@@ -11040,12 +10784,7 @@
           "id": "A",
           "forma": "frasco",
           "cap": 5,
-          "capas": [
-            "B",
-            "G",
-            "G",
-            "B"
-          ],
+          "capas": ["B", "G", "G", "B"],
           "x": 30,
           "y": 300
         },
@@ -11053,9 +10792,7 @@
           "id": "B",
           "forma": "frasco",
           "cap": 1,
-          "capas": [
-            "G"
-          ],
+          "capas": ["G"],
           "x": 105,
           "y": 300
         },
@@ -11063,9 +10800,7 @@
           "id": "C",
           "forma": "frasco",
           "cap": 1,
-          "capas": [
-            "C"
-          ],
+          "capas": ["C"],
           "x": 180,
           "y": 300
         },
@@ -11225,7 +10960,7 @@
       "id": 75,
       "region": 8,
       "titulo": "Hojas de menta",
-      "minimo": 13,
+      "minimo": 17,
       "ensena": "El tubo de cristal sólo deja pasar la Menta. Un sello de chocolate tapa un frasco: fúndelo vertiendo Caramelo.",
       "intro": [],
       "guia": [],
@@ -11243,12 +10978,7 @@
           "id": "A",
           "forma": "frasco",
           "cap": 5,
-          "capas": [
-            "U",
-            "B",
-            "C",
-            "B"
-          ],
+          "capas": ["U", "B", "C", "B"],
           "x": 60,
           "y": 300
         },
@@ -11256,10 +10986,7 @@
           "id": "B",
           "forma": "frasco",
           "cap": 4,
-          "capas": [
-            "U",
-            "M"
-          ],
+          "capas": ["U", "M"],
           "x": 180,
           "y": 300,
           "sellada": true
@@ -11268,10 +10995,7 @@
           "id": "C",
           "forma": "frasco",
           "cap": 3,
-          "capas": [
-            "B",
-            "M"
-          ],
+          "capas": ["B", "M"],
           "x": 300,
           "y": 300
         }
@@ -11955,7 +11679,7 @@
       "id": 79,
       "region": 8,
       "titulo": "Lluvia de arándanos",
-      "minimo": 16,
+      "minimo": 17,
       "ensena": "Alimenta la Semilla de Matcha y brotará el puente de regaliz. Un sello de chocolate tapa un frasco: fúndelo vertiendo Caramelo.",
       "intro": [],
       "guia": [],
@@ -11974,10 +11698,7 @@
           "id": "A",
           "forma": "frasco",
           "cap": 4,
-          "capas": [
-            "L",
-            "G"
-          ],
+          "capas": ["L", "G"],
           "x": 45,
           "y": 300
         },
@@ -11985,12 +11706,7 @@
           "id": "B",
           "forma": "frasco",
           "cap": 5,
-          "capas": [
-            "G",
-            "G",
-            "F",
-            "F"
-          ],
+          "capas": ["G", "G", "F", "F"],
           "x": 135,
           "y": 300,
           "sellada": true
@@ -11999,9 +11715,7 @@
           "id": "C",
           "forma": "frasco",
           "cap": 2,
-          "capas": [
-            "G"
-          ],
+          "capas": ["G"],
           "x": 225,
           "y": 300
         },
@@ -12009,9 +11723,7 @@
           "id": "E",
           "forma": "frasco",
           "cap": 1,
-          "capas": [
-            "C"
-          ],
+          "capas": ["C"],
           "x": 315,
           "y": 300
         }
@@ -12148,7 +11860,7 @@
       "id": 80,
       "region": 8,
       "titulo": "Raíces profundas",
-      "minimo": 13,
+      "minimo": 15,
       "ensena": "Un sello de chocolate tapa un frasco: fúndelo vertiendo Caramelo. El tubo de cristal sólo deja pasar la Menta.",
       "intro": [],
       "guia": [],
@@ -12175,10 +11887,7 @@
           "id": "B",
           "forma": "frasco",
           "cap": 5,
-          "capas": [
-            "L",
-            "C"
-          ],
+          "capas": ["L", "C"],
           "x": 135,
           "y": 300
         },
@@ -12186,11 +11895,7 @@
           "id": "C",
           "forma": "frasco",
           "cap": 5,
-          "capas": [
-            "M",
-            "L",
-            "L"
-          ],
+          "capas": ["M", "L", "L"],
           "x": 225,
           "y": 300,
           "sellada": true
@@ -12199,9 +11904,7 @@
           "id": "E",
           "forma": "frasco",
           "cap": 1,
-          "capas": [
-            "M"
-          ],
+          "capas": ["M"],
           "x": 315,
           "y": 300
         }
@@ -12298,7 +12001,7 @@
       "id": 81,
       "region": 8,
       "titulo": "El claro escondido",
-      "minimo": 14,
+      "minimo": 15,
       "ensena": "Un bloque de chocolate tapa un tubo: sólo el Caramelo lo funde. El matraz entra y sale de una medida en una.",
       "intro": [],
       "guia": [],
@@ -12316,10 +12019,7 @@
           "id": "A",
           "forma": "frasco",
           "cap": 4,
-          "capas": [
-            "F",
-            "C"
-          ],
+          "capas": ["F", "C"],
           "x": 45,
           "y": 300
         },
@@ -12327,11 +12027,7 @@
           "id": "B",
           "forma": "matraz",
           "cap": 4,
-          "capas": [
-            "G",
-            "G",
-            "F"
-          ],
+          "capas": ["G", "G", "F"],
           "x": 135,
           "y": 300
         },
@@ -12339,9 +12035,7 @@
           "id": "C",
           "forma": "frasco",
           "cap": 1,
-          "capas": [
-            "F"
-          ],
+          "capas": ["F"],
           "x": 225,
           "y": 300
         },
@@ -12651,12 +12345,7 @@
           "id": "A",
           "forma": "frasco",
           "cap": 5,
-          "capas": [
-            "B",
-            "B",
-            "B",
-            "C"
-          ],
+          "capas": ["B", "B", "B", "C"],
           "x": 45,
           "y": 300
         },
@@ -12664,9 +12353,7 @@
           "id": "B",
           "forma": "frasco",
           "cap": 3,
-          "capas": [
-            "F"
-          ],
+          "capas": ["F"],
           "x": 135,
           "y": 300
         },
@@ -12674,10 +12361,7 @@
           "id": "C",
           "forma": "frasco",
           "cap": 2,
-          "capas": [
-            "C",
-            "U"
-          ],
+          "capas": ["C", "U"],
           "x": 225,
           "y": 300
         },
@@ -12685,9 +12369,7 @@
           "id": "E",
           "forma": "frasco",
           "cap": 3,
-          "capas": [
-            "B"
-          ],
+          "capas": ["B"],
           "x": 315,
           "y": 300
         }
@@ -13195,7 +12877,7 @@
       "id": 86,
       "region": 9,
       "titulo": "Ríos de lava dulce",
-      "minimo": 14,
+      "minimo": 15,
       "ensena": "Un sello de chocolate tapa un frasco: fúndelo vertiendo Caramelo. El matraz entra y sale de una medida en una.",
       "intro": [],
       "guia": [],
@@ -13214,9 +12896,7 @@
           "id": "A",
           "forma": "frasco",
           "cap": 1,
-          "capas": [
-            "B"
-          ],
+          "capas": ["B"],
           "x": 45,
           "y": 300
         },
@@ -13224,11 +12904,7 @@
           "id": "B",
           "forma": "matraz",
           "cap": 5,
-          "capas": [
-            "B",
-            "M",
-            "C"
-          ],
+          "capas": ["B", "M"],
           "x": 135,
           "y": 300
         },
@@ -13236,10 +12912,7 @@
           "id": "C",
           "forma": "frasco",
           "cap": 4,
-          "capas": [
-            "M",
-            "B"
-          ],
+          "capas": ["M", "B"],
           "x": 225,
           "y": 300,
           "sellada": true
@@ -13248,10 +12921,7 @@
           "id": "E",
           "forma": "frasco",
           "cap": 2,
-          "capas": [
-            "G",
-            "C"
-          ],
+          "capas": ["G", "C"],
           "x": 315,
           "y": 300
         }
@@ -13591,10 +13261,7 @@
           "id": "A",
           "forma": "frasco",
           "cap": 3,
-          "capas": [
-            "M",
-            "F"
-          ],
+          "capas": ["M", "F"],
           "x": 45,
           "y": 300
         },
@@ -13602,9 +13269,7 @@
           "id": "B",
           "forma": "frasco",
           "cap": 1,
-          "capas": [
-            "C"
-          ],
+          "capas": ["C"],
           "x": 135,
           "y": 300
         },
@@ -13612,9 +13277,7 @@
           "id": "C",
           "forma": "frasco",
           "cap": 2,
-          "capas": [
-            "C"
-          ],
+          "capas": ["C"],
           "x": 225,
           "y": 300
         },
@@ -13622,11 +13285,7 @@
           "id": "E",
           "forma": "frasco",
           "cap": 4,
-          "capas": [
-            "F",
-            "G",
-            "C"
-          ],
+          "capas": ["F", "G"],
           "x": 315,
           "y": 300,
           "sellada": true
@@ -13764,11 +13423,7 @@
           "id": "A",
           "forma": "frasco",
           "cap": 5,
-          "capas": [
-            "L",
-            "U",
-            "C"
-          ],
+          "capas": ["L", "U", "C"],
           "x": 45,
           "y": 300
         },
@@ -13776,9 +13431,7 @@
           "id": "B",
           "forma": "frasco",
           "cap": 1,
-          "capas": [
-            "L"
-          ],
+          "capas": ["L"],
           "x": 135,
           "y": 300
         },
@@ -13786,12 +13439,7 @@
           "id": "C",
           "forma": "frasco",
           "cap": 5,
-          "capas": [
-            "G",
-            "B",
-            "G",
-            "L"
-          ],
+          "capas": ["G", "B", "G", "L"],
           "x": 225,
           "y": 300
         },
@@ -13901,7 +13549,7 @@
       "id": 90,
       "region": 9,
       "titulo": "Cenizas de canela",
-      "minimo": 13,
+      "minimo": 11,
       "ensena": "El matraz entra y sale de una medida en una. El tubo de cristal sólo deja pasar la Menta.",
       "intro": [],
       "guia": [],
@@ -13919,9 +13567,7 @@
           "id": "A",
           "forma": "frasco",
           "cap": 2,
-          "capas": [
-            "M"
-          ],
+          "capas": ["M"],
           "x": 45,
           "y": 300
         },
@@ -13929,10 +13575,7 @@
           "id": "B",
           "forma": "matraz",
           "cap": 4,
-          "capas": [
-            "B",
-            "L"
-          ],
+          "capas": ["B", "L"],
           "x": 135,
           "y": 300
         },
@@ -13940,10 +13583,7 @@
           "id": "C",
           "forma": "frasco",
           "cap": 2,
-          "capas": [
-            "C",
-            "M"
-          ],
+          "capas": ["C", "M"],
           "x": 225,
           "y": 300
         },
@@ -13951,10 +13591,7 @@
           "id": "E",
           "forma": "frasco",
           "cap": 3,
-          "capas": [
-            "L",
-            "C"
-          ],
+          "capas": ["L"],
           "x": 315,
           "y": 300
         }
@@ -14051,7 +13688,7 @@
       "id": 91,
       "region": 9,
       "titulo": "El túnel ardiente",
-      "minimo": 15,
+      "minimo": 16,
       "ensena": "Cinco frascos y poco sitio libre: planifica antes de mover. La Uva pesa 2 y se hunde al fondo.",
       "intro": [],
       "guia": [],
@@ -14070,10 +13707,7 @@
           "id": "A",
           "forma": "frasco",
           "cap": 3,
-          "capas": [
-            "F",
-            "U"
-          ],
+          "capas": ["F", "U"],
           "x": 30,
           "y": 300,
           "sellada": true
@@ -14082,9 +13716,7 @@
           "id": "B",
           "forma": "frasco",
           "cap": 1,
-          "capas": [
-            "C"
-          ],
+          "capas": ["C"],
           "x": 105,
           "y": 300
         },
@@ -14092,10 +13724,7 @@
           "id": "C",
           "forma": "frasco",
           "cap": 2,
-          "capas": [
-            "U",
-            "G"
-          ],
+          "capas": ["U", "G"],
           "x": 180,
           "y": 300
         },
@@ -14103,12 +13732,7 @@
           "id": "E",
           "forma": "frasco",
           "cap": 5,
-          "capas": [
-            "U",
-            "F",
-            "G",
-            "F"
-          ],
+          "capas": ["U", "F", "G", "F"],
           "x": 255,
           "y": 300
         },
@@ -14244,7 +13868,7 @@
       "id": 92,
       "region": 9,
       "titulo": "Burbujas de caramelo",
-      "minimo": 12,
+      "minimo": 13,
       "ensena": "Cinco frascos y poco sitio libre: planifica antes de mover. Usa la Reserva para apartar lo que estorba.",
       "intro": [],
       "guia": [],
@@ -14263,10 +13887,7 @@
           "id": "A",
           "forma": "frasco",
           "cap": 2,
-          "capas": [
-            "U",
-            "F"
-          ],
+          "capas": ["U", "F"],
           "x": 30,
           "y": 300
         },
@@ -14282,9 +13903,7 @@
           "id": "C",
           "forma": "frasco",
           "cap": 3,
-          "capas": [
-            "C"
-          ],
+          "capas": ["C"],
           "x": 180,
           "y": 300
         },
@@ -14292,10 +13911,7 @@
           "id": "E",
           "forma": "frasco",
           "cap": 3,
-          "capas": [
-            "F",
-            "M"
-          ],
+          "capas": ["F", "M"],
           "x": 255,
           "y": 300
         },
@@ -14303,9 +13919,7 @@
           "id": "F",
           "forma": "frasco",
           "cap": 1,
-          "capas": [
-            "M"
-          ],
+          "capas": ["M"],
           "x": 330,
           "y": 300
         },
@@ -14432,7 +14046,7 @@
       "id": 93,
       "region": 9,
       "titulo": "Fumarolas de azúcar",
-      "minimo": 16,
+      "minimo": 17,
       "ensena": "Cinco frascos y poco sitio libre: planifica antes de mover. Un bloque de chocolate tapa un tubo: sólo el Caramelo lo funde.",
       "intro": [],
       "guia": [],
@@ -14450,11 +14064,7 @@
           "id": "A",
           "forma": "frasco",
           "cap": 5,
-          "capas": [
-            "U",
-            "C",
-            "M"
-          ],
+          "capas": ["U", "C", "M"],
           "x": 30,
           "y": 300
         },
@@ -14462,9 +14072,7 @@
           "id": "B",
           "forma": "frasco",
           "cap": 2,
-          "capas": [
-            "M"
-          ],
+          "capas": ["M"],
           "x": 105,
           "y": 300
         },
@@ -14472,9 +14080,7 @@
           "id": "C",
           "forma": "frasco",
           "cap": 1,
-          "capas": [
-            "G"
-          ],
+          "capas": ["G"],
           "x": 180,
           "y": 300
         },
@@ -14482,9 +14088,7 @@
           "id": "E",
           "forma": "frasco",
           "cap": 1,
-          "capas": [
-            "U"
-          ],
+          "capas": ["U"],
           "x": 255,
           "y": 300
         },
@@ -14492,10 +14096,7 @@
           "id": "F",
           "forma": "frasco",
           "cap": 4,
-          "capas": [
-            "U",
-            "M"
-          ],
+          "capas": ["U", "M"],
           "x": 330,
           "y": 300
         }
@@ -14619,7 +14220,7 @@
       "id": 94,
       "region": 9,
       "titulo": "El borde del cráter",
-      "minimo": 16,
+      "minimo": 17,
       "ensena": "Cinco frascos y poco sitio libre: planifica antes de mover. Un bloque de chocolate tapa un tubo: sólo el Caramelo lo funde.",
       "intro": [],
       "guia": [],
@@ -14638,9 +14239,7 @@
           "id": "A",
           "forma": "frasco",
           "cap": 2,
-          "capas": [
-            "C"
-          ],
+          "capas": [],
           "x": 30,
           "y": 300
         },
@@ -14648,11 +14247,7 @@
           "id": "B",
           "forma": "frasco",
           "cap": 4,
-          "capas": [
-            "M",
-            "M",
-            "M"
-          ],
+          "capas": ["M", "M", "M"],
           "x": 105,
           "y": 300,
           "sellada": true
@@ -14669,10 +14264,7 @@
           "id": "E",
           "forma": "frasco",
           "cap": 3,
-          "capas": [
-            "M",
-            "G"
-          ],
+          "capas": ["M", "G"],
           "x": 255,
           "y": 300
         },
@@ -14680,11 +14272,7 @@
           "id": "F",
           "forma": "frasco",
           "cap": 5,
-          "capas": [
-            "C",
-            "M",
-            "M"
-          ],
+          "capas": ["C", "M", "M"],
           "x": 330,
           "y": 300
         }
@@ -14978,7 +14566,7 @@
       "compuertas": [
         {
           "ruta": [
-            "gE",
+            "gC",
             0
           ],
           "en": 0.5,
@@ -15014,7 +14602,7 @@
       "region": 9,
       "jefe": true,
       "titulo": "El Cráter Dorado",
-      "minimo": 16,
+      "minimo": 14,
       "ensena": "Cinco frascos y poco sitio libre: planifica antes de mover. La cápsula sólo se llena y se vacía por tubos.",
       "intro": [],
       "guia": [],
@@ -15039,9 +14627,7 @@
           "id": "B",
           "forma": "frasco",
           "cap": 2,
-          "capas": [
-            "M"
-          ],
+          "capas": ["M"],
           "x": 105,
           "y": 300
         },
@@ -15049,11 +14635,7 @@
           "id": "C",
           "forma": "frasco",
           "cap": 5,
-          "capas": [
-            "C",
-            "F",
-            "M"
-          ],
+          "capas": ["F", "M"],
           "x": 180,
           "y": 300
         },
@@ -15061,9 +14643,7 @@
           "id": "E",
           "forma": "frasco",
           "cap": 1,
-          "capas": [
-            "G"
-          ],
+          "capas": ["G"],
           "x": 255,
           "y": 300
         },
@@ -15071,11 +14651,7 @@
           "id": "F",
           "forma": "frasco",
           "cap": 3,
-          "capas": [
-            "G",
-            "C",
-            "M"
-          ],
+          "capas": ["G", "C", "M"],
           "x": 330,
           "y": 300
         }
@@ -15423,9 +14999,7 @@
           "id": "A",
           "forma": "frasco",
           "cap": 1,
-          "capas": [
-            "C"
-          ],
+          "capas": [],
           "x": 45,
           "y": 300
         },
@@ -15433,12 +15007,7 @@
           "id": "B",
           "forma": "frasco",
           "cap": 5,
-          "capas": [
-            "M",
-            "M",
-            "B",
-            "C"
-          ],
+          "capas": ["M", "M", "B", "C"],
           "x": 135,
           "y": 300
         },
@@ -15446,9 +15015,7 @@
           "id": "C",
           "forma": "frasco",
           "cap": 1,
-          "capas": [
-            "M"
-          ],
+          "capas": ["M"],
           "x": 225,
           "y": 300
         },
@@ -15456,9 +15023,7 @@
           "id": "E",
           "forma": "frasco",
           "cap": 2,
-          "capas": [
-            "B"
-          ],
+          "capas": ["B"],
           "x": 315,
           "y": 300
         },
@@ -15627,7 +15192,7 @@
       "id": 99,
       "region": 10,
       "titulo": "Recetas olvidadas",
-      "minimo": 14,
+      "minimo": 15,
       "ensena": "La báscula abre su puente al llegar al peso marcado. La Uva pesa 2 y se hunde al fondo.",
       "intro": [],
       "guia": [],
@@ -15645,12 +15210,7 @@
           "id": "A",
           "forma": "frasco",
           "cap": 5,
-          "capas": [
-            "F",
-            "C",
-            "C",
-            "U"
-          ],
+          "capas": ["F", "C", "U"],
           "x": 60,
           "y": 300
         },
@@ -15658,10 +15218,7 @@
           "id": "B",
           "forma": "frasco",
           "cap": 4,
-          "capas": [
-            "C",
-            "F"
-          ],
+          "capas": ["C", "F"],
           "x": 180,
           "y": 300
         },
@@ -15669,9 +15226,7 @@
           "id": "C",
           "forma": "frasco",
           "cap": 1,
-          "capas": [
-            "U"
-          ],
+          "capas": ["U"],
           "x": 300,
           "y": 300,
           "sellada": true
@@ -15818,10 +15373,7 @@
           "id": "A",
           "forma": "frasco",
           "cap": 4,
-          "capas": [
-            "U",
-            "L"
-          ],
+          "capas": ["U", "L"],
           "x": 60,
           "y": 300,
           "sellada": true
@@ -15830,12 +15382,7 @@
           "id": "B",
           "forma": "frasco",
           "cap": 5,
-          "capas": [
-            "C",
-            "L",
-            "C",
-            "G"
-          ],
+          "capas": ["C", "L", "G"],
           "x": 180,
           "y": 300
         },
@@ -15843,12 +15390,7 @@
           "id": "C",
           "forma": "frasco",
           "cap": 5,
-          "capas": [
-            "G",
-            "G",
-            "L",
-            "U"
-          ],
+          "capas": ["G", "G", "L", "U"],
           "x": 300,
           "y": 300
         }
@@ -17017,10 +16559,7 @@
           "id": "A",
           "forma": "frasco",
           "cap": 3,
-          "capas": [
-            "C",
-            "M"
-          ],
+          "capas": ["C", "M"],
           "x": 45,
           "y": 300
         },
@@ -17028,11 +16567,7 @@
           "id": "B",
           "forma": "frasco",
           "cap": 4,
-          "capas": [
-            "G",
-            "C",
-            "C"
-          ],
+          "capas": ["G", "C"],
           "x": 135,
           "y": 300
         },
@@ -17040,9 +16575,7 @@
           "id": "C",
           "forma": "frasco",
           "cap": 1,
-          "capas": [
-            "C"
-          ],
+          "capas": ["C"],
           "x": 225,
           "y": 300
         },
@@ -17050,9 +16583,7 @@
           "id": "E",
           "forma": "frasco",
           "cap": 2,
-          "capas": [
-            "M"
-          ],
+          "capas": ["M"],
           "x": 315,
           "y": 300
         },
@@ -17420,10 +16951,7 @@
           "id": "B",
           "forma": "frasco",
           "cap": 5,
-          "capas": [
-            "C",
-            "G"
-          ],
+          "capas": ["G"],
           "x": 105,
           "y": 300
         },
@@ -17431,9 +16959,7 @@
           "id": "C",
           "forma": "frasco",
           "cap": 2,
-          "capas": [
-            "C"
-          ],
+          "capas": ["C"],
           "x": 180,
           "y": 300
         },
@@ -17441,12 +16967,7 @@
           "id": "E",
           "forma": "frasco",
           "cap": 5,
-          "capas": [
-            "C",
-            "C",
-            "C",
-            "G"
-          ],
+          "capas": ["C", "C", "C", "G"],
           "x": 255,
           "y": 300
         },
@@ -17668,10 +17189,7 @@
           "id": "A",
           "forma": "frasco",
           "cap": 5,
-          "capas": [
-            "F",
-            "B"
-          ],
+          "capas": ["F", "B"],
           "x": 60,
           "y": 300
         },
@@ -17679,9 +17197,7 @@
           "id": "B",
           "forma": "frasco",
           "cap": 1,
-          "capas": [
-            "B"
-          ],
+          "capas": ["B"],
           "x": 180,
           "y": 300,
           "sellada": true
@@ -17690,12 +17206,7 @@
           "id": "C",
           "forma": "frasco",
           "cap": 5,
-          "capas": [
-            "C",
-            "C",
-            "B",
-            "F"
-          ],
+          "capas": ["C", "B", "F"],
           "x": 300,
           "y": 300
         }
@@ -17999,7 +17510,7 @@
       "id": 111,
       "region": 11,
       "titulo": "La escalera de caramelo",
-      "minimo": 20,
+      "minimo": 22,
       "ensena": "Un bloque de chocolate tapa un tubo: sólo el Caramelo lo funde. La cápsula sólo se llena y se vacía por tubos.",
       "intro": [],
       "guia": [],
@@ -18017,11 +17528,7 @@
           "id": "A",
           "forma": "frasco",
           "cap": 3,
-          "capas": [
-            "C",
-            "G",
-            "F"
-          ],
+          "capas": ["C", "G", "F"],
           "x": 45,
           "y": 300
         },
@@ -18029,11 +17536,7 @@
           "id": "B",
           "forma": "frasco",
           "cap": 3,
-          "capas": [
-            "B",
-            "F",
-            "G"
-          ],
+          "capas": ["B", "F", "G"],
           "x": 135,
           "y": 300
         },
@@ -18049,9 +17552,7 @@
           "id": "E",
           "forma": "frasco",
           "cap": 4,
-          "capas": [
-            "G"
-          ],
+          "capas": ["G"],
           "x": 315,
           "y": 300
         }
@@ -18203,12 +17704,7 @@
           "id": "A",
           "forma": "frasco",
           "cap": 5,
-          "capas": [
-            "F",
-            "G",
-            "C",
-            "F"
-          ],
+          "capas": ["F", "G", "C", "F"],
           "x": 60,
           "y": 300
         },
@@ -18216,11 +17712,7 @@
           "id": "B",
           "forma": "frasco",
           "cap": 3,
-          "capas": [
-            "F",
-            "C",
-            "C"
-          ],
+          "capas": ["F", "C", "C"],
           "x": 180,
           "y": 300,
           "sellada": true
@@ -18229,9 +17721,7 @@
           "id": "C",
           "forma": "frasco",
           "cap": 1,
-          "capas": [
-            "G"
-          ],
+          "capas": ["G"],
           "x": 300,
           "y": 300
         },
@@ -18390,7 +17880,7 @@
       "id": 113,
       "region": 11,
       "titulo": "La cocina real",
-      "minimo": 15,
+      "minimo": 17,
       "ensena": "Dos tuberías unen los frascos de arriba: úsalas para reordenar las capas. El matraz entra y sale de una medida en una.",
       "intro": [],
       "guia": [],
@@ -18409,11 +17899,7 @@
           "id": "A",
           "forma": "matraz",
           "cap": 5,
-          "capas": [
-            "F",
-            "L",
-            "F"
-          ],
+          "capas": ["F", "L", "F"],
           "x": 60,
           "y": 300
         },
@@ -18421,10 +17907,7 @@
           "id": "B",
           "forma": "frasco",
           "cap": 4,
-          "capas": [
-            "B",
-            "F"
-          ],
+          "capas": ["B", "F"],
           "x": 180,
           "y": 300
         },
@@ -18432,12 +17915,7 @@
           "id": "C",
           "forma": "frasco",
           "cap": 5,
-          "capas": [
-            "B",
-            "L",
-            "C",
-            "B"
-          ],
+          "capas": ["B", "L", "C", "B"],
           "x": 300,
           "y": 300,
           "sellada": true
@@ -18581,7 +18059,7 @@
       "id": 114,
       "region": 11,
       "titulo": "El baile de los sabores",
-      "minimo": 15,
+      "minimo": 14,
       "ensena": "Dos tuberías unen los frascos de arriba: úsalas para reordenar las capas. Un bloque de chocolate tapa un tubo: sólo el Caramelo lo funde.",
       "intro": [],
       "guia": [],
@@ -18599,9 +18077,7 @@
           "id": "A",
           "forma": "frasco",
           "cap": 4,
-          "capas": [
-            "C"
-          ],
+          "capas": [],
           "x": 60,
           "y": 300
         },
@@ -18609,12 +18085,7 @@
           "id": "B",
           "forma": "frasco",
           "cap": 5,
-          "capas": [
-            "M",
-            "M",
-            "M",
-            "M"
-          ],
+          "capas": ["M", "M", "M", "M"],
           "x": 180,
           "y": 300
         },
@@ -18622,13 +18093,7 @@
           "id": "C",
           "forma": "frasco",
           "cap": 5,
-          "capas": [
-            "B",
-            "M",
-            "C",
-            "M",
-            "B"
-          ],
+          "capas": ["B", "M", "C", "M", "B"],
           "x": 300,
           "y": 300
         }
@@ -18811,9 +18276,7 @@
           "id": "B",
           "forma": "frasco",
           "cap": 1,
-          "capas": [
-            "G"
-          ],
+          "capas": ["G"],
           "x": 105,
           "y": 300
         },
@@ -18821,9 +18284,7 @@
           "id": "C",
           "forma": "frasco",
           "cap": 1,
-          "capas": [
-            "C"
-          ],
+          "capas": ["C"],
           "x": 180,
           "y": 300
         },
@@ -18831,11 +18292,7 @@
           "id": "E",
           "forma": "frasco",
           "cap": 5,
-          "capas": [
-            "G",
-            "C",
-            "U"
-          ],
+          "capas": ["G", "U"],
           "x": 255,
           "y": 300
         },
@@ -18843,11 +18300,7 @@
           "id": "F",
           "forma": "frasco",
           "cap": 4,
-          "capas": [
-            "C",
-            "G",
-            "U"
-          ],
+          "capas": ["C", "G", "U"],
           "x": 330,
           "y": 300
         }
@@ -18978,10 +18431,7 @@
           "id": "A",
           "forma": "frasco",
           "cap": 3,
-          "capas": [
-            "C",
-            "M"
-          ],
+          "capas": ["C", "M"],
           "x": 60,
           "y": 300,
           "sellada": true
@@ -18990,12 +18440,7 @@
           "id": "B",
           "forma": "frasco",
           "cap": 5,
-          "capas": [
-            "C",
-            "M",
-            "G",
-            "M"
-          ],
+          "capas": ["C", "M", "G", "M"],
           "x": 180,
           "y": 300
         },
@@ -19003,10 +18448,7 @@
           "id": "C",
           "forma": "frasco",
           "cap": 4,
-          "capas": [
-            "M",
-            "G"
-          ],
+          "capas": ["M", "G"],
           "x": 300,
           "y": 300
         }
@@ -19356,11 +18798,7 @@
           "id": "A",
           "forma": "frasco",
           "cap": 5,
-          "capas": [
-            "G",
-            "C",
-            "G"
-          ],
+          "capas": ["G", "C", "G"],
           "x": 60,
           "y": 300
         },
@@ -19368,11 +18806,7 @@
           "id": "B",
           "forma": "matraz",
           "cap": 3,
-          "capas": [
-            "C",
-            "C",
-            "C"
-          ],
+          "capas": ["C", "C"],
           "x": 180,
           "y": 300
         },
@@ -19380,10 +18814,7 @@
           "id": "C",
           "forma": "frasco",
           "cap": 3,
-          "capas": [
-            "C",
-            "G"
-          ],
+          "capas": ["C", "G"],
           "x": 300,
           "y": 300,
           "sellada": true
@@ -19511,7 +18942,7 @@
       "id": 119,
       "region": 11,
       "titulo": "La antesala",
-      "minimo": 14,
+      "minimo": 15,
       "ensena": "Cinco frascos y poco sitio libre: planifica antes de mover. Un bloque de chocolate tapa un tubo: sólo el Caramelo lo funde.",
       "intro": [],
       "guia": [],
@@ -19530,12 +18961,7 @@
           "id": "A",
           "forma": "frasco",
           "cap": 5,
-          "capas": [
-            "M",
-            "F",
-            "F",
-            "F"
-          ],
+          "capas": ["M", "F", "F", "F"],
           "x": 30,
           "y": 300
         },
@@ -19551,9 +18977,7 @@
           "id": "C",
           "forma": "frasco",
           "cap": 4,
-          "capas": [
-            "G"
-          ],
+          "capas": ["G"],
           "x": 180,
           "y": 300
         },
@@ -19561,9 +18985,7 @@
           "id": "E",
           "forma": "frasco",
           "cap": 2,
-          "capas": [
-            "C"
-          ],
+          "capas": ["C"],
           "x": 255,
           "y": 300
         },
@@ -19571,9 +18993,7 @@
           "id": "F",
           "forma": "frasco",
           "cap": 1,
-          "capas": [
-            "M"
-          ],
+          "capas": ["M"],
           "x": 330,
           "y": 300
         }

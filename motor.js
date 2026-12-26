@@ -175,13 +175,13 @@
     var fundido = 0;
     if (s.sello[b]) {
       if (m !== 'C') return fallo('Sello de chocolate duro: sólo el Caramelo Ígneo lo funde.', [b], 'sello_destino');
-      delete s.sello[b]; fundido = 1; disp -= 1;
+      delete s.sello[b]; fundido = 1; // el calor del caramelo funde el sello sin gastarse
       ev.push({ k: 'funde', id: b });
     }
     var hueco = vb.cap - s.v[b].length;
     var n = Math.min(disp, hueco);
     if (n <= 0 && !fundido) return fallo('No cabe: el recipiente está lleno.', [b], 'lleno');
-    s.v[a].splice(s.v[a].length - (n + fundido), n + fundido);
+    s.v[a].splice(s.v[a].length - n, n);
     for (var i = 0; i < n; i++) s.v[b].push(m);
     var r = asentar(s.v[b], vb.forma === 'alambique');
     ev.unshift({ k: 'vierte', de: a, a: b, m: m, n: n });
@@ -211,14 +211,14 @@
       var c = ix.comp[comps[i]];
       if (compuertaAbierta(nivel, s, c.id)) continue;
       if (c.tipo === 'chocolate' && m === 'C') {
-        s.fijo[c.id] = true; gastado += 1; disp -= 1;
+        s.fijo[c.id] = true; gastado += 1; // se funde con el calor: no gasta caramelo
         ev.push({ k: 'funde', id: c.id });
-        if (disp <= 0) break;
         continue;
       }
       var msg = c.tipo === 'chocolate' ? 'Un bloque de chocolate tapa el tubo: sólo el caramelo lo funde.'
         : c.tipo === 'regaliz' ? 'Falta el puente de regaliz: hay que hacerlo brotar con Matcha.'
         : 'La compuerta está cerrada: busca qué mecanismo la levanta.';
+      if (gastado) { disp = 0; break; } // ya fundió un bloque: el caramelo se queda en su recipiente
       return fallo(msg, [c.id], 'cerrado_' + c.tipo);
     }
     var n = 0;
@@ -229,17 +229,18 @@
       } else {
         var o = ix.obj[r.a];
         if (o.pide) {
-          if (!o.pide[m]) return fallo((o.nombre || 'El objetivo') + ' rechaza ' + MATERIA[m].nombre + '.', [o.id], 'rechaza', { obj: o.id, m: m });
-          n = Math.min(disp, o.pide[m] - s.tiene[o.id][m]);
+          if (!o.pide[m] && !gastado) return fallo((o.nombre || 'El objetivo') + ' rechaza ' + MATERIA[m].nombre + '.', [o.id], 'rechaza', { obj: o.id, m: m });
+          n = o.pide[m] ? Math.min(disp, o.pide[m] - s.tiene[o.id][m]) : 0;
           if (n <= 0 && !gastado) return fallo('Ya tiene todo el ' + MATERIA[m].nombre + ' que pide.', [o.id], 'sobra', { obj: o.id, m: m });
         } else {
-          if (o.materia !== m) return fallo((o.nombre || 'El objetivo') + ' rechaza ' + MATERIA[m].nombre + '.', [o.id], 'rechaza', { obj: o.id, m: m });
-          n = Math.min(disp, o.necesita - s.tiene[o.id]);
+          if (o.materia !== m && !gastado) return fallo((o.nombre || 'El objetivo') + ' rechaza ' + MATERIA[m].nombre + '.', [o.id], 'rechaza', { obj: o.id, m: m });
+          n = o.materia === m ? Math.min(disp, o.necesita - s.tiene[o.id]) : 0;
           if (n <= 0 && !gastado) return fallo('Ya está restaurado: no necesita más.', [o.id], 'completo');
         }
       }
     }
-    var quitar = n + gastado;
+    n = Math.max(0, n);
+    var quitar = n;
     if (chimenea) s.v[g.de].splice(capas.length - quitar, quitar);
     else s.v[g.de].splice(0, quitar);
     if (n > 0) {

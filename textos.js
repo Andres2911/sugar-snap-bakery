@@ -55,6 +55,7 @@
       cofre_premio: '+{m} monedas', cofre_dulce: '¡Y un dulce nuevo para tu vitrina: {t}!',
       cofre_explica: 'Vuelve cada día: el premio crece con la racha. El día 7 trae un dulce de regalo.',
       // Pantalla de nivel
+      valvula_a: 'Va a {d}', previa_aria: 'Saldrán {n} de {m} hacia {d}', queda: 'Queda {n}', de_una: '¡De una vez!', energia: 'Energía dulce', energia_movs: '+2 movimientos', energia_monedas: '+5 monedas', prisa: 'Tiene prisa', prisa_ok: '¡Primero! +10', prisa_d: 'El cliente de la corona tiene prisa: si lo sirves primero, ganas monedas extra.',
       vapor: '¡Vapor!', fundido: '¡Fundido!', restaurado: '¡Restaurado!',
       capsula_sin_boca: 'Las cápsulas no tienen boca: sólo se llenan y vacían por tubos.',
       vacio_origen: 'Está vacío: elige un recipiente con materia para trasvasar.',
@@ -112,8 +113,8 @@
       pista_gv: 'Pista: primero gira la válvula para que apunte hacia {d}; después toca {que} {de_o}.',
       pista_mas: 'Si vuelves a pedir pista aquí, Grumble lo hará por ti.', p_hago: '¡Mira! Esta vez lo hago yo.',
       ctl_mover: 'Mover materia', ctl_mover_d: 'Arrastra un recipiente hasta otro, o toca uno y después el otro. Pasa la capa de arriba. Una flecha blanca marca dónde se puede echar.',
-      ctl_grifo: 'Grifo · botón rosa', ctl_grifo_d: 'Vacía por el tubo lo que está ABAJO del recipiente.',
-      ctl_valvula: 'Válvula · rueda dorada', ctl_valvula_d: 'Su flecha elige el tubo por el que sale el grifo. Tócala, gírala arrastrando o toca el tubo. Es gratis.',
+      ctl_grifo: 'Grifo', ctl_grifo_d: 'Saca lo que está ABAJO. Su botón enseña el color y cuántas medidas saldrán: sólo sale lo que el dulce necesita, el resto se queda en el frasco.',
+      ctl_valvula: 'Válvula', ctl_valvula_d: 'Flecha verde: tubo abierto. Tapón rojo: tubo cerrado. Elige el tubo por el que sale el grifo. Tócala, gírala arrastrando o toca el tubo. Es gratis.',
       ctl_chimenea: 'Chimenea · botón lila', ctl_chimenea_d: 'Saca el vapor por arriba.',
       ctl_puente: 'Puentes y compuertas', ctl_puente_d: 'Cuadrado de color = cerrado. Marca verde = abierto. La línea de puntos te dice qué lo abre.',
       ctl_pide: 'Lo que pide un objetivo', ctl_pide_d: 'Cada circulito es una medida. Se rellenan al entregarlas.',
@@ -177,6 +178,7 @@
       cofre_titulo: 'Daily chest', cofre_racha: 'Streak: day {n} of 7', cofre_abrir: 'Open chest',
       cofre_premio: '+{m} coins', cofre_dulce: 'And a new sweet for your showcase: {t}!',
       cofre_explica: 'Come back every day: the prize grows with your streak. Day 7 brings a free sweet.',
+      valvula_a: 'Goes to {d}', previa_aria: '{n} of {m} will flow to {d}', queda: '{n} left', de_una: 'All in one!', energia: 'Sweet energy', energia_movs: '+2 moves', energia_monedas: '+5 coins', prisa: 'In a hurry', prisa_ok: 'First! +10', prisa_d: 'The customer with the crown is in a hurry: serve them first for extra coins.',
       vapor: 'Steam!', fundido: 'Melted!', restaurado: 'Restored!',
       capsula_sin_boca: 'Capsules have no mouth: they are only filled and emptied through pipes.',
       vacio_origen: "It's empty: pick a container with matter to pour.",
@@ -227,8 +229,8 @@
       pista_gv: 'Hint: first turn the valve so it points to {d}; then tap {que} {de_o}.',
       pista_mas: 'Ask for a hint again here and Grumble will do it for you.', p_hago: "Watch! I'll do this one.",
       ctl_mover: 'Move matter', ctl_mover_d: 'Drag a container onto another, or tap one and then the other. The top layer moves. A white arrow shows where you can pour.',
-      ctl_grifo: 'Tap · pink button', ctl_grifo_d: 'Empties what is at the BOTTOM of the container through its pipe.',
-      ctl_valvula: 'Valve · golden wheel', ctl_valvula_d: 'Its arrow picks the pipe the tap uses. Tap it, drag it around or tap the pipe. It is free.',
+      ctl_grifo: 'Tap', ctl_grifo_d: 'Lets out what is at the BOTTOM. Its button shows the color and how many measures will flow: only what the treat needs comes out, the rest stays in the jar.',
+      ctl_valvula: 'Valve', ctl_valvula_d: 'Green arrow: open pipe. Red plug: closed pipe. It picks the pipe the tap uses. Tap it, drag it around or tap the pipe. It is free.',
       ctl_chimenea: 'Chimney · lilac button', ctl_chimenea_d: 'Lets steam out from the top.',
       ctl_puente: 'Bridges and gates', ctl_puente_d: 'Colored square = closed. Green check = open. The dotted line shows what opens it.',
       ctl_pide: 'What a goal needs', ctl_pide_d: 'Each little circle is one measure. They fill up as you deliver them.',
@@ -332,7 +334,7 @@
     ['alambique', ['Alambique: receta del vapor', 'Tiene fuego debajo. Dentro, 1 Caramelo + 1 Menta = 2 Vapor de Azúcar.'], ['Still: the steam recipe', 'It has a fire underneath. Inside it, 1 Caramel + 1 Mint = 2 Sugar Steam.']],
     ['chimenea', ['Chimenea (botón lila)', 'Saca el vapor por arriba. El molinillo gira con vapor.'], ['Chimney (lilac button)', 'Lets steam out from the top. The pinwheel spins with steam.']],
     ['compuerta', ['Compuerta de estrella', 'Se abre al restaurar el objetivo unido a ella por la línea rosa.'], ['Star gate', 'It opens when you restore the goal linked to it by the pink line.']],
-    ['sello', ['Sello de chocolate', 'Tapa la boca y la chimenea. Verter Caramelo encima lo funde y gasta 1 medida.'], ['Chocolate seal', 'Blocks the mouth and the chimney. Pouring Caramel on it melts it and uses 1 measure.']],
+    ['sello', ['Sello de chocolate', 'Tapa la boca y la chimenea. El calor del Caramelo lo funde al verterlo encima, sin gastarse.'], ['Chocolate seal', 'Blocks the mouth and the chimney. The heat of the Caramel poured on it melts it, and none is used up.']],
     ['regaliz', ['Puente de regaliz', 'El hueco punteado se llena de regaliz al alimentar la Semilla de Matcha.'], ['Licorice bridge', 'The dotted gap fills with licorice when you feed the Matcha Seed.']],
     ['cristal', ['Tubo de cristal', 'El tubo azul claro sólo deja pasar la Menta Fluida.'], ['Crystal pipe', 'The light blue pipe only lets Flowing Mint through.']],
     ['matraz', ['Matraz', 'Cuello estrecho: entra y sale de una medida en una. Sirve para dosificar.'], ['Flask', 'Narrow neck: things go in and out one measure at a time. Great for measuring.']],
@@ -387,7 +389,7 @@
 
   // Mesas del obrador (aspecto del tablero)
   var MESAS = [
-    ['madera', 'Madera de roble', 'Oak wood', 0],
+    ['madera', 'Noche de caramelo', 'Candy night', 0],
     ['menta', 'Baldosas de menta', 'Mint tiles', 80],
     ['chocolate', 'Chocolate negro', 'Dark chocolate', 120],
     ['galaxia', 'Noche galáctica', 'Galactic night', 200]

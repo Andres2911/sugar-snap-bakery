@@ -69,10 +69,10 @@
     },
     6: {
       titulo: 'The Ancient Oven',
-      ensena: 'A hard chocolate seal blocks the mouth and the chimney. Pouring caramel on it melts it (and uses 1 measure).',
+      ensena: 'A hard chocolate seal blocks the mouth and the chimney. The heat of the caramel poured on top melts it, and none is used up.',
       intro: ['The Ancient Oven. My grandmother baked the Primordial Heart cake right here.'],
       guia: ['The still has a hard chocolate seal: it blocks the mouth and the chimney.',
-        "Pouring Caramel on top melts it, but it uses 1 measure. That's exactly what the Spark is for!",
+        "Pour Caramel on top: its heat melts the seal and all the caramel goes in. That's exactly what the Spark is for!",
         "The oven needs the scale's bridge and the pinwheel's gate. Use everything you've learned."],
       fin: 'The oven burns again! The first Fragment of the Heart was inside.',
       ingenio: 'Solve it without hints',
