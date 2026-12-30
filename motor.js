@@ -175,16 +175,17 @@
     var fundido = 0;
     if (s.sello[b]) {
       if (m !== 'C') return fallo('Sello de chocolate duro: sólo el Caramelo Ígneo lo funde.', [b], 'sello_destino');
-      delete s.sello[b]; fundido = 1; // el calor del caramelo funde el sello sin gastarse
+      delete s.sello[b]; fundido = 1; // funde el sello y entra; si no cabe nada, una medida se disuelve con el chocolate
       ev.push({ k: 'funde', id: b });
     }
     var hueco = vb.cap - s.v[b].length;
     var n = Math.min(disp, hueco);
     if (n <= 0 && !fundido) return fallo('No cabe: el recipiente está lleno.', [b], 'lleno');
-    s.v[a].splice(s.v[a].length - n, n);
+    var disuelto = fundido && n <= 0 ? 1 : 0; n = Math.max(0, n);
+    s.v[a].splice(s.v[a].length - n - disuelto, n + disuelto);
     for (var i = 0; i < n; i++) s.v[b].push(m);
     var r = asentar(s.v[b], vb.forma === 'alambique');
-    ev.unshift({ k: 'vierte', de: a, a: b, m: m, n: n });
+    ev.unshift({ k: 'vierte', de: a, a: b, m: m, n: n, disuelto: disuelto });
     if (r) ev.push({ k: 'reacciona', id: b, n: r });
     actualizar(nivel, s, ev);
     return { ok: true, estado: s, ev: ev };
@@ -211,14 +212,14 @@
       var c = ix.comp[comps[i]];
       if (compuertaAbierta(nivel, s, c.id)) continue;
       if (c.tipo === 'chocolate' && m === 'C') {
-        s.fijo[c.id] = true; gastado += 1; // se funde con el calor: no gasta caramelo
+        s.fijo[c.id] = true; gastado += 1;
         ev.push({ k: 'funde', id: c.id });
         continue;
       }
       var msg = c.tipo === 'chocolate' ? 'Un bloque de chocolate tapa el tubo: sólo el caramelo lo funde.'
         : c.tipo === 'regaliz' ? 'Falta el puente de regaliz: hay que hacerlo brotar con Matcha.'
         : 'La compuerta está cerrada: busca qué mecanismo la levanta.';
-      if (gastado) { disp = 0; break; } // ya fundió un bloque: el caramelo se queda en su recipiente
+      if (gastado) { disp = 0; break; } // fundió un bloque pero más adelante hay otro paso cerrado
       return fallo(msg, [c.id], 'cerrado_' + c.tipo);
     }
     var n = 0;
@@ -240,7 +241,8 @@
       }
     }
     n = Math.max(0, n);
-    var quitar = n;
+    // El caramelo que funde y no puede seguir se disuelve con el chocolate: siempre gasta una medida
+    var disuelto = gastado && !n ? 1 : 0, quitar = n + disuelto;
     if (chimenea) s.v[g.de].splice(capas.length - quitar, quitar);
     else s.v[g.de].splice(0, quitar);
     if (n > 0) {
@@ -251,7 +253,7 @@
       } else if (ix.obj[r.a].pide) s.tiene[r.a][m] += n;
       else s.tiene[r.a] += n;
     }
-    ev.unshift({ k: 'fluye', grifo: g.id, ruta: ruta || 0, m: m, n: n, a: r.a, gastado: gastado });
+    ev.unshift({ k: 'fluye', grifo: g.id, ruta: ruta || 0, m: m, n: n, a: r.a, gastado: gastado, disuelto: disuelto });
     actualizar(nivel, s, ev);
     return { ok: true, estado: s, ev: ev };
   }

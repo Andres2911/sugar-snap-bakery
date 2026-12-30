@@ -349,7 +349,11 @@ function rellenar(base, p, r) {
   const suma = (m, k) => { cuenta[m] = (cuenta[m] || 0) + k; };
   sinTurb.forEach(o => { if (o.pide) for (const m in o.pide) suma(m, o.pide[m]); else suma(o.materia, o.necesita); });
   n.objetivos.filter(o => o.tipo === 'turbina').forEach(o => { suma('C', o.necesita / 2); suma('M', o.necesita / 2); });
-  // Fundir no gasta caramelo, pero hace falta tener al menos una medida para hacerlo
+  // El caramelo que funde un bloque pasa por el tubo si el destino lo acepta; si no, una medida se disuelve con el chocolate.
+  // Un sello de frasco necesita al menos una medida de caramelo a mano
+  const acepta = a => { const o = n.objetivos.find(x => x.id === a); return !o || (o.pide ? !!o.pide.C : o.materia === 'C'); };
+  const pierde = (n.compuertas || []).filter(c => { if (c.tipo !== 'chocolate') return false; const g = n.grifos.find(x => x.id === c.ruta[0]); return g && !acepta(g.rutas[c.ruta[1]].a); }).length;
+  if (pierde) suma('C', pierde);
   const falta = !cuenta.C && (n.vasijas.some(v => v.sellada) || (n.compuertas || []).some(c => c.tipo === 'chocolate')); if (falta) suma('C', 1);
   // Básculas sin grifo: su contrapeso se queda en ellas (es intencionado y se ve), así que se añade aparte
   n.vasijas.filter(v => v.bascula).forEach(v => {

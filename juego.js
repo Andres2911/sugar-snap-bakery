@@ -20,7 +20,7 @@
     B: { base: '#2b83ff', luz: '#9cc8ff', sombra: '#0b4cc0' }
   };
   // Pedido con prisa: el dulce que conviene servir primero (sale de la solución más corta de cada nivel)
-  var PRISA = { 8: 'TG', 10: 'T2', 11: 'TG', 12: 'TU', 13: 'T2', 14: 'T2', 15: 'T2', 16: 'T2', 17: 'T2', 18: 'T1', 19: 'T1', 20: 'T2', 21: 'T2', 22: 'T2', 23: 'T1', 24: 'T2', 25: 'T1', 26: 'T2', 27: 'T3', 28: 'T2', 29: 'T2', 30: 'T3', 31: 'T2', 32: 'T2', 33: 'T1', 34: 'T2', 35: 'T2', 36: 'T2', 37: 'T1', 38: 'T1', 39: 'T2', 40: 'T2', 41: 'T2', 42: 'T2', 43: 'T1', 44: 'T2', 45: 'T1', 46: 'T1', 47: 'T2', 48: 'T2', 49: 'T3', 50: 'T2', 51: 'T2', 52: 'T3', 53: 'T3', 54: 'T3', 55: 'T1', 56: 'T3', 57: 'T2', 58: 'T1', 59: 'T3', 60: 'T1', 61: 'T2', 62: 'T2', 63: 'T1', 64: 'T1', 65: 'T2', 66: 'T1', 67: 'T1', 68: 'T1', 69: 'T3', 70: 'T1', 71: 'T2', 72: 'T1', 73: 'T2', 74: 'T2', 75: 'T1', 76: 'T1', 77: 'T3', 78: 'T3', 79: 'T3', 80: 'T2', 81: 'T2', 82: 'T3', 83: 'T1', 84: 'T1', 85: 'T2', 86: 'T3', 87: 'T3', 88: 'T2', 89: 'T2', 90: 'T1', 91: 'T2', 92: 'T2', 93: 'T1', 94: 'T3', 95: 'T1', 96: 'T2', 97: 'T2', 98: 'T1', 99: 'T1', 100: 'T3', 101: 'T1', 102: 'T1', 103: 'T1', 104: 'T1', 105: 'T2', 106: 'T1', 107: 'T3', 108: 'T2', 109: 'T1', 110: 'T2', 111: 'T1', 112: 'T1', 113: 'T2', 114: 'T3', 115: 'T2', 116: 'T3', 117: 'T1', 118: 'T1', 119: 'T3', 120: 'T1' };
+  var PRISA = { 8: 'TG', 10: 'T2', 11: 'TG', 12: 'TU', 13: 'T2', 14: 'T2', 15: 'T2', 16: 'T2', 17: 'T2', 18: 'T1', 19: 'T1', 20: 'T2', 21: 'T2', 22: 'T2', 23: 'T1', 24: 'T2', 25: 'T1', 26: 'T2', 27: 'T3', 28: 'T2', 29: 'T2', 30: 'T3', 31: 'T2', 32: 'T2', 33: 'T1', 34: 'T2', 35: 'T2', 36: 'T2', 37: 'T2', 38: 'T1', 39: 'T2', 40: 'T2', 41: 'T2', 42: 'T2', 43: 'T1', 44: 'T2', 45: 'T1', 46: 'T1', 47: 'T2', 48: 'T2', 49: 'T3', 50: 'T2', 51: 'T2', 52: 'T3', 53: 'T3', 54: 'T3', 55: 'T1', 56: 'T3', 57: 'T2', 58: 'T1', 59: 'T3', 60: 'T1', 61: 'T2', 62: 'T2', 63: 'T1', 64: 'T3', 65: 'T2', 66: 'T1', 67: 'T1', 68: 'T1', 69: 'T3', 70: 'T1', 71: 'T2', 72: 'T1', 73: 'T2', 74: 'T2', 75: 'T1', 76: 'T1', 77: 'T3', 78: 'T3', 79: 'T3', 80: 'T2', 81: 'T2', 82: 'T3', 83: 'T1', 84: 'T1', 85: 'T2', 86: 'T3', 87: 'T3', 88: 'T2', 89: 'T2', 90: 'T1', 91: 'T2', 92: 'T2', 93: 'T1', 94: 'T2', 95: 'T1', 96: 'T2', 97: 'T2', 98: 'T1', 99: 'T1', 100: 'T3', 101: 'T1', 102: 'T1', 103: 'T1', 104: 'T1', 105: 'T2', 106: 'T1', 107: 'T3', 108: 'T2', 109: 'T1', 110: 'T2', 111: 'T1', 112: 'T1', 113: 'T2', 114: 'T3', 115: 'T2', 116: 'T3', 117: 'T1', 118: 'T1', 119: 'T1', 120: 'T1' };
   var RETRATO = { grumble: 'assets/grumble.webp', miga: 'assets/miga.webp', zippy: 'assets/zippy.webp', zappy: 'assets/zappy.webp' };
   // Posición de cada nivel sobre el mapa ilustrado (porcentaje del ancho/alto de la imagen)
   var NODOS = [[11.1, 88.1], [18.6, 79.5], [27.65, 75.1], [37.5, 76.2], [47.75, 75.7], [51.6, 62.7],
@@ -43,7 +43,7 @@
   var CLAVE = 'sugar-snap-bakery-v2';
   var BASE = function () {
     return { v: 2, niveles: {}, vistos: {}, guias: {}, notas: {}, prologo: false, idioma: null,
-      musica: true, efectos: true, voces: true, monedas: 0, vitrina: {}, mesa: 'madera', mesas: { madera: true },
+      musica: true, efectos: true, voces: true, extra: 0, eco: 2, fiestas: 0, vitrina: {}, mesa: 'madera', mesas: { madera: true },
       logros: {}, cont: { vapor: 0, fundidos: 0, sinPistas: 0, combos: 0 }, cofre: { ultimo: '', racha: 0 },
       vidas: { n: 5, desde: 0 }, rango: 0, avatar: 0,
       infinito: { nivel: 1, mejor: 0, pts: 0, sal: 0, actual: null }, diario: { fecha: '', hecho: '', racha: 0, pts: 0, nivel: null },
@@ -53,7 +53,7 @@
   var prog = BASE();
   try {
     var g0 = JSON.parse(PLAT ? PLAT.datos : localStorage.getItem(CLAVE));
-    if (g0 && g0.v === 2) prog = Object.assign(BASE(), g0);
+    if (g0 && g0.v === 2) prog = Object.assign(BASE(), { eco: g0.eco || 0 }, g0);
     else {
       // Migración desde la versión anterior (Alquimia): se conservan niveles, guías y notas
       var viejo = PLAT ? null : JSON.parse(localStorage.getItem('alquimia-fragmentos-v1'));
@@ -62,7 +62,7 @@
         if (viejo.sonido === 0 || viejo.sonido === false) { prog.musica = prog.efectos = prog.voces = false; }
         if (viejo.sonido === 1) prog.musica = false;
         Object.keys(prog.niveles).forEach(function (id) {
-          if (prog.niveles[id].res) { prog.monedas += 20; var p = dulceDeNivel(+id); if (p) prog.vitrina[p[0]] = true; }
+          if (prog.niveles[id].res) { var p = dulceDeNivel(+id); if (p) prog.vitrina[p[0]] = true; }
         });
       }
     }
@@ -77,45 +77,32 @@
   function dulceDeNivel(id) { return TX.VITRINA.filter(function (p) { return p[3] === id; })[0]; }
   function nVitrina() { return Object.keys(prog.vitrina).length; }
 
-  // ───────────────────────── Puntos y rangos ─────────────────────────
-  // [nombre ES, nombre EN, puntos necesarios, premio]
+  // ───────────────────────── Títulos: suben con las reformas de la pastelería ─────────────────────────
+  // [nombre ES, nombre EN, reformas necesarias, premio]
   var RANGOS = [
     ['Aprendiz', 'Apprentice', 0, null],
-    ['Pinche de cocina', 'Kitchen Helper', 1500, { monedas: 50 }],
-    ['Repostero', 'Pastry Cook', 4000, { vidaMax: 1, monedas: 50 }],
-    ['Maestro pastelero', 'Master Baker', 8000, { recarga: 10, monedas: 100 }],
-    ['Gran alquimista', 'Grand Alchemist', 14000, { vidaMax: 1, monedas: 150 }],
-    ['Leyenda de Auralia', 'Legend of Auralia', 22000, { monedas: 300, dulce: 'p30' }],
-    ['Guardián del Sabor', 'Flavor Guardian', 40000, { monedas: 300 }],
-    ['Alquimista Eterno', 'Eternal Alchemist', 70000, { vidaMax: 1, monedas: 500 }]
+    ['Pinche de cocina', 'Kitchen Helper', 3, null],
+    ['Repostero', 'Pastry Cook', 6, { vidaMax: 1 }],
+    ['Maestro pastelero', 'Master Baker', 10, { recarga: 10 }],
+    ['Gran alquimista', 'Grand Alchemist', 15, { vidaMax: 1 }],
+    ['Leyenda de Auralia', 'Legend of Auralia', 20, { recarga: 8 }],
+    ['Guardián del Sabor', 'Flavor Guardian', 25, { recarga: 6 }],
+    ['Alquimista Eterno', 'Eternal Alchemist', 29, { vidaMax: 1 }]
   ];
-  function puntosTotales() { var t = (prog.infinito.pts || 0) + (prog.diario.pts || 0); for (var id in prog.niveles) t += prog.niveles[id].pts || 0; return t; }
-  function rangoDe(pts) { var r = 0; RANGOS.forEach(function (x, i) { if (pts >= x[2]) r = i; }); return r; }
+  function rangoDe(obra) { var r = 0; RANGOS.forEach(function (x, i) { if (obra >= x[2]) r = i; }); return r; }
   function nombreRango(i) { return RANGOS[i][IDIOMA === 'en' ? 1 : 0]; }
-  function premioTexto(p) {
-    if (!p) return T('premio_ninguno');
-    var t = [];
-    if (p.vidaMax) t.push(T('premio_vida'));
-    if (p.recarga) t.push(T('premio_recarga', { n: p.recarga }));
-    if (p.dulce) t.push(T('premio_dulce'));
-    if (p.monedas) t.push(T('premio_monedas', { n: p.monedas }));
-    return t.join(' · ');
-  }
-  // Aplica los premios de los rangos nuevos; devuelve la lista de rangos conseguidos ahora
+  function premioTexto(p) { return !p ? '' : p.vidaMax ? T('premio_vida') : T('premio_recarga', { n: p.recarga }); }
+  // Aplica los títulos nuevos; devuelve la lista de los conseguidos ahora (nunca se baja de título)
   function subirRango() {
-    var nuevo = rangoDe(puntosTotales()), conseguidos = [];
+    var nuevo = rangoDe(prog.obra), conseguidos = [];
     while (prog.rango < nuevo) {
       prog.rango++;
-      var pr = RANGOS[prog.rango][3] || {};
-      if (pr.monedas) prog.monedas += pr.monedas;
-      if (pr.dulce) { if (!prog.vitrina[pr.dulce]) prog.vitrina[pr.dulce] = true; else prog.monedas += 150; }
-      if (pr.vidaMax) prog.vidas.n = Math.min(maxVidas(), prog.vidas.n + 1);
+      if ((RANGOS[prog.rango][3] || {}).vidaMax) prog.vidas.n = Math.min(maxVidas(), prog.vidas.n + 1);
       conseguidos.push(prog.rango);
     }
     if (conseguidos.length) guardar();
     return conseguidos;
   }
-  function formatoPuntos(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, IDIOMA === 'en' ? ',' : '.'); }
 
   // ───────────────────────── Vidas ─────────────────────────
   // Se pierde una al perder (o al reiniciar/salir con la partida empezada); se recupera una cada 15 minutos
@@ -166,42 +153,29 @@
       c.classList.toggle('vacias', n === 0);
       c.setAttribute('aria-label', T('vidas_aria', { n: n, m: max }));
     });
-    document.querySelectorAll('.chapa-puntos').forEach(function (c) {
-      c.innerHTML = '<svg class="estrella-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5L2.5 9.3l6.6-.8Z" fill="#ffd34d" stroke="#9a5e0c" stroke-width="1.8" stroke-linejoin="round"/></svg><b>' + formatoPuntos(puntosTotales()) + '</b>';
-      c.setAttribute('aria-label', T('puntos_aria', { n: formatoPuntos(puntosTotales()), r: nombreRango(prog.rango) }));
-    });
   }
   setInterval(function () { if (!$('pantalla-portada').hidden || !$('pantalla-mapa').hidden || !$('modal').hidden) pintarVidas(); }, 1000);
-  // Ventana cuando no quedan vidas: esperar o recargar con monedas
-  var PRECIO_VIDAS = 40;
+  // Ventana cuando no quedan vidas: esperar o ganar una jugando un nivel ya superado (esos no cuestan vidas)
   function ventanaSinVidas(alRecargar) {
-    function dibujar(m) {
-      var puede = prog.monedas >= PRECIO_VIDAS;
-      m.querySelector('.ventana').innerHTML = '<button class="btn-redondo cerrar" aria-label="' + T('cerrar') + '">✕</button>' +
-        '<div class="sin-vidas">' + CORAZON_SVG + '</div><h2>' + T('sin_vidas_t') + '</h2>' +
-        '<p class="sub">' + T('sin_vidas', { m: minutosRecarga() }) + '</p>' +
-        '<p class="cuenta-vida">' + T('proxima_vida', { t: reloj(proximaVida()) }) + '</p>' +
-        '<div class="acciones"><button class="btn" id="b-recargar"' + (puede ? '' : ' disabled') + '>' + T('recargar_vidas') + ' · ' + MONEDA_SVG + PRECIO_VIDAS + '</button></div>' +
-        (puede ? '' : '<p class="sub">' + T('vit_falta', { p: PRECIO_VIDAS - prog.monedas }) + '</p>') +
-        '<div class="acciones"><button class="enlace" id="b-esperar">' + T('esperar') + '</button></div>';
-      m.querySelector('.cerrar').addEventListener('click', function () { SON.toque(); cerrarModal(); });
+    abrirModal('<button class="btn-redondo cerrar" aria-label="' + T('cerrar') + '">✕</button>' +
+      '<div class="sin-vidas">' + CORAZON_SVG + '</div><h2>' + T(vidas() > 0 ? 'vidas_quedan_t' : 'sin_vidas_t', { n: vidas() }) + '</h2>' +
+      '<p class="sub">' + T('sin_vidas', { m: minutosRecarga() }) + '</p>' +
+      '<p class="cuenta-vida">' + T('proxima_vida', { t: reloj(proximaVida()) }) + '</p>' +
+      '<div class="acciones"><button class="btn" id="b-ganar-vida">' + T('jugar_superado') + '</button></div>' +
+      '<div class="acciones"><button class="enlace" id="b-esperar">' + T('esperar') + '</button></div>', function (m) {
       m.querySelector('#b-esperar').addEventListener('click', function () { SON.toque(); cerrarModal(); });
-      var br = m.querySelector('#b-recargar');
-      if (br && puede) br.addEventListener('click', function () {
-        prog.monedas -= PRECIO_VIDAS; prog.vidas.n = maxVidas(); prog.vidas.desde = Date.now(); guardar();
-        SON.compra(); pintarMonedas(); pintarVidas(); cerrarModal();
-        toast('<span class="toast-ic">' + CORAZON_SVG + '</span><span><b>' + T('vidas_recargadas') + '</b></span>');
-        if (alRecargar) alRecargar();
-      });
-    }
-    abrirModal('', function (m) {
-      dibujar(m);
-      var t = setInterval(function () {
-        if ($('modal').hidden || !m.querySelector('.sin-vidas')) { clearInterval(t); return; }
-        if (vidas() > 0) { clearInterval(t); cerrarModal(); pintarVidas(); if (alRecargar) alRecargar(); return; }
+      m.querySelector('#b-ganar-vida').addEventListener('click', function () { SON.toque(); cerrarModal(); cargarNivel(nivelParaVida()); });
+      var habia = vidas(), t = setInterval(function () {
+        if ($('modal').hidden || !m.querySelector('#b-ganar-vida')) { clearInterval(t); return; }
+        if (vidas() > habia) { clearInterval(t); cerrarModal(); pintarVidas(); if (alRecargar) alRecargar(); return; }
         var c = m.querySelector('.cuenta-vida'); if (c) c.textContent = T('proxima_vida', { t: reloj(proximaVida()) });
       }, 1000);
     });
+  }
+  // Un nivel superado al que aún le falte alguna estrella; si no hay, uno cualquiera de los últimos
+  function nivelParaVida() {
+    var hechos = NIVELES.filter(function (n) { return resuelto(n.id); }), faltan = hechos.filter(function (n) { var p = prog.niveles[n.id]; return !p.dom || !p.ing; });
+    var l = faltan.length ? faltan : hechos.slice(-10); return l.length ? l[Math.floor(Math.random() * l.length)].id : 1;
   }
   // Pregunta antes de una acción que cuesta una vida (reiniciar o salir con la partida empezada)
   function confirmarVida(titulo, texto, si, alAceptar) {
@@ -212,24 +186,30 @@
       m.querySelector('#b-cv-si').addEventListener('click', function () { SON.toque(); cerrarModal(); alAceptar(); });
     });
   }
-  function cuestaVida(n) { return !n.libre && (n.modo || n.id > 12); }
+  function cuestaVida(n) { return !n.libre && (n.modo || (n.id > 12 && !resuelto(n.id))); }
   function partidaEmpezada() { return J && !J.fin && J.movs > 0 && cuestaVida(J.n); }
   // Partida perdida de verdad (al rendirse, reiniciar o salir): cuesta una vida y la racha baja un paso, no a cero
   function asumirDerrota() { J.perdio = true; if (cuestaVida(J.n)) gastarVida(); if (!J.n.libre && prog.racha % 3) { prog.racha--; } guardar(); }
 
-  // ───────────────────────── Ventana de rangos ─────────────────────────
-  function ventanaRangos() {
-    var pts = puntosTotales(), r = rangoDe(pts), sig = RANGOS[r + 1];
-    var lista = RANGOS.map(function (x, i) {
-      return '<div class="rango' + (i <= r ? ' hecho' : '') + (i === r ? ' actual' : '') + '"><span class="rango-ic">' + (i <= r ? '★' : '☆') + '</span><div><b>' + nombreRango(i) + '</b><small>' + formatoPuntos(x[2]) + ' ' + T('puntos').toLowerCase() + ' · ' + premioTexto(x[3]) + '</small></div></div>';
-    }).join('');
-    var prog0 = sig ? Math.round(100 * (pts - RANGOS[r][2]) / (sig[2] - RANGOS[r][2])) : 100;
-    abrirModal('<button class="btn-redondo cerrar" aria-label="' + T('cerrar') + '">✕</button><h2>' + T('rangos') + '</h2>' +
-      '<p class="sub">' + T('rango_sub') + '</p>' +
-      '<div class="rango-resumen"><span class="chapa chapa-puntos"></span><b>' + nombreRango(r) + '</b>' +
-      '<span class="barrita"><i style="width:' + prog0 + '%"></i></span><small>' + (sig ? T('siguiente_rango', { n: formatoPuntos(sig[2] - pts), r: nombreRango(r + 1) }) : T('rango_max')) + '</small></div>' +
-      '<div class="rangos">' + lista + '</div>', function () { pintarVidas(); });
+  // ───────────────────────── El objetivo del juego, siempre a un toque ─────────────────────────
+  function ventanaObjetivo() {
+    var z = zonaSiguiente(), libres = estrellasLibres(), paso = function (ic, t, d) { return '<div class="obj-paso"><span>' + ic + '</span><div><b>' + t + '</b><small>' + d + '</small></div></div>'; };
+    var enObra = !$('pantalla-obra').hidden;
+    abrirModal('<button class="btn-redondo cerrar" aria-label="' + T('cerrar') + '">✕</button><h2>' + T('obj_t') + '</h2><p class="sub">' + T('rango_sub', { r: nombreRango(prog.rango) }) + '</p>' +
+      '<div class="obj-pasos">' + paso('<img src="assets/vitrina/p01.webp" alt="">', T('obj_1'), T('obj_1d')) + paso(estrellaSVG(true), T('obj_2'), T('obj_2d')) + paso(IC_MARTILLO, T('obj_3'), T('obj_3d')) + '</div>' +
+      barraMejora(z, libres, '') + '<p class="sub obj-mas">' + T('obj_mas') + '</p>' +
+      '<div class="acciones"><button class="btn" id="b-obj-ir">' + T(enObra ? 'obj_seguir' : 'obj_ir') + '</button></div>', function (m) {
+      setTimeout(function () { m.querySelectorAll('[data-a]').forEach(function (i) { i.style.width = i.getAttribute('data-a') + '%'; }); }, 60);
+      m.querySelector('#b-obj-ir').addEventListener('click', function () { SON.toque(); cerrarModal(); if (!enObra) abrirObra(); });
+    });
   }
+  // La barra «Próxima mejora»: el mismo dibujo en la portada, en la victoria y en la ventana del objetivo
+  function barraMejora(z, libres, clase, id) {
+    var lista = libres >= z.coste, rg = regaloZona(prog.obra + 1);
+    return '<div class="v-obra ' + clase + (lista ? ' lista' : '') + '"' + (id ? ' id="' + id + '"' : '') + '><span class="v-obra-ic">' + estrellaSVG(true) + '</span><div><small>' + T(lista ? 'lista_mejora' : 'a_por') + '</small><b>' + z.t + '</b><span class="barrita"><i style="width:0" data-a="' + Math.min(100, 100 * libres / z.coste) + '"></i></span></div><strong>' + Math.min(libres, z.coste) + '/' + z.coste + '</strong>' +
+      (rg && !z.fiesta ? '<span class="v-obra-regalo" title="' + rg.t + '"><img src="' + rg.img + '" alt="' + T('regalo') + ': ' + rg.t + '"></span>' : '') + '</div>';
+  }
+  function nEstrellas(n) { return n === 1 ? T('una_estrella') : T('n_estrellas', { n: n }); }
 
   // ───────────────────────── Idioma ─────────────────────────
   var IDIOMA = (PLAT && PLAT.idioma) || prog.idioma || ((navigator.language || 'es').toLowerCase().indexOf('es') === 0 ? 'es' : 'en');
@@ -267,7 +247,7 @@
   function cambiarIdioma(id) {
     if (id === IDIOMA) return;
     IDIOMA = id; prog.idioma = id; guardar();
-    aplicarTextos(); pintarMonedas(); pintarPortada();
+    aplicarTextos(); pintarEstrellas(); pintarPortada();
     if (!$('pantalla-mapa').hidden) pintarMapa();
     if (!$('pantalla-obra').hidden) pintarObra();
     if (!$('pantalla-nivel').hidden && J) { pintarCabecera(); actualizar(null, false); pintarObjetivos(); if (J.guia) mostrarPaso(); }
@@ -419,7 +399,81 @@
     ponerMusica(MUSICA_DE[pista] || pista || 'obrador');
     ['pantalla-portada', 'pantalla-mapa', 'pantalla-nivel', 'pantalla-obra'].forEach(function (p) { $(p).hidden = p !== id; });
     $('app').style.setProperty('--fondo', 'url("' + (fondo || 'assets/suave_portada.jpg') + '")');
+    MAGIA.region(id === 'pantalla-nivel' && J ? J.n.region || 1 : id === 'pantalla-portada' || id === 'pantalla-obra' ? 1 : 0);
+    $('pantalla-nivel').classList.remove('tension');
   }
+
+  // ───────────────────────── Magia: partículas de luz sobre toda la pantalla (un solo lienzo, sin coste en reposo) ─────────────────────────
+  var MAGIA = (function () {
+    var cv = $('magia'), cx = cv.getContext('2d'), P = [], corre = false, W = 0, H = 0, esc = 1, ult = 0, dib = {}, amb = null, siembra = 0;
+    // Ambiente de cada región: [forma, colores, deriva x, deriva y]
+    var AMB = [null, ['brillo', ['#ffe07a', '#ff9dcb'], 4, -16], ['hoja', ['#9be35a', '#d7f59a'], 22, 20], ['nieve', ['#ffffff', '#bfeaff'], 8, 24], ['brillo', ['#c9a8ff', '#ffffff'], 6, -12], ['confite', ['#ff5a9e', '#ffd21f', '#41d9c5', '#8f6bff'], 10, 26],
+      ['burbuja', ['#ffd6f0', '#c6f4ff'], 5, -26], ['nieve', ['#ffffff', '#ffd6ec'], 10, 22], ['hoja', ['#a6e06a', '#e0a060'], 22, 20], ['luz', ['#ffb347', '#ff6a2e'], 7, -22], ['brillo', ['#6bb8ff', '#ffffff'], 8, -14], ['brillo', ['#ffd21f', '#ffffff', '#ff8fd0'], 4, -20]];
+    function medir() { var e = cv.parentNode; W = e.clientWidth; H = e.clientHeight; esc = Math.min(1.5, window.devicePixelRatio || 1); cv.width = Math.round(W * esc); cv.height = Math.round(H * esc); }
+    function dibujo(tipo, color) {
+      var k = tipo + color; if (dib[k]) return dib[k];
+      var n = tipo === 'rayos' ? 256 : 64, c = document.createElement('canvas'), q = c.getContext('2d'), m = n / 2, i, g; c.width = c.height = n; q.translate(m, m);
+      if (tipo === 'luz') { g = q.createRadialGradient(0, 0, 0, 0, 0, m); g.addColorStop(0, '#fff'); g.addColorStop(0.25, color); g.addColorStop(1, 'rgba(0,0,0,0)'); q.fillStyle = g; q.fillRect(-m, -m, n, n); }
+      else if (tipo === 'brillo') { q.fillStyle = color; q.beginPath(); for (i = 0; i < 8; i++) { var a = i * Math.PI / 4, rr = i % 2 ? 6 : 30; q.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); } q.closePath(); q.fill(); q.fillStyle = '#fff'; q.beginPath(); q.arc(0, 0, 6, 0, 7); q.fill(); }
+      else if (tipo === 'rayos') { for (i = 0; i < 12; i++) { q.save(); q.rotate(i * Math.PI / 6); g = q.createLinearGradient(0, 0, m, 0); g.addColorStop(0, color); g.addColorStop(1, 'rgba(0,0,0,0)'); q.fillStyle = g; q.beginPath(); q.moveTo(0, -3); q.lineTo(m, -15); q.lineTo(m, 15); q.lineTo(0, 3); q.fill(); q.restore(); } }
+      else if (tipo === 'gota') { q.fillStyle = color; q.beginPath(); q.arc(0, 4, 20, 0, 7); q.fill(); q.beginPath(); q.moveTo(-15, -6); q.lineTo(0, -30); q.lineTo(15, -6); q.fill(); q.fillStyle = 'rgba(255,255,255,.75)'; q.beginPath(); q.arc(-7, 0, 5, 0, 7); q.fill(); }
+      else if (tipo === 'hoja') { q.fillStyle = color; q.beginPath(); q.moveTo(-24, 0); q.quadraticCurveTo(0, -20, 24, 0); q.quadraticCurveTo(0, 20, -24, 0); q.fill(); }
+      else if (tipo === 'nieve') { q.fillStyle = color; q.beginPath(); q.arc(0, 0, 18, 0, 7); q.fill(); }
+      else if (tipo === 'burbuja') { q.strokeStyle = color; q.lineWidth = 4; q.beginPath(); q.arc(0, 0, 24, 0, 7); q.stroke(); q.fillStyle = 'rgba(255,255,255,.8)'; q.beginPath(); q.arc(-9, -10, 5, 0, 7); q.fill(); }
+      else if (tipo === 'humo') { g = q.createRadialGradient(0, 0, 0, 0, 0, m); g.addColorStop(0, color); g.addColorStop(1, 'rgba(255,255,255,0)'); q.fillStyle = g; q.fillRect(-m, -m, n, n); }
+      else { q.fillStyle = color; q.fillRect(-24, -9, 48, 18); }
+      return (dib[k] = c);
+    }
+    function suelta(o) { if (reducido || P.length > 320) return; o.t = -(o.retraso || 0); P.push(o); if (!corre) { corre = true; ult = performance.now(); requestAnimationFrame(paso); } }
+    function paso(t) {
+      if (enPausa || document.hidden) { corre = false; return; }
+      var dt = Math.min(48, t - ult); ult = t;
+      if (cv.width !== Math.round(cv.parentNode.clientWidth * esc) || cv.height !== Math.round(cv.parentNode.clientHeight * esc)) medir();
+      cx.setTransform(1, 0, 0, 1, 0, 0); cx.clearRect(0, 0, cv.width, cv.height);
+      if (amb && !$('modal').hidden) siembra = 400; // con una ventana abierta el ambiente descansa
+      if (amb && (siembra -= dt) < 0) { siembra = 520; var c = amb[1][Math.floor(Math.random() * amb[1].length)], sube = amb[3] < 0; suelta({ tipo: amb[0], color: c, x: Math.random() * W, y: sube ? H * (0.35 + Math.random() * 0.65) : Math.random() * H * 0.6, vx: (Math.random() - 0.3) * amb[2], vy: amb[3] * (0.7 + Math.random() * 0.6), vida: 6500, tam: 7 + Math.random() * 9, giro: (Math.random() - 0.5) * 1.6, alfa: 0.62, suave: true, vaiven: 9 }); }
+      for (var i = P.length - 1; i >= 0; i--) {
+        var o = P[i]; o.t += dt; if (o.t < 0) continue;
+        var k = o.t / o.vida; if (k >= 1) { P.splice(i, 1); continue; }
+        var ds = dt / 1000; o.vy = (o.vy || 0) + (o.g || 0) * ds; if (o.roce) { var f = Math.pow(o.roce, ds * 10); o.vx *= f; o.vy *= f; }
+        o.x += (o.vx || 0) * ds; o.y += (o.vy || 0) * ds; o.a = (o.a || 0) + (o.giro || 0) * ds;
+        var alfa = (o.alfa || 1) * (o.suave ? Math.sin(Math.PI * k) : k < 0.12 && o.tipo === 'rayos' ? k / 0.12 : 1 - k * k), tam = o.tam * (o.crece ? 0.25 + (1 - Math.pow(1 - k, 3)) * o.crece : o.suave || o.tipo === 'gota' ? 1 : 1 - 0.6 * k), x = o.x + (o.vaiven ? Math.sin(o.t / 900 + o.tam) * o.vaiven : 0);
+        cx.globalAlpha = Math.max(0, alfa); cx.globalCompositeOperation = o.luz ? 'lighter' : 'source-over';
+        if (o.tipo === 'aro') { cx.setTransform(esc, 0, 0, esc, x * esc, o.y * esc); cx.strokeStyle = o.color; cx.lineWidth = Math.max(0.5, (o.grosor || 7) * (1 - k)); cx.beginPath(); cx.arc(0, 0, tam, 0, 7); cx.stroke(); continue; }
+        var co = Math.cos(o.a) * esc, si = Math.sin(o.a) * esc; cx.setTransform(co, si, -si, co, x * esc, o.y * esc); cx.drawImage(dibujo(o.tipo, o.color), -tam, -tam, tam * 2, tam * 2);
+      }
+      cx.globalAlpha = 1;
+      if (P.length || amb) requestAnimationFrame(paso); else corre = false;
+    }
+    function al(a, b) { return a + Math.random() * (b - a); }
+    return {
+      region: function (n) { amb = n && !reducido ? AMB[n] || AMB[1] : null; P = P.filter(function (o) { return !o.suave; }); if (amb && !corre) { corre = true; ult = performance.now(); requestAnimationFrame(paso); } },
+      sigue: function () { if (!corre && (P.length || amb)) { corre = true; ult = performance.now(); requestAnimationFrame(paso); } },
+      vivas: function () { return P.length; },
+      aro: function (x, y, color, tam, ms, grosor) { suelta({ tipo: 'aro', color: color, x: x, y: y, tam: tam, crece: 1, vida: ms || 520, grosor: grosor, luz: true }); },
+      rayos: function (x, y, color, tam, ms) { suelta({ tipo: 'rayos', color: color, x: x, y: y, tam: tam, vida: ms || 1300, giro: 0.9, crece: 1, luz: true, alfa: 0.85 }); },
+      chispas: function (x, y, colores, n, fuerza, ms) { for (var i = 0; i < n; i++) { var a = al(0, 6.283), q = fuerza * al(0.35, 1), c = colores[i % colores.length]; suelta({ tipo: i % 3 ? 'brillo' : 'luz', color: c, x: x, y: y, vx: Math.cos(a) * q, vy: Math.sin(a) * q - fuerza * 0.18, g: fuerza * 0.9, roce: 0.86, vida: al(0.6, 1.1) * (ms || 900), tam: al(5, 12), giro: al(-5, 5), luz: true }); } },
+      estela: function (x, y, color) { suelta({ tipo: 'luz', color: color, x: x + al(-3, 3), y: y + al(-3, 3), vx: al(-14, 14), vy: al(-22, 8), vida: 420, tam: al(6, 11), luz: true }); },
+      goteo: function (x, y, color, n) { for (var i = 0; i < n; i++) suelta({ tipo: 'gota', color: color, x: x + al(-15, 15), y: y + al(-3, 8), vx: al(-16, 16), vy: al(-30, 20), g: 420, vida: al(520, 900), tam: al(4, 8.500), retraso: i * 38 }); },
+      humo: function (x, y, color, n) { for (var i = 0; i < n; i++) suelta({ tipo: 'humo', color: color, x: x + al(-12, 12), y: y, vx: al(-14, 14), vy: al(-58, -26), vida: al(700, 1200), tam: al(12, 22), alfa: 0.6, crece: 1.3, retraso: i * 45 }); },
+      fuegos: function (n) { for (var i = 0; i < n; i++) (function (i) { setTimeout(function () { var x = al(W * 0.12, W * 0.88), y = al(H * 0.08, H * 0.45), c = [['#ff5a9e', '#ffd21f'], ['#41d9c5', '#ffffff'], ['#9d7bff', '#ff9dcb'], ['#ffb21f', '#fff6c4'], ['#5fe82b', '#ffe21a']][i % 5]; MAGIA.aro(x, y, c[0], 60, 600, 5); MAGIA.chispas(x, y, c, 20, 250, 1200); }, i * 230); })(i); }
+    };
+  })();
+  // De coordenadas del tablero (SVG) a píxeles de la pantalla
+  function enPantalla(x, y) { var pt = SVG.createSVGPoint(); pt.x = x; pt.y = y; var p = pt.matrixTransform(SVG.getScreenCTM()), e = document.querySelector('.escenario').getBoundingClientRect(); return { x: p.x - e.left, y: p.y - e.top, u: SVG.getScreenCTM().a }; }
+  // Luz de color en los bordes de la pantalla
+  function destelloBorde(color, fuerza) {
+    if (reducido) return;
+    var d = document.createElement('div'); d.className = 'borde-luz'; d.style.color = color; document.querySelector('.escenario').appendChild(d);
+    d.animate([{ opacity: 0 }, { opacity: fuerza || 0.9, offset: 0.2 }, { opacity: 0 }], { duration: 900, easing: 'ease-out', fill: 'forwards' }); setTimeout(d.remove.bind(d), 920);
+  }
+  function golpeMesa(k) { if (!reducido && SVG) SVG.animate([{ transform: 'scale(1)' }, { transform: 'scale(' + (1 + k) + ')', offset: 0.25 }, { transform: 'scale(1)' }], { duration: 420, easing: 'cubic-bezier(.3,1.500,.5,1)' }); }
+  // Cada toque responde al instante, también fuera del tablero
+  document.querySelector('.escenario').addEventListener('pointerdown', function (e) {
+    var q = document.querySelector('.escenario').getBoundingClientRect(), x = e.clientX - q.left, y = e.clientY - q.top, b = e.target.closest && e.target.closest('button, .grifo, .valvula, .vasija, .nodo');
+    if (b) { MAGIA.aro(x, y, '#ffffff', 30, 380, 5); MAGIA.chispas(x, y, ['#ffe07a', '#ffffff'], 5, 120, 520); }
+  }, { passive: true });
+  document.addEventListener('visibilitychange', function () { MAGIA.sigue(); });
 
   // ───────────────────────── Diálogos ─────────────────────────
   var dlgCola = [], dlgFin = null;
@@ -468,34 +522,41 @@
     setTimeout(function () { d.remove(); siguienteToast(); }, 2700);
   }
 
-  // ───────────────────────── Monedas y logros ─────────────────────────
-  var MONEDA_SVG = '<svg class="moneda-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="#ffd34d" stroke="#b97a12" stroke-width="2"/><circle cx="12" cy="12" r="6.8" fill="none" stroke="#e8a41a" stroke-width="1.6"/><path d="M14.6 9.2c-.6-.8-1.6-1.2-2.7-1.2-1.6 0-2.7.8-2.7 2 0 2.6 5.6 1.4 5.6 4 0 1.2-1.2 2-2.8 2-1.2 0-2.3-.5-2.9-1.3" fill="none" stroke="#9a5e0c" stroke-width="1.7" stroke-linecap="round"/></svg>';
-  function pintarMonedas() {
-    document.querySelectorAll('.chapa-monedas').forEach(function (c) { c.innerHTML = MONEDA_SVG + '<b>' + prog.monedas + '</b>'; c.setAttribute('aria-label', prog.monedas + ' ' + T('monedas')); });
+  // ───────────────────────── Estrellas: el único premio del juego ─────────────────────────
+  function pintarEstrellas() {
+    var z = zonaSiguiente(), n = estrellasLibres();
+    document.querySelectorAll('.chapa-estrellas').forEach(function (c) {
+      c.innerHTML = estrellaSVG(true) + '<b>' + n + (n < z.coste ? '<small>/' + z.coste + '</small>' : '') + '</b>'; c.classList.toggle('lista', n >= z.coste);
+      c.setAttribute('aria-label', T('estrellas_aria', { a: n, b: z.coste, t: z.t }));
+    });
+    var pm = $('portada-meta'); if (pm) { pm.innerHTML = barraMejora(z, n, 'en-portada'); var i = pm.querySelector('[data-a]'); i.style.width = i.getAttribute('data-a') + '%'; }
   }
-  function ganarMonedas(m, desde) {
-    if (!m) return;
-    prog.monedas += m; guardar();
-    pintarMonedas();
-    document.querySelectorAll('.chapa-monedas').forEach(function (c) { c.classList.remove('salta'); void c.offsetWidth; c.classList.add('salta'); });
-    if (desde) monedasVolando(desde, Math.min(8, Math.ceil(m / 5)));
+  // Estrellas que no vienen de un nivel del mapa (misiones, cofre, logros, modos)
+  function ganarEstrellas(n, desde) {
+    if (!n) return;
+    prog.extra += n; guardar();
+    var chapa = [].filter.call(document.querySelectorAll('.chapa-estrellas'), function (c) { return c.offsetParent; })[0];
+    if (desde && chapa) estrellasVolando(desde, chapa, n, function () { pintarEstrellas(); latido(chapa); }); else pintarEstrellas();
+    pintarAvisos();
   }
-  // Monedas que vuelan hasta el contador
-  function monedasVolando(desde, n) {
-    if (reducido) return;
-    var esc = document.querySelector('.escenario'), er = esc.getBoundingClientRect();
-    var chapa = [].filter.call(document.querySelectorAll('.chapa-monedas'), function (c) { return c.offsetParent; })[0];
-    if (!chapa) return;
-    var cr = chapa.getBoundingClientRect();
-    for (var i = 0; i < n; i++) {
-      var d = document.createElement('i'); d.className = 'moneda-vuela'; d.innerHTML = MONEDA_SVG;
-      d.style.left = (desde.x - er.left) + 'px'; d.style.top = (desde.y - er.top) + 'px';
-      esc.appendChild(d);
-      var dx = cr.left + 16 - desde.x, dy = cr.top + 14 - desde.y;
-      d.animate([{ transform: 'translate(-50%,-50%) scale(.6)', opacity: 0 }, { transform: 'translate(calc(-50% + ' + ((Math.random() - 0.5) * 60) + 'px), calc(-50% - 40px)) scale(1)', opacity: 1, offset: 0.3 },
-        { transform: 'translate(calc(-50% + ' + dx + 'px), calc(-50% + ' + dy + 'px)) scale(.7)', opacity: 1 }], { duration: 750 + i * 130, easing: 'cubic-bezier(.5,0,.6,1)', fill: 'forwards' });
-      setTimeout(function (el, k) { el.remove(); if (k < 4) SON.moneda(0.5 - k * 0.09); }.bind(null, d, i), 750 + i * 130);
-    }
+  function latido(c) { c.classList.remove('salta'); void c.offsetWidth; c.classList.add('salta'); }
+  // Estrellas que vuelan en arco hasta su contador, dejando una estela
+  function estrellasVolando(desde, hacia, n, alLlegar, cadaUna) {
+    n = Math.min(12, n);
+    if (reducido || !n) { if (cadaUna) for (var k = 0; k < n; k++) cadaUna(k); if (alLlegar) alLlegar(); return; }
+    var esc = document.querySelector('.escenario'), er = esc.getBoundingClientRect(), cr = hacia.getBoundingClientRect();
+    for (var i = 0; i < n; i++) (function (i) {
+      var o = Array.isArray(desde) ? desde[i % desde.length] : desde, dx = cr.left + Math.min(26, cr.width / 2) - o.x, dy = cr.top + cr.height / 2 - o.y, lado = (i % 2 ? 1 : -1) * (40 + Math.random() * 50);
+      for (var e = 0; e < 4; e++) {
+        var d = document.createElement('i'); d.className = e ? 'estela' : 'estrella-vuela'; if (!e) d.innerHTML = estrellaSVG(true);
+        d.style.left = (o.x - er.left) + 'px'; d.style.top = (o.y - er.top) + 'px'; esc.appendChild(d);
+        var tam = e ? 1 - e * 0.2 : 1;
+        d.animate([{ transform: 'translate(-50%,-50%) scale(.3)', opacity: 0 }, { transform: 'translate(-50%,-50%) translate(' + lado + 'px,-46px) scale(' + 1.25 * tam + ') rotate(' + lado + 'deg)', opacity: 1, offset: 0.38, easing: 'cubic-bezier(.6,0,.8,.6)' },
+          { transform: 'translate(-50%,-50%) translate(' + dx + 'px,' + dy + 'px) scale(' + 0.75 * tam + ') rotate(360deg)', opacity: e ? 0.2 : 1 }], { duration: 820, delay: i * 190 + e * 45, easing: 'cubic-bezier(.2,.8,.4,1)', fill: 'both' });
+        setTimeout(d.remove.bind(d), 840 + i * 190 + e * 45);
+      }
+      setTimeout(function () { SON.moneda(0.5 - Math.min(i, 5) * 0.05); vibrar(8); if (cadaUna) cadaUna(i); if (i === n - 1 && alLlegar) alLlegar(); }, 820 + i * 190);
+    })(i);
   }
 
   function logroDatos(l) { return IDIOMA === 'en' ? { t: l[3], d: l[4] } : { t: l[1], d: l[2] }; }
@@ -542,11 +603,11 @@
       }
       if (ok) {
         prog.logros[id] = Date.now(); nuevos.push(l);
-        prog.monedas += l[5];
-        if (!ctx.silencio) toast('<span class="toast-ic">' + IC.trofeo + '</span><span><b>' + T('log_toast', { t: logroDatos(l).t }) + '</b><small>+' + l[5] + ' ' + T('monedas').toLowerCase() + '</small></span>', SON.logro);
+        prog.extra += l[5];
+        if (!ctx.silencio) toast('<span class="toast-ic">' + IC.trofeo + '</span><span><b>' + T('log_toast', { t: logroDatos(l).t }) + '</b><small>' + nEstrellas(l[5]) + '</small></span>', SON.logro);
       }
     });
-    if (nuevos.length) { guardar(); pintarMonedas(); if (!ctx.silencio) frase('logro'); }
+    if (nuevos.length) { guardar(); pintarEstrellas(); if (!ctx.silencio) frase('logro'); }
     return nuevos;
   }
 
@@ -568,7 +629,7 @@
     var listo = cofreListo(), dia = listo ? diaRacha() : prog.cofre.racha;
     var dias = TX.COFRE.map(function (m, i) {
       var cls = i + 1 < dia || (!listo && i + 1 === dia) ? ' hecho' : (i + 1 === dia ? ' hoy' : '');
-      return '<div class="dia' + cls + '"><small>' + (IDIOMA === 'en' ? 'Day ' : 'Día ') + (i + 1) + '</small>' + MONEDA_SVG + '<b>' + m + '</b>' + (i === 6 ? '<em>' + IC.magdalena + '</em>' : '') + '</div>';
+      return '<div class="dia' + cls + '"><small>' + (IDIOMA === 'en' ? 'Day ' : 'Día ') + (i + 1) + '</small>' + estrellaSVG(true) + '<b>' + m + '</b>' + (i === 6 ? '<em>' + IC.magdalena + '</em>' : '') + '</div>';
     }).join('');
     abrirModal('<button class="btn-redondo cerrar" aria-label="' + T('cerrar') + '">✕</button><h2>' + T('cofre_titulo') + '</h2>' +
       '<p class="sub">' + T('cofre_explica') + '</p>' +
@@ -585,10 +646,10 @@
         var celda = m.querySelectorAll('.dia')[d - 1]; if (celda) celda.className = 'dia hecho';
         SON.cofre(); frase('cofre', true);
         var r = dib.getBoundingClientRect();
-        setTimeout(function () { ganarMonedas(premio, { x: r.left + r.width / 2, y: r.top + r.height / 2 }); }, 350);
-        var txt = T('cofre_premio', { m: premio });
+        setTimeout(function () { ganarEstrellas(premio, { x: r.left + r.width / 2, y: r.top + r.height / 2 }); }, 350);
+        var txt = T('cofre_premio', { e: nEstrellas(premio) });
         if (d === 7) {
-          var regalo = TX.VITRINA.filter(function (p) { return !p[3] && !prog.vitrina[p[0]]; }).sort(function (a, b) { return a[4] - b[4]; })[0];
+          var regalo = TX.VITRINA.filter(function (p) { return !p[3] && !prog.vitrina[p[0]]; })[0];
           if (regalo) { prog.vitrina[regalo[0]] = true; txt += ' ' + T('cofre_dulce', { t: nombreDulce(regalo) }); }
         }
         guardar();
@@ -698,7 +759,7 @@
       m.querySelector('#aj-cancelar').addEventListener('click', function () { m.querySelector('#aj-confirmar').hidden = true; m.querySelector('#aj-borrar').hidden = false; });
       m.querySelector('#aj-si').addEventListener('click', function () {
         var idioma = prog.idioma; prog = BASE(); prog.idioma = idioma; guardar();
-        cerrarModal(); pintarMonedas(); pintarPortada(); mostrar('pantalla-portada', null, 'portada'); J = null;
+        cerrarModal(); pintarEstrellas(); pintarPortada(); mostrar('pantalla-portada', null, 'portada'); J = null;
         toast('<span class="toast-ic">' + IC.magdalena + '</span><span><b>' + T('aj_borrado') + '</b></span>');
       });
     });
@@ -710,7 +771,7 @@
       var d = logroDatos(l), hecho = !!prog.logros[l[0]], meta = l[6], prc = meta ? Math.min(meta, progresoLogro(l[0])) : 0;
       return '<div class="logro' + (hecho ? ' hecho' : '') + '"><span class="logro-ic">' + (hecho ? IC.trofeo : IC.candado) + '</span><div><b>' + d.t + '</b><small>' + d.d + '</small>' +
         (meta && !hecho ? '<span class="barrita"><i style="width:' + Math.round(100 * prc / meta) + '%"></i></span><small class="cuenta">' + prc + '/' + meta + '</small>' : '') +
-        '</div><em>' + (hecho ? T('log_hecho') : MONEDA_SVG + l[5]) + '</em></div>';
+        '</div><em>' + (hecho ? T('log_hecho') : estrellaSVG(true) + l[5]) + '</em></div>';
     }).join('');
     var n = Object.keys(prog.logros).length;
     abrirModal('<button class="btn-redondo cerrar" aria-label="' + T('cerrar') + '">✕</button><h2>' + T('logros') + '</h2>' +
@@ -719,58 +780,40 @@
 
   // ───────────────────────── Vitrina y tienda ─────────────────────────
   function ventanaVitrina() {
-    var confirmar = null;
+    var zonaDe = function (id) { for (var i = 1; i <= REGALOS.length; i++) if (REGALOS[i - 1] === id) return i; return 0; };
+    var pieBloq = function (id) { return '<span class="nombre bloq">' + IC_MARTILLO + T('vit_falta', { n: zonaDe(id) }) + '</span>'; };
     function dibujar(m) {
       var celdas = TX.VITRINA.map(function (p) {
         var tiene = !!prog.vitrina[p[0]], rz = p[5];
-        var pie = tiene ? '<span class="nombre">' + nombreDulce(p) + '</span>'
-          : p[3] ? '<span class="nombre bloq">' + T('vit_nivel', { n: p[3] }) + '</span>'
-          : '<button class="comprar' + (confirmar === p[0] ? ' confirmar' : '') + (prog.monedas < p[4] ? ' caro' : '') + '" data-id="' + p[0] + '">' + (confirmar === p[0] ? T('vit_confirmar', { p: p[4] }) : MONEDA_SVG + p[4]) + '</button>';
+        var pie = tiene ? '<span class="nombre">' + nombreDulce(p) + '</span>' : p[3] ? '<span class="nombre bloq">' + T('vit_nivel', { n: p[3] }) + '</span>' : pieBloq(p[0]);
         return '<div class="estante ' + rz + (tiene ? ' tiene' : '') + '" data-id="' + p[0] + '"><img src="assets/vitrina/' + p[0] + '.webp" alt="' + (tiene ? nombreDulce(p) : '') + '" loading="lazy">' +
           '<span class="rareza">' + T('rareza_' + rz) + '</span>' + pie + '</div>';
       }).join('');
       var mesas = TX.MESAS.map(function (x) {
         var tiene = !!prog.mesas[x[0]], usa = prog.mesa === x[0];
         return '<div class="mesa-opcion mesa-' + x[0] + (usa ? ' usa' : '') + '"><span class="muestra"></span><b>' + (IDIOMA === 'en' ? x[2] : x[1]) + '</b>' +
-          (usa ? '<em>' + T('vit_en_uso') + '</em>' : tiene ? '<button class="btn sec peq" data-mesa="' + x[0] + '">' + T('vit_usar') + '</button>'
-            : '<button class="comprar' + (confirmar === x[0] ? ' confirmar' : '') + (prog.monedas < x[3] ? ' caro' : '') + '" data-mesa-comprar="' + x[0] + '">' + (confirmar === x[0] ? T('vit_confirmar', { p: x[3] }) : MONEDA_SVG + x[3]) + '</button>') + '</div>';
+          (usa ? '<em>' + T('vit_en_uso') + '</em>' : tiene ? '<button class="btn sec peq" data-mesa="' + x[0] + '">' + T('vit_usar') + '</button>' : pieBloq(x[0])) + '</div>';
       }).join('');
       m.querySelector('.ventana').innerHTML = '<button class="btn-redondo cerrar" aria-label="' + T('cerrar') + '">✕</button>' +
-        '<div class="vit-cab"><h2>' + T('vitrina') + '</h2><span class="chapa chapa-monedas"></span></div>' +
+        '<div class="vit-cab"><h2>' + T('vitrina') + '</h2></div>' +
         '<p class="sub">' + T('vit_sub') + '</p><p class="coleccion">' + T('vit_coleccion', { a: nVitrina(), b: TX.VITRINA.length }) + '</p>' +
         '<div class="vitrina">' + celdas + '</div>' +
         '<h3 class="h3-mesas">' + T('vit_mesas') + '</h3><p class="sub izq">' + T('vit_mesas_sub') + '</p><div class="mesas">' + mesas + '</div>' +
         '<div class="lamina" id="lamina" hidden></div>';
-      pintarMonedas();
       m.querySelector('.cerrar').addEventListener('click', function () { SON.toque(); cerrarModal(); });
     }
     abrirModal('', function (m) {
       dibujar(m);
-      m.addEventListener('click', function (e) {
-        var lam = m.querySelector('#lamina');
+      m.querySelector('.ventana').addEventListener('click', function (e) {
+        var lam = m.querySelector('#lamina'), bm = e.target.closest('[data-mesa]');
         if (e.target.closest('#lamina')) { lam.hidden = true; return; }
-        var bc = e.target.closest('[data-id].comprar'), bm = e.target.closest('[data-mesa]'), bmc = e.target.closest('[data-mesa-comprar]');
-        if (bc || bmc) {
-          var id = bc ? bc.getAttribute('data-id') : bmc.getAttribute('data-mesa-comprar');
-          var item = bc ? TX.VITRINA.filter(function (p) { return p[0] === id; })[0] : TX.MESAS.filter(function (x) { return x[0] === id; })[0];
-          var precio = bc ? item[4] : item[3];
-          if (confirmar !== id) { confirmar = id; SON.toque(); dibujar(m); return; }
-          if (prog.monedas < precio) { SON.error(); confirmar = null; dibujar(m); toast('<span class="toast-ic">🪙</span><span><b>' + T('vit_falta', { p: precio - prog.monedas }) + '</b></span>'); return; }
-          prog.monedas -= precio;
-          if (bc) prog.vitrina[id] = true; else { prog.mesas[id] = true; prog.mesa = id; aplicarMesa(); }
-          guardar(); confirmar = null; SON.compra(); dibujar(m);
-          var cel = m.querySelector('.estante[data-id="' + id + '"]'); if (cel) cel.classList.add('recien');
-          toast('<span class="toast-ic">' + IC.magdalena + '</span><span><b>' + T('vit_comprado', { t: bc ? nombreDulce(item) : (IDIOMA === 'en' ? item[2] : item[1]) }) + '</b></span>');
-          revisarLogros();
-          return;
-        }
         if (bm) { prog.mesa = bm.getAttribute('data-mesa'); guardar(); aplicarMesa(); SON.toque(); dibujar(m); return; }
         var est = e.target.closest('.estante.tiene');
         if (est) {
           var p = TX.VITRINA.filter(function (x) { return x[0] === est.getAttribute('data-id'); })[0];
           lam.innerHTML = '<div class="lamina-in"><img src="assets/vitrina/lamina_' + p[0] + '.webp" alt="' + nombreDulce(p) + '"><b>' + nombreDulce(p) + '</b><small>' + T('toca_seguir') + '</small></div>';
           lam.hidden = false; SON.toque();
-        } else if (confirmar && !e.target.closest('.comprar')) { confirmar = null; dibujar(m); }
+        }
       });
     });
   }
@@ -789,7 +832,7 @@
   function abrirMapa() {
     J = null; callarAviso();
     mostrar('pantalla-mapa', 'assets/suave_mapa.jpg', 'obrador');
-    pintarMapa(); pintarCofre(); pintarMonedas(); pintarAvisos();
+    pintarMapa(); pintarCofre(); pintarEstrellas(); pintarAvisos();
     var actual = siguienteNivel();
     requestAnimationFrame(function () {
       var sc = $('mapa-scroll'), nodo = $('mapa-lienzo').querySelector('.nodo.actual') || $('mapa-lienzo').querySelector('.nodo:last-of-type');
@@ -975,7 +1018,7 @@
     var par = n.minimo || (M.resolver(n, s0) || []).length;
     J = { n: n, s: s0, s0: s0, hist: [], movs: 0, sel: null, ocupado: false, pendiente: null, pistas: 0, tramoPista: null,
       valv: {}, trasvases: 0, tocados: {}, par: par, limite: par + (par >= 4 ? 1 : 0), fin: false, dist: null, callejonAvisado: null,
-      reinicios: 0, inicio: Date.now(), ultimaAccion: Date.now(), ayudaDada: false, conGuia: false, errores: 0, perdio: false, cadena: 0, mejorCadena: 0, bonus: 0, varita: 0,
+      reinicios: 0, inicio: Date.now(), ultimaAccion: Date.now(), ayudaDada: false, conGuia: false, errores: 0, perdio: false, cadena: 0, mejorCadena: 0, varita: 0,
       energia: prog.racha ? 20 : 0, prisa: n.modo ? n.prisa : n.id >= 8 ? PRISA[n.id] : null, prisaVista: false, prisaOk: false };
     J.max = n.libre ? null : (n.maxMovs || par + Math.max(2, Math.ceil(par * 0.6)));
     J.maxBase = J.max;
@@ -1010,6 +1053,13 @@
     aplicarTextos();
   }
   var MOLINILLO_SVG = '<svg viewBox="-12 -12 24 24" aria-hidden="true">' + [0, 90, 180, 270].map(function (r, i) { return '<path d="M0,0 Q1.5,-10 9,-8 Q6,-2 0,0Z" fill="' + (i % 2 ? '#fff6ea' : '#ff2e7e') + '" stroke="#2a0f52" stroke-width="1.4" transform="rotate(' + r + ')"/>'; }).join('') + '<circle r="2.6" fill="#ffd877" stroke="#2a0f52" stroke-width="1.2"/></svg>';
+  // Qué hay que hacer para cada una de las 3 estrellas del nivel (se abre al tocar la estrella del marcador)
+  function ventanaEstrellasNivel() {
+    if (!J || J.guia || J.ocupado || !$('modal').hidden) return; SON.toque();
+    var ya = J.n.modo ? {} : prog.niveles[J.n.id] || {}, fila = function (si, t) { return '<div class="obj-paso' + (si ? ' hecho' : '') + '"><span>' + estrellaSVG(si) + '</span><div><b>' + t + '</b></div>' + (si ? IC.hecho : '') + '</div>'; };
+    abrirModal('<button class="btn-redondo cerrar" aria-label="' + T('cerrar') + '">✕</button><h2>' + T('est_nivel_t') + '</h2><div class="obj-pasos">' + fila(ya.res, T('est_1')) + fila(ya.dom, T('est_2', { n: J.limite })) + fila(ya.ing, TN(J.n).ingenio || T('s_ingenio')) + '</div>' +
+      '<div class="acciones"><button class="btn" id="b-en-ok">' + T('seguir_jugando') + '</button></div>', function (m) { m.querySelector('#b-en-ok').addEventListener('click', function () { SON.toque(); cerrarModal(); }); });
+  }
   // El mostrador: un cliente por dulce, con su pedido en el bocadillo. Los vecinos cambian de un nivel a otro
   var VECINOS = [['miga', 0], ['zippy', 0], ['zappy', 0], ['miga', 290], ['zippy', 75], ['zappy', 100], ['miga', 160], ['zippy', 180], ['zappy', 215], ['miga', 230]];
   function construirObjetivos() {
@@ -1580,7 +1630,7 @@
   // Qué saldría ahora mismo por un grifo: sabor y número exacto de medidas
   function previa(g) {
     var r = M.aplicar(J.n, J.s, { t: 'g', g: g.id, r: J.valv[g.id] || 0 });
-    return r.ok ? { m: r.ev[0].m, n: r.ev[0].n || 0 } : null;
+    return r.ok ? { m: r.ev[0].m, n: r.ev[0].n || r.ev[0].disuelto || 0 } : null;
   }
   function pintarPrevia(g) {
     var ref = R.grifo[g.id], act = J.valv[g.id] || 0, p = J.fin ? null : previa(g); if (!ref) return;
@@ -1765,12 +1815,13 @@
       var ro = R.obj[o.id], vivo = !!s.hecho[o.id];
       var sab = sabores(o), visto = {};
       ro.pips.forEach(function (p, i) { var k = sab[i]; visto[k] = (visto[k] || 0) + 1; var lleno = o.pide ? visto[k] <= s.tiene[o.id][k] : i < s.tiene[o.id]; p.setAttribute('fill', lleno ? COLOR[k].base : '#fff'); });
+      ro.g.classList.toggle('casi', !vivo && M.recibido(o, s) > 0 && o.necesita - M.recibido(o, s) === 1);
       if (ro.vivo !== vivo) { ro.g.classList.toggle('vivo', vivo); ro.icono.style.display = vivo ? 'none' : ''; colorear(ro, vivo, ro.vivo === false); ro.vivo = vivo; }
       ro.g.setAttribute('aria-label', T('objetivo_aria', { o: nombreObj(o), a: M.recibido(o, s), b: o.necesita, m: o.pide ? listaSabores(o) : matNombre(o.materia) }));
     });
     var quedan = J.max ? Math.max(0, J.max - J.movs) : 0, pocos = !!J.max && quedan <= 2 && !J.fin;
     $('t-movs').querySelector('span').textContent = quedan;
-    $('t-movs').classList.toggle('pocos', pocos);
+    $('t-movs').classList.toggle('pocos', pocos); $('pantalla-nivel').classList.toggle('tension', pocos && J.movs > 0);
     $('mostrador').classList.toggle('sin-cuenta', !J.max);
     if (!J.fin) animoClientes(pocos && J.movs ? 'nervioso' : null);
     $('t-dominio').querySelector('span').textContent = '≤' + J.limite;
@@ -1996,16 +2047,16 @@
       siguientePendiente();
     });
   }
-  // Cadena: movimientos seguidos que llevan materia a los dulces. Cuanto más larga, más puntos y más agudo suena
+  // Cadena: movimientos seguidos que llevan materia a los dulces. Cuanto más larga, más energía y más agudo suena
   function sumaEntregas(s) { return (J.n.objetivos || []).reduce(function (t, o) { return t + M.recibido(o, s); }, 0); }
-  // Energía dulce: cada medida servida la carga; al llenarse regala 2 movimientos (o monedas si no hay cuenta)
-  function pintarEnergia() { var c = $('energia'); if (!c) return; c.querySelector('i').style.width = J.energia + '%'; c.setAttribute('aria-valuenow', Math.round(J.energia)); c.classList.toggle('casi', J.energia >= 75); }
+  // Energía dulce: cada medida servida la carga; al llenarse regala 2 movimientos (sólo en niveles con movimientos contados)
+  function pintarEnergia() { var c = $('energia'); if (!c) return; $('mostrador').classList.toggle('sin-energia', !J.max); c.querySelector('i').style.width = J.energia + '%'; c.setAttribute('aria-valuenow', Math.round(J.energia)); c.classList.toggle('casi', J.energia >= 75); }
   function sumarEnergia(k) {
+    if (!J.max || M.ganado(J.n, J.s)) return;
     J.energia += k;
     if (J.energia < 100) { pintarEnergia(); return; }
-    J.energia -= 100; var c = $('energia'), partida = J, gano = M.ganado(J.n, J.s);
-    if (J.max && !gano) J.max += 2; else { prog.monedas += 5; pintarMonedas(); guardar(); }
-    var txt = T(J.max && !gano ? 'energia_movs' : 'energia_monedas');
+    J.energia -= 100; var c = $('energia'), partida = J, txt = T('energia_movs');
+    J.max += 2; destelloBorde('#ffb21f'); rayoEnergia();
     c.querySelector('i').style.width = '100%'; c.classList.add('llena'); vibrar([20, 40, 20]);
     [659, 880, 1175].forEach(function (f, i) { tono(f, 0.16, 'triangle', 0.07, null, i * 0.06); });
     var d = document.createElement('div'); frase('energia'); d.className = 'cadena-fx energia-fx'; d.innerHTML = '<b>' + txt + '</b><small>' + T('energia') + '</small>'; $('mesa').appendChild(d);
@@ -2013,13 +2064,21 @@
     setTimeout(function () { c.classList.remove('llena'); if (J === partida) pintarEnergia(); }, 700);
     if (!J.fin) $('t-movs').querySelector('span').textContent = J.max ? Math.max(0, J.max - J.movs) : 0;
   }
-  // Pedido con prisa: servir primero al cliente de la corona da monedas extra (es opcional)
+  // La energía llena sale disparada hasta el marcador de movimientos
+  function rayoEnergia() {
+    if (reducido) return;
+    var e = document.querySelector('.escenario').getBoundingClientRect(), a = $('energia').querySelector('img').getBoundingClientRect(), b = $('t-movs').getBoundingClientRect();
+    var x1 = a.left + a.width / 2 - e.left, y1 = a.top + a.height / 2 - e.top, x2 = b.left + b.width / 2 - e.left, y2 = b.top + b.height / 2 - e.top;
+    for (var i = 0; i < 16; i++) setTimeout(function (k) { MAGIA.estela(x1 + (x2 - x1) * k, y1 + (y2 - y1) * k - Math.sin(k * 3.140) * 40, k % 0.12 < 0.06 ? '#ffb21f' : '#ff5a9e'); }, i * 24, i / 15);
+    setTimeout(function () { MAGIA.aro(x2, y2, '#ffd21f', 46, 520, 8); MAGIA.chispas(x2, y2, ['#ffd21f', '#ff9d0a'], 16, 220, 900); if (J && !J.fin) latido($('t-movs')); }, 400);
+  }
+  // Pedido con prisa: servir primero al cliente de la corona da energía extra (es opcional)
   function revisarPrisa(id) {
     if (!J.prisa || J.prisaVista) return;
     var o = objetivo(id); if (!o || o.tipo === 'turbina') return;
     J.prisaVista = true; J.prisaOk = id === J.prisa;
     var c = cliente(J.prisa); if (c) c.classList.remove('prisa');
-    if (J.prisaOk) { c.classList.add('prisa-ok'); setTimeout(function () { if (J && SVG) cartel(o.x, o.y - radio(o) - 12, T('prisa_ok'), 'premio'); }, 650); sumarEnergia(20); }
+    if (J.prisaOk) { c.classList.add('prisa-ok'); setTimeout(function () { if (J && SVG) cartel(o.x, o.y - radio(o) - 12, T('prisa_ok'), 'premio'); }, 650); sumarEnergia(30); }
   }
   function cadena(entregado) {
     if (entregado <= 0) { J.cadena = 0; return; }
@@ -2028,29 +2087,25 @@
     J.mejorCadena = Math.max(J.mejorCadena, J.cadena);
     [0, 4, 7].forEach(function (st, i) { tono(392 * Math.pow(2, (Math.min(J.cadena - 1, 6) * 2 + st) / 12), 0.16, 'triangle', 0.05, null, i * 0.05); });
     if (J.cadena < 2) return;
-    var pts = 10 * J.cadena; J.bonus += pts;
+    destelloBorde(['#41d9c5', '#ffd21f', '#ff7a1f', '#ff2e7e', '#b44dff'][Math.min(4, J.cadena - 2)], Math.min(1, 0.45 + J.cadena * 0.1)); golpeMesa(0.012);
     if (J.cadena === 2) mision('cadena', 1);
     if (J.cadena === 3) frase('cadena');
     anotar('cadena');
-    var d = document.createElement('div'); d.className = 'cadena-fx'; d.innerHTML = '<b>' + T('cadena', { n: J.cadena }) + '</b><small>' + T('cadena_pts', { n: pts }) + '</small>';
+    var d = document.createElement('div'); d.className = 'cadena-fx n' + Math.min(6, J.cadena); d.innerHTML = '<b>' + T('cadena', { n: J.cadena }) + '</b>' + (J.max ? '<small>' + T('cadena_pts') + '</small>' : '');
     $('mesa').appendChild(d); setTimeout(function () { d.remove(); }, 1300);
   }
   // Varita de Grumble: tres movimientos perfectos seguidos
-  var PRECIO_VARITA = 30;
-  function pintarVarita() { var c = $('n-varita'); if (c) { c.textContent = prog.ayudas.varita || '+'; } }
+  function pintarVarita() { var c = $('n-varita'); if (c) { c.textContent = prog.ayudas.varita; c.parentNode.classList.toggle('sin-varitas', !prog.ayudas.varita); } }
   function usarVarita() {
     if (!activo() || J.guia || J.ocupado || J.esperandoPista || J.varita > 0) return;
     SON.toque();
-    if (prog.ayudas.varita > 0) { lanzarVarita(false); return; }
-    var falta = PRECIO_VARITA - prog.monedas;
-    abrirModal('<button class="btn-redondo cerrar" aria-label="' + T('cerrar') + '">✕</button><div class="ayuda-grande"><img src="assets/ic_varita.webp" alt=""></div><h2>' + T('varita_t') + '</h2><p class="sub">' + T('varita_d') + '</p>' +
-      '<div class="acciones"><button class="btn" id="b-comprar-v"' + (falta > 0 ? ' disabled' : '') + '>' + T('varita_comprar') + ' ' + MONEDA_SVG + PRECIO_VARITA + '</button></div>' + (falta > 0 ? '<p class="sub">' + T('varita_no', { n: falta }) + '</p>' : ''), function (m) {
-      m.querySelector('#b-comprar-v').addEventListener('click', function () { if (prog.monedas < PRECIO_VARITA) return; cerrarModal(); lanzarVarita(true); });
-    });
+    if (prog.ayudas.varita > 0) { lanzarVarita(); return; }
+    abrirModal('<button class="btn-redondo cerrar" aria-label="' + T('cerrar') + '">✕</button><div class="ayuda-grande"><img src="assets/ic_varita.webp" alt=""></div><h2>' + T('varita_t') + '</h2><p class="sub">' + T('varita_d') + '</p><p class="sub">' + T('varita_no') + '</p>' +
+      '<div class="acciones"><button class="btn" id="b-v-no">' + T('seguir_jugando') + '</button></div>', function (m) { m.querySelector('#b-v-no').addEventListener('click', function () { SON.toque(); cerrarModal(); }); });
   }
-  function lanzarVarita(comprada) {
+  function lanzarVarita() {
     var acc = siguienteAccion(); if (!acc) { comprobarDerrota(); return; }
-    if (comprada) { prog.monedas -= PRECIO_VARITA; SON.compra(); pintarMonedas(); } else prog.ayudas.varita--;
+    prog.ayudas.varita--;
     guardar(); pintarVarita(); J.pistas++; J.varita = 3; vibrar(20);
     avisar(T('varita_usa'), 'grumble', 2200); pasoVarita();
   }
@@ -2128,11 +2183,25 @@
       setTimeout(function () { gch.remove(); }, vida + 40);
       setTimeout(function () {
         if (alVerter) alVerter(Math.max(240, t3 - 80));
-        onda(x2, sup, col.luz, gb.w); salpicar(x2, sup, col.base, 3);
+        onda(x2, sup, col.luz, gb.w); salpicar(x2, sup, col.base, 5);
+        var pz = enPantalla(x2, sup), fun = ev.some(function (e) { return e.k === 'funde'; });
+        for (var gl = 0; gl < unid; gl++) setTimeout(function (i) { if (!SVG) return; MAGIA.aro(pz.x, pz.y, col.luz, 34 * pz.u, 460, 5); MAGIA.chispas(pz.x, pz.y, [col.luz, '#ffffff'], 5, 130, 560); gotita(antes + i); }, gl * 115, gl);
+        if (fun) derretir(vb.x, gb.top - 8);
+        if (!fun && R.vas[b]) R.vas[b].cuerpo.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.06,.95)', offset: 0.3 }, { transform: 'scale(.98,1.03)', offset: 0.65 }, { transform: 'scale(1)' }], { duration: 420, easing: 'ease-out' });
       }, caer);
       setTimeout(function () { onda(x2, sup, col.luz, gb.w); }, caer + t3 * 0.5);
     }, t1 + t2 - 50);
     return espera(t1 + t2 + t3 + 40);
+  }
+  // Nota que sube con cada medida que cae: el frasco «suena» más agudo cuanto más lleno
+  function gotita(i) { tono(440 * Math.pow(2, [0, 2, 4, 7, 9, 12][Math.min(5, i)] / 12), 0.13, 'sine', 0.06); }
+  // El chocolate se derrite: ascua, gotas que chorrean y un hilo de vapor
+  function derretir(x, y, bloque) {
+    vibrar([10, 30, 25]); if (reducido) return;
+    var p = enPantalla(x, y);
+    MAGIA.aro(p.x, p.y, '#ff9a2e', 40 * p.u, 620, 8); MAGIA.chispas(p.x, p.y, ['#ffb347', '#ffe07a'], 12, 170, 800);
+    MAGIA.goteo(p.x, p.y, '#6b3b22', 13); MAGIA.goteo(p.x, p.y, '#a8673f', 6); MAGIA.humo(p.x, p.y - 8, 'rgba(255,240,225,.9)', 7);
+    if (bloque) return bloque.animate([{ transform: 'scale(1)', opacity: 1 }, { transform: 'scale(1.18,.86)', opacity: 1, offset: 0.35 }, { transform: 'translateY(9px) scale(1.35,.3)', opacity: 0.85, offset: 0.8 }, { transform: 'translateY(16px) scale(1.1,.05)', opacity: 0 }], { duration: 440, easing: 'ease-in', fill: 'forwards' });
   }
   // Onda que se abre en la superficie donde cae el chorro
   function onda(x, y, color, ancho) {
@@ -2169,23 +2238,30 @@
     var dur = Math.max(440, Math.min(950, L * 1.7));
     SON.fluye(dur / 1000 + 0.45);
     // El recipiente empieza a bajar al abrir y sólo pierde lo que cabe en el destino: el resto se queda dentro
-    var vo = vasija(g.de), llena = J.s.v[g.de], resto = g.lado === 'arriba' ? llena.slice(0, llena.length - n) : llena.slice(n);
-    if (n) {
+    var sale = n + (ev[0].disuelto || 0), vo = vasija(g.de), llena = J.s.v[g.de], resto = g.lado === 'arriba' ? llena.slice(0, llena.length - sale) : llena.slice(sale);
+    if (sale) {
       var medio = Object.assign({}, J.s, { v: Object.assign({}, J.s.v) }); medio.v[g.de] = resto;
       duracionLlenado = dur * 0.6; actualizarVasija(vo, medio, true); duracionLlenado = null;
       var quedan = resto.filter(function (x) { return x === m; }).length, GO = geom(vo);
       if (quedan && objetivo(g.rutas[ri].a) && llena.filter(function (x) { return x === m; }).length === quedan + n) cartel(vo.x, GO.top - 16, T('queda', { n: quedan }), 'queda', m);
     }
-    var gast = ev[0].gastado || 0, parada = null;
-    (g.rutas[ri].compuertas || []).forEach(function (cid) { var c = M.index(J.n).comp[cid]; if (c.tipo === 'chocolate' && gast && parada === null) parada = c.en; });
-    var hasta = (parada !== null && !n) ? parada : 1, llegada = dur * 0.72, vida = dur * 1.45;
+    var gast = ev[0].gastado || 0, parada = null, bloque = null;
+    (g.rutas[ri].compuertas || []).forEach(function (cid) { var c = M.index(J.n).comp[cid]; if (c.tipo === 'chocolate' && gast && parada === null) { parada = c.en; bloque = cid; } });
+    // Si hay chocolate, el caramelo llega hasta el bloque, lo derrite y sigue su camino (o se disuelve con él)
+    var hasta = (parada !== null && !n) ? parada : 1, corre = dur * 0.72, topa = parada === null ? 0 : corre * parada, pausa = parada === null ? 0 : 430, llegada = parada !== null && !n ? topa + pausa : corre + pausa, vida = llegada + dur * 0.73;
+    if (parada !== null) setTimeout(function () {
+      if (!SVG || !R.comp[bloque]) return;
+      var pc = posCompuerta(M.index(J.n).comp[bloque]), an = derretir(pc.x, pc.y, R.comp[bloque].cerr); SON.funde();
+      if (!n) cartel(pc.x, pc.y - 22, T('disuelto'), 'queda', m);
+      if (an) setTimeout(function () { an.cancel(); }, pausa + corre + 120);
+    }, topa);
     var gr = el('g', { 'pointer-events': 'none' }, capas.tubos);
     var base = el('path', { d: d, fill: 'none', stroke: vapor ? '#f6f0ff' : col.base, 'stroke-width': 8.6, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, gr);
     var luz = el('path', { class: vapor ? 'flujo-vapor' : 'flujo-brillo', d: d, fill: 'none', stroke: vapor ? '#ffffff' : col.luz, 'stroke-width': vapor ? 4 : 3, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'stroke-dasharray': vapor ? '2 9' : '7 9', opacity: 0 }, gr);
     var cabeza = el('circle', { r: 6.2, fill: vapor ? '#fff' : col.luz, stroke: vapor ? '#c8b6ea' : col.sombra, 'stroke-width': 1.4 }, gr);
     base.style.strokeDasharray = L + ' ' + L;
-    base.animate([{ strokeDashoffset: L }, { strokeDashoffset: L * (1 - hasta), offset: llegada / vida }, { strokeDashoffset: L * (1 - hasta), offset: 0.7 }, { strokeDashoffset: -L * hasta }], { duration: vida, fill: 'forwards', easing: 'linear' });
-    luz.animate([{ opacity: 0 }, { opacity: 0, offset: llegada / vida }, { opacity: 0.9, offset: (llegada / vida) + 0.06 }, { opacity: 0.9, offset: 0.7 }, { opacity: 0 }], { duration: vida, fill: 'forwards' });
+    base.animate((parada === null ? [{ strokeDashoffset: L }] : [{ strokeDashoffset: L }, { strokeDashoffset: L * (1 - parada), offset: topa / vida }, { strokeDashoffset: L * (1 - parada), offset: (topa + pausa) / vida - 0.001 }]).concat([{ strokeDashoffset: L * (1 - hasta), offset: llegada / vida }, { strokeDashoffset: L * (1 - hasta), offset: Math.max(0.7, llegada / vida) }, { strokeDashoffset: -L * hasta }]), { duration: vida, fill: 'forwards', easing: 'linear' });
+    luz.animate([{ opacity: 0 }, { opacity: 0, offset: llegada / vida }, { opacity: 0.9, offset: (llegada / vida) + 0.06 }, { opacity: 0 }], { duration: vida, fill: 'forwards' });
     setTimeout(function () { gr.remove(); }, vida + 60);
     return new Promise(function (ok) {
       var t0 = performance.now(), listo = false;
@@ -2193,7 +2269,8 @@
       setTimeout(function () { if (alLlegar) alLlegar(dur * 0.5); }, llegada + 20);
       setTimeout(fin, llegada + 170);
       function paso(t) {
-        var k = Math.min(1, (t - t0) / llegada), pos = puntoEn(pts, k * hasta);
+        var pasado = t - t0, av = parada === null ? pasado / corre : pasado < topa ? pasado / corre : pasado < topa + pausa ? parada : (pasado - pausa) / corre, k = Math.min(1, pasado / llegada), pos = puntoEn(pts, Math.min(hasta, av));
+        if (SVG && pasado - (paso.u || 0) > 38) { paso.u = pasado; var pp = enPantalla(pos.x, pos.y); MAGIA.estela(pp.x, pp.y, vapor ? '#ffffff' : col.luz); }
         cabeza.setAttribute('cx', pos.x.toFixed(1)); cabeza.setAttribute('cy', pos.y.toFixed(1));
         if (k < 1 && !listo) requestAnimationFrame(paso); else cabeza.remove();
       }
@@ -2206,17 +2283,19 @@
     var e0 = ev[0];
     if (e0 && e0.k === 'vierte') burbujear(e0.a);
     if (e0 && e0.k === 'fluye' && vasija(e0.a)) { burbujear(e0.a); var vd = vasija(e0.a), gd = geom(vd), sp0 = Math.max(gd.top + 6, vd.y - 5 - J.s.v[e0.a].length * gd.u); onda(vd.x, sp0, COLOR[e0.m].luz, gd.w); salpicar(vd.x, sp0, COLOR[e0.m].base, 3); }
+    // Cada medida que entra en un dulce lo enciende un poco más
+    if (e0 && e0.k === 'fluye' && e0.n && objetivo(e0.a)) { var od = objetivo(e0.a), pd = enPantalla(od.x, od.y), hay = M.recibido(od, J.s) - e0.n; for (var gg = 0; gg < e0.n; gg++) setTimeout(function (i) { if (!SVG) return; MAGIA.aro(pd.x, pd.y, COLOR[e0.m].luz, (radio(od) + 14) * pd.u, 480, 6); MAGIA.chispas(pd.x, pd.y, [COLOR[e0.m].luz, '#fff6c4'], 6, 170, 620); gotita(hay + i); }, gg * 120, gg); }
     ev.forEach(function (e) {
       if (e.k === 'abre') cadena = cadena.then(function () { var c = M.index(J.n).comp[e.id]; if (c.tipo === 'regaliz') SON.regaliz(); else SON.abre(); return espera(60); });
       if (e.k === 'reacciona') cadena = cadena.then(function () {
         SON.vapor(); var v = vasija(e.id), G = geom(v);
-        puff(v.x, G.top + 10, '#ffffff'); texto(v.x, G.top - 10, T('vapor'), '#f4eefc'); prog.cont.vapor++; guardar();
+        puff(v.x, G.top + 10, '#ffffff'); var pv = enPantalla(v.x, G.top + 14); MAGIA.humo(pv.x, pv.y, 'rgba(255,255,255,.95)', 12); MAGIA.chispas(pv.x, pv.y, ['#c9a8ff', '#ffffff'], 10, 160, 800); destelloBorde('#c9a8ff', 0.5); texto(v.x, G.top - 10, T('vapor'), '#f4eefc'); prog.cont.vapor++; guardar();
         return espera(120);
       });
       else if (e.k === 'funde') cadena = cadena.then(function () {
         var v = vasija(e.id), p;
         if (v) { var G = geom(v); p = { x: v.x, y: G.top - 8 }; } else p = posCompuerta(M.index(J.n).comp[e.id]);
-        puff(p.x, p.y, '#8b5534'); texto(p.x, p.y - 14, T('fundido'), '#c98a5b'); prog.cont.fundidos++; guardar();
+        if (!(ev[0] && ev[0].disuelto && ev[0].k === 'fluye')) texto(p.x, p.y - 14, T('fundido'), '#ffb347'); prog.cont.fundidos++; guardar();
         return espera(100);
       });
       else if (e.k === 'restaurado') cadena = cadena.then(function () {
@@ -2224,8 +2303,11 @@
         if (!final) SON.restaura();
         revisarPrisa(e.id); sumarEnergia(15);
         var deUna = e0 && e0.k === 'fluye' && e0.n === o.necesita && o.necesita > 1;
-        if (deUna) { J.bonus += 25; if (!(J.prisaOk && J.prisa === e.id)) setTimeout(function () { if (J && SVG) cartel(o.x, o.y - radio(o) - 12, T('de_una'), 'premio'); }, 650); }
+        if (deUna) { sumarEnergia(12); if (!(J.prisaOk && J.prisa === e.id)) setTimeout(function () { if (J && SVG) cartel(o.x, o.y - radio(o) - 12, T('de_una'), 'premio'); }, 650); }
         volarDulce(o); vibrar([18, 40, 30]); mision('servir', 1);
+        var pr = enPantalla(o.x, o.y), lz = COLOR[o.materia];
+        MAGIA.rayos(pr.x, pr.y, lz.luz, 150 * pr.u, 1500); MAGIA.aro(pr.x, pr.y, '#ffffff', 70 * pr.u, 520, 10); MAGIA.aro(pr.x, pr.y, lz.luz, 115 * pr.u, 760, 8); MAGIA.chispas(pr.x, pr.y, [lz.luz, '#ffd21f', '#ffffff'], 26, 300, 1200);
+        destelloBorde(lz.base, 0.75); golpeMesa(0.022); bailarFrascos();
         estallido(o.x, o.y, COLOR[o.materia].base); texto(o.x, o.y - radio(o) - 6, T('restaurado'));
         if (!J.guia && !final) frase(J.prisaOk && J.prisa === e.id ? 'prisa_ok' : deUna ? 'de_una' : ['genial', 'bien_hecho', 'desperto'][Math.floor(Math.random() * 3)]);
         revisarLogros({ restaurado: true });
@@ -2235,6 +2317,11 @@
       });
     });
     return cadena;
+  }
+  // Los frascos celebran cada dulce con un saltito en cadena
+  function bailarFrascos() {
+    if (reducido) return;
+    J.n.vasijas.forEach(function (v, i) { var c = R.vas[v.id].cuerpo; c.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(-9px) scale(.98,1.04)', offset: 0.4 }, { transform: 'translateY(0) scale(1.05,.95)', offset: 0.75 }, { transform: 'none' }], { duration: 420, delay: i * 70, easing: 'ease-out' }); });
   }
   function puff(x, y, color) {
     if (reducido) return;
@@ -2271,7 +2358,7 @@
   function reiniciarYa() {
     if (!J) return;
     J.reinicios++; J.energia = prog.racha ? 20 : 0; J.max = J.maxBase; J.prisaVista = J.prisaOk = false; if (J.prisa && cliente(J.prisa)) { cliente(J.prisa).classList.remove('prisa-ok'); cliente(J.prisa).classList.add('prisa'); }
-    J.s = J.s0; J.movs = 0; J.hist = []; J.trasvases = 0; J.tocados = {}; J.sel = null; J.fin = false; J.pendiente = null; J.callejonAvisado = null; J.cadena = 0; J.bonus = 0; J.mejorCadena = 0; J.varita = 0; J.max = J.maxBase;
+    J.s = J.s0; J.movs = 0; J.hist = []; J.trasvases = 0; J.tocados = {}; J.sel = null; J.fin = false; J.pendiente = null; J.callejonAvisado = null; J.cadena = 0; J.mejorCadena = 0; J.varita = 0; J.max = J.maxBase;
     J.ultimaAccion = Date.now();
     (J.n.grifos || []).forEach(function (g) { J.valv[g.id] = 0; });
     callarAviso(); enfocar([]); quitarPista();
@@ -2291,28 +2378,27 @@
     }
     return false;
   }
-  var PRECIO_RELOJ = 25;
   function perder(motivo, datos) {
     J.fin = true; J.sel = null; J.varita = 0; J.pendiente = null;
     var partida = J, d = J.dist ? J.dist.get(M.clave(J.s)) : null;
     if (d === null && motivo === 'movs') d = (M.resolver(J.n, J.s, 20000) || []).length; // sin análisis: búsqueda corta
-    var extra = motivo !== 'callejon' && d ? Math.max(3, d - (J.max - J.movs)) : 0;
+    var extra = motivo !== 'callejon' && d && prog.ayudas.reloj > 0 ? Math.max(3, d - (J.max - J.movs)) : 0;
     callarAviso(); quitarPista(); $('t-movs').classList.remove('pocos'); animoClientes('triste'); vibrar(60);
     setTimeout(function () {
       if (J !== partida || !$('modal').hidden) return;
       SON.error(); if (!extra) frase('perder', true);
       var titulo = T(extra ? 'sigue_t' : motivo === 'callejon' ? 'pierde_t_callejon' : 'pierde_t_movs');
       var texto = extra ? T('sigue_d', { n: extra }) : T(motivo === 'callejon' ? 'pierde_callejon' : motivo === 'faltan' ? 'pierde_faltan' : 'pierde_movs', datos);
-      var cuesta = cuestaVida(J.n), quedan = Math.max(0, vidas() - 1), gratis = prog.ayudas.reloj > 0, puede = gratis || prog.monedas >= PRECIO_RELOJ;
+      var cuesta = cuestaVida(J.n), quedan = Math.max(0, vidas() - 1);
       abrirModal('<div class="derrota"><img src="assets/' + (extra ? 'zippy' : 'grumble') + '.webp" alt=""><div>' + (extra ? '' : '<small>' + T('pierde_sub') + '</small>') + '<h2>' + titulo + '</h2></div></div>' +
         '<p class="sub">' + texto + '</p>' +
-        (extra ? '<button class="btn oferta" id="b-d-seguir"' + (puede ? '' : ' disabled') + '><img src="assets/ic_reloj.webp" alt=""><span>' + T('sigue_b', { n: extra }) + '<small>' + (gratis ? T('sigue_gratis', { n: prog.ayudas.reloj }) : MONEDA_SVG + PRECIO_RELOJ + (puede ? '' : ' · ' + T('varita_no', { n: PRECIO_RELOJ - prog.monedas }))) + '</small></span></button>' : '') +
+        (extra ? '<button class="btn oferta" id="b-d-seguir"><img src="assets/ic_reloj.webp" alt=""><span>' + T('sigue_b', { n: extra }) + '<small>' + T('sigue_gratis', { n: prog.ayudas.reloj }) + '</small></span></button>' : '') +
         '<div class="acciones"><button class="btn' + (extra ? ' sec peq' : '') + '" id="b-d-reintentar">' + T(extra ? 'rendirse' : 'reintentar') + '</button></div>' +
         (cuesta ? '<p class="vidas-derrota">' + CORAZON_SVG + T(quedan ? 'pierde_vida' : 'pierde_ultima', { n: quedan }) + '</p>' : J.n.libre ? '' : '<p class="consejo-derrota">' + T('sin_coste') + '</p>') +
         '<div class="acciones"><button class="enlace" id="b-d-mapa">' + T('v_mapa') + '</button></div>', function (m) {
         var bs = m.querySelector('#b-d-seguir');
         if (bs) bs.addEventListener('click', function () {
-          if (prog.ayudas.reloj > 0) prog.ayudas.reloj--; else if (prog.monedas >= PRECIO_RELOJ) { prog.monedas -= PRECIO_RELOJ; pintarMonedas(); } else return;
+          if (prog.ayudas.reloj <= 0) return; prog.ayudas.reloj--;
           guardar(); SON.compra(); cerrarModal(); J.fin = false; J.max += extra; J.ultimaAccion = Date.now();
           actualizar(null, false); avisar(T('sigue_hecho', { n: extra }), 'zippy', 2200);
         });
@@ -2537,6 +2623,7 @@
 
   // ───────────────────────── Victoria y recompensas ─────────────────────────
   function victoria() {
+    var libresAntes = estrellasLibres();
     J.fin = true; callarAviso(); animoClientes('fiesta'); vibrar([20, 60, 20, 60, 50]);
     var n = J.n, s = J.s, tx = TN(n);
     var dom = J.movs <= J.limite;
@@ -2548,34 +2635,22 @@
     var antes = n.modo ? {} : prog.niveles[n.id] || {}, primera = !antes.res;
     var reg = { res: 1, dom: antes.dom || (dom ? 1 : 0), ing: antes.ing || (ing ? 1 : 0), mejor: Math.min(antes.mejor || 999, J.movs) };
     if (!n.modo) prog.niveles[n.id] = reg;
-    // Monedas: primera vez, sellos nuevos y un poco por repetir
-    var monedas = primera ? (n.jefe ? 40 : 20) : 3;
-    if (dom && !antes.dom) monedas += 10;
-    if (ing && !antes.ing) monedas += 10;
-    // Puntos: más difícil el nivel, más movimientos de sobra, más sellos y sin pistas, más puntos
-    var sobra = J.max ? Math.max(0, J.max - J.movs) : Math.max(0, J.limite + 2 - J.movs);
-    var sellos = 1 + (dom ? 1 : 0) + (ing ? 1 : 0);
-    var puntos = 50 + 10 * (n.nivelPuntos || n.id) + 15 * sobra + 40 * sellos + (J.pistas === 0 ? 30 : 0) + J.bonus;
-    var record = puntos > (antes.pts || 0);
-    reg.pts = Math.max(antes.pts || 0, puntos);
-    if (n.modo) terminarModo(n, puntos);
-    if (J.prisaOk) monedas += primera || n.modo ? 10 : 2;
-    J.bonus += Math.round(J.energia / 2);
-    if (n.modo === 'diario') monedas += 40;
-    if (n.modo === 'infinito') monedas += Math.min(30, Math.floor(n.k / 5) * 5);
+    // Estrellas: las nuevas del nivel; en el Obrador sin fin y el reto del día, todas las conseguidas (el reto da el doble)
+    var ganadas = 1 + (dom ? 1 : 0) + (ing ? 1 : 0), nuevas = n.modo ? ganadas * (n.modo === 'diario' ? 2 : 1) : (reg.res + reg.dom + reg.ing) - ((antes.res || 0) + (antes.dom || 0) + (antes.ing || 0));
+    if (n.modo) { prog.extra += nuevas; terminarModo(n); }
+    if (primera && n.jefe && !n.modo) prog.extra += 2;
+    var vidaGanada = !n.modo && !primera && vidas() < maxVidas(); if (vidaGanada) prog.vidas.n++;
     if (n.objetivos.some(function (o) { return o.pide; })) prog.cont.combos = (prog.cont.combos || 0) + (primera ? 1 : 0);
-    var rangosNuevos = subirRango();
     if (primera && (n.id === 12 || n.id === 48)) setTimeout(function () { toast('<span class="toast-ic">' + (n.id === 48 ? IC.infinito : IC.calendario) + '</span><span><b>' + T(n.id === 48 ? 'abierto_infinito' : 'abierto_diario') + '</b><small>' + T('abierto_sub') + '</small></span>', SON.logro); }, 6500);
-    if (!prog.notas.puntos && n.id >= 4) prog.notas.puntos = Date.now();
-    if (PLAT && PLAT.enPlayables && window.ytgame) { try { ytgame.engagement.sendScore({ value: puntosTotales() }).catch(function () {}); } catch (e) { /* opcional */ } }
+    if (!prog.notas.puntos && n.id >= 1) prog.notas.puntos = Date.now();
+    if (PLAT && PLAT.enPlayables && window.ytgame) { try { ytgame.engagement.sendScore({ value: estrellasTotales() }).catch(function () {}); } catch (e) { /* opcional */ } }
     var dulce = dulceDeNivel(n.id), dulceNuevo = !!(dulce && !prog.vitrina[dulce[0]]);
     if (dulce) prog.vitrina[dulce[0]] = true;
     prog.cont.sinPistas = J.pistas === 0 ? prog.cont.sinPistas + 1 : 0;
     // Racha amable: cada 3 victorias, un regalo; perder sólo baja un paso
     var regaloRacha = null;
     if (primera || n.modo) { prog.racha++; if (prog.racha % 3 === 0) { regaloRacha = prog.racha % 2 ? 'varita' : 'reloj'; prog.ayudas[regaloRacha]++; } }
-    var nuevas = n.modo ? 0 : (reg.res + reg.dom + reg.ing) - ((antes.res || 0) + (antes.dom || 0) + (antes.ing || 0));
-    mision('ganar', 1); mision('estrellas', nuevas); mision('puntos', puntos); if (J.pistas === 0) mision('sinpistas', 1);
+    mision('ganar', 1); mision('estrellas', nuevas); mision('puntos', dom && ing ? 1 : 0); if (J.pistas === 0) mision('sinpistas', 1);
     guardar();
     var p = reg;
     var logrosNuevos = revisarLogros({ silencio: true, tresSellos: p.dom && p.ing, sinDeshacer: J.par >= 4 && J.reinicios === 0 && !J.perdio, rapido: Date.now() - J.inicio < 30000 && !J.conGuia, tenaz: J.perdio });
@@ -2583,16 +2658,17 @@
     bajarMusica(true);
     setTimeout(function () {
       if (J !== partida) return; // el jugador ya salió del nivel
-      SON.victoria(); confeti();
+      SON.victoria(); confeti(80); MAGIA.fuegos(7); destelloBorde('#ffd21f'); $('pantalla-nivel').classList.add('gano'); setTimeout(function () { $('pantalla-nivel').classList.remove('gano'); }, 2600);
+      J.n.objetivos.forEach(function (o, i) { var g = R.obj[o.id].g; if (!reducido) g.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(-22px) rotate(-7deg) scale(1.080)', offset: 0.35 }, { transform: 'translateY(0) rotate(4deg)', offset: 0.7 }, { transform: 'none' }], { duration: 620, delay: i * 130, iterations: 2, easing: 'ease-in-out' }); });
       setTimeout(function () {
-        if (J === partida) ventanaVictoria(n, dom, ing, primera, monedas, dulce, dulceNuevo, logrosNuevos, { puntos: puntos, record: record, rangos: rangosNuevos, regalo: regaloRacha, bonus: partida.bonus, cadena: partida.mejorCadena });
+        if (J === partida) ventanaVictoria(n, dom, ing, primera, dulce, dulceNuevo, logrosNuevos, { antes: libresAntes, vida: vidaGanada, regalo: regaloRacha, cadena: partida.mejorCadena });
       }, 1150);
     }, 450);
   }
-  function confeti() {
+  function confeti(cuantos) {
     if (reducido) return;
     var esc = document.querySelector('.escenario'), colores = ['#ff2e7e', '#ffd877', '#3fd0bb', '#86c443', '#7b52d9', '#f5a524'];
-    for (var i = 0; i < 46; i++) {
+    for (var i = 0; i < (cuantos || 46); i++) {
       var d = document.createElement('i'); d.className = 'confeti';
       d.style.left = (Math.random() * 100) + '%'; d.style.background = colores[i % colores.length];
       d.style.width = (6 + Math.random() * 6) + 'px'; d.style.height = (10 + Math.random() * 8) + 'px';
@@ -2604,48 +2680,48 @@
   }
   var ESTRELLA_D = 'M12 1.8l3.1 6.5 7.1.9-5.2 4.9 1.3 7.1L12 17.7l-6.300 3.500 1.300-7.100L1.800 9.200l7.100-.9Z';
   function estrellaSVG(si) { return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + ESTRELLA_D + '" fill="' + (si ? '#ffcf33' : '#e9d5c0') + '" stroke="' + (si ? '#b96f0c' : '#cdb298') + '" stroke-width="1.5" stroke-linejoin="round"/>' + (si ? '<path d="M8.600 9.600l2.500-.4 1-2.200" fill="none" stroke="#fff6cf" stroke-width="1.500" stroke-linecap="round"/>' : '') + '</svg>'; }
-  function ventanaVictoria(n, dom, ing, primera, monedas, dulce, dulceNuevo, logrosNuevos, pt) {
+  function ventanaVictoria(n, dom, ing, primera, dulce, dulceNuevo, logrosNuevos, pt) {
     var sig = n.modo ? (n.modo === 'infinito' ? { id: 'inf' } : null) : NIVELES.filter(function (x) { return x.id === n.id + 1; })[0], tx = TN(n);
     var est = function (si, txt, i) { return '<span class="v-est' + (si ? ' si' : '') + (i === 1 ? ' centro' : '') + '" style="animation-delay:' + (0.25 + i * 0.24) + 's">' + estrellaSVG(si) + '<small>' + txt + '</small></span>'; };
-    var totalP = puntosTotales(), rAct = rangoDe(totalP);
-    var pasos = pt.regalo ? 3 : prog.racha % 3, zona = zonaSiguiente(), disp = estrellasLibres(), lista = zona && disp >= zona.coste;
+    var pasos = pt.regalo ? 3 : prog.racha % 3, zona = zonaSiguiente(), disp = estrellasLibres(), sumadas = Math.max(0, disp - pt.antes), lista = disp >= zona.coste;
     var destacar = lista && prog.obra < 3; // las primeras mejoras se celebran en grande
     var icAyuda = function (a) { return '<img class="ic-ayuda" src="assets/ic_' + a + '.webp" alt="">'; };
     var vecino = VECINOS[(n.id * 3) % VECINOS.length], obj = (n.objetivos || []).filter(function (o) { return o.img; })[0];
     var extras = [];
     if (n.jefe && n.region <= 4) extras.push('<div class="v-extra"><img src="assets/ic_tarta.webp" alt=""><span><b>' + T('v_fragmento') + '</b><small>' + T('v_fragmento_sub', { n: fragmentos() }) + '</small></span></div>');
-    if (pt.rangos.length) extras.push('<div class="v-extra uva">' + IC.trofeo + '<span><b>' + T('sube_rango', { r: nombreRango(pt.rangos[pt.rangos.length - 1]) }) + '</b><small>' + premioTexto(RANGOS[pt.rangos[pt.rangos.length - 1]][3]) + '</small></span></div>');
+    if (pt.vida) extras.push('<div class="v-extra">' + CORAZON_SVG + '<span><b>' + T('v_vida') + '</b><small>' + T('v_vida_d') + '</small></span></div>');
     if (pt.regalo) extras.push('<div class="v-extra oro">' + icAyuda(pt.regalo) + '<span><b>' + T('racha_regalo', { t: T(pt.regalo === 'varita' ? 'varita' : 'reloj_t') }) + '</b></span></div>');
     if (dulce && dulceNuevo) extras.push('<button class="v-extra" id="v-dulce"><img src="assets/vitrina/' + dulce[0] + '.webp" alt=""><span><b>' + nombreDulce(dulce) + '</b><small>' + T('v_nuevo_dulce') + ' · ' + T('v_ver_receta') + '</small></span></button>');
-    logrosNuevos.forEach(function (l) { extras.push('<div class="v-extra">' + IC.trofeo + '<span><b>' + logroDatos(l).t + '</b><small>+' + l[5] + ' ' + T('monedas').toLowerCase() + '</small></span></div>'); });
-    abrirModal('<div class="v-rayos" aria-hidden="true"></div><span class="chapa chapa-monedas v-bolsa"></span>' +
+    logrosNuevos.forEach(function (l) { extras.push('<div class="v-extra">' + IC.trofeo + '<span><b>' + logroDatos(l).t + '</b><small>' + nEstrellas(l[5]) + '</small></span></div>'); });
+    abrirModal('<div class="v-rayos" aria-hidden="true"></div>' +
       '<div class="v-cinta"><h2>' + T(n.jefe ? 'v_titulo_jefe' : 'v_ventana') + '</h2></div>' +
       '<div class="v-estrellas">' + est(true, T('v_estrella1'), 0) + est(dom, T('v_estrella2', { n: J.limite }), 1) + est(ing, tx.ingenio || T('s_ingenio'), 2) + '</div>' +
       '<div class="v-escena"><span class="v-bicho"><img src="' + RETRATO[vecino[0]] + '" alt="" style="' + (vecino[1] ? 'filter:hue-rotate(' + vecino[1] + 'deg)' : '') + '">' + (obj ? '<img class="v-plato" src="assets/' + obj.img + '.webp" alt="">' : '') + '</span>' +
       '<div class="v-dicho"><b>' + persNombre(tx.fin.q) + '</b><p>' + tx.fin.t + '</p></div></div>' +
-      '<div class="v-fila"><span class="v-caja" id="v-monedas">' + MONEDA_SVG + '<b>+<span id="v-cuenta">0</span></b></span>' +
-      '<span class="v-caja"><svg class="estrella-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h6l-1 8 9-12h-6z" fill="#7b52d9" stroke="#4b2a9e" stroke-width="1.6" stroke-linejoin="round"/></svg><b>' + T('puntos_ganados', { n: formatoPuntos(pt.puntos) }) + '</b>' + (pt.record && !primera ? '<em>' + T('record') + '</em>' : pt.cadena > 1 ? '<em>' + T('cadena', { n: pt.cadena }).replace(/[¡!]/g, '') + '</em>' : '') + '</span></div>' +
+      '<p class="v-ganadas' + (sumadas ? '' : ' cero') + '">' + (sumadas ? T('v_ganadas', { e: nEstrellas(sumadas) }) : T('v_sin_nuevas')) + (n.modo === 'diario' ? '<small>' + T('v_doble') + '</small>' : n.jefe && primera && !n.modo ? '<small>' + T('v_jefe') + '</small>' : '') + '</p>' +
+      barraMejora(zona, pt.antes, '', 'v-meta') +
       (!primera && !n.modo ? '' : '<div class="v-racha" role="img" aria-label="' + T('racha') + ' ' + pasos + '/3"><span>' + T('racha') + '</span><i class="' + (pasos > 0 ? 'si' : '') + '"></i><i class="' + (pasos > 1 ? 'si' : '') + '"></i><i class="regalo ' + (pasos > 2 ? 'si' : '') + '">' + COFRE_SVG + '</i></div>') +
       extras.slice(0, 2).join('') +
-      (zona ? '<div class="v-obra' + (lista ? ' lista' : '') + '"><span class="v-obra-ic">' + estrellaSVG(true) + '</span><div><b>' + T('v_prox', { t: zona.t }) + '</b><span class="barrita"><i style="width:0" data-a="' + Math.min(100, 100 * disp / zona.coste) + '"></i></span></div><strong>' + Math.min(disp, zona.coste) + '/' + zona.coste + '</strong></div>' : '') +
       '<div class="v-acciones"><button class="btn-redondo crema" id="b-v-mapa" aria-label="' + T('v_mapa') + '">' + IC_MAPA + '</button>' +
       (destacar || (lista && !sig) ? '<button class="btn" id="b-v-obra">' + T('restaurar') + '</button>' : sig ? '<button class="btn" id="b-v-sig">' + (n.modo === 'infinito' ? T('v_siguiente_inf', { n: n.k + 1 }) : T('siguiente')) + '</button>' : '<button class="btn" id="b-v-mapa2">' + T('v_mapa') + '</button>') +
       (lista && !destacar && sig ? '<button class="btn-redondo uva late" id="b-v-obra" aria-label="' + T('v_restaurar', { t: zona.t }) + '">' + IC_MARTILLO + '</button>' : '<button class="btn-redondo crema" id="b-v-repetir" aria-label="' + T('v_repetir') + '">' + IC_REPETIR + '</button>') + '</div>' +
       '<div class="lamina" id="lamina" hidden></div>', function (m) {
       m.querySelector('.ventana').classList.add('victoria');
-      pintarMonedas();
-      [true, dom, ing].forEach(function (si, i) { if (si) setTimeout(function () { if (!$('modal').hidden) { SON.sello(i); vibrar(10); } }, 380 + i * 240); });
-      if (logrosNuevos.length || pt.rangos.length || pt.regalo) setTimeout(function () { if (!$('modal').hidden) SON.logro(); }, 2500);
-      setTimeout(function () { var i = m.querySelector('.v-obra .barrita i'); if (i) i.style.width = i.getAttribute('data-a') + '%'; }, 900);
+      [true, dom, ing].forEach(function (si, i) { if (si) setTimeout(function () { var x = m.querySelectorAll('.v-est')[i]; if (!$('modal').hidden && x) { SON.sello(i); vibrar(14); var q = x.querySelector('svg').getBoundingClientRect(), e = document.querySelector('.escenario').getBoundingClientRect(), px = q.left + q.width / 2 - e.left, py = q.top + q.height / 2 - e.top; MAGIA.aro(px, py, '#ffd21f', q.width * 0.85, 520, 9); MAGIA.chispas(px, py, ['#ffd21f', '#fff6c4', '#ff8fd0'], 16, 250, 950); } }, 420 + i * 240); });
+      if (logrosNuevos.length || pt.regalo) setTimeout(function () { if (!$('modal').hidden) SON.logro(); }, 2500);
       var partida = J;
       setTimeout(function () { bajarMusica(false); if (J === partida && !$('modal').hidden && m.querySelector('.victoria')) decir(tx.fin.id); }, 1500);
+      // Las estrellas ganadas vuelan una a una hasta la próxima mejora y llenan su barra
+      var meta = m.querySelector('#v-meta'), num = meta.querySelector('strong'), rel = meta.querySelector('.barrita i'), cuenta = pt.antes;
+      var poner = function (x) { rel.style.width = Math.min(100, 100 * x / zona.coste) + '%'; num.textContent = Math.min(x, zona.coste) + '/' + zona.coste; };
+      setTimeout(function () { poner(pt.antes); }, 60);
       setTimeout(function () {
-        var caja = m.querySelector('#v-monedas'), cuenta = m.querySelector('#v-cuenta'); if (!caja) { ganarMonedas(monedas); return; }
-        var r = caja.getBoundingClientRect(), t0 = performance.now();
-        ganarMonedas(monedas, { x: r.left + 30, y: r.top + r.height / 2 });
-        (function paso() { var k = Math.min(1, (performance.now() - t0) / 700); cuenta.textContent = Math.round(monedas * k); if (k < 1) requestAnimationFrame(paso); })();
-        setTimeout(function () { cuenta.textContent = monedas; }, 900);
-      }, 1100);
+        if ($('modal').hidden || !meta.isConnected) return;
+        var origen = [].map.call(m.querySelectorAll('.v-est.si svg'), function (x) { var q = x.getBoundingClientRect(); return { x: q.left + q.width / 2, y: q.top + q.height / 2 }; });
+        var vuelan = Math.min(12, sumadas);
+        estrellasVolando(origen, meta, vuelan, function () { poner(disp); if (lista) { meta.classList.add('lista'); meta.querySelector('small').textContent = T('lista_mejora'); if (sumadas) SON.logro(); } }, function (i) { cuenta = Math.round(pt.antes + sumadas * (i + 1) / vuelan); poner(cuenta); latido(meta); });
+        if (!vuelan) poner(disp);
+      }, 1250);
       var en = function (id, f) { var b = m.querySelector(id); if (b) b.addEventListener('click', function () { SON.toque(); callarVoz(); f(); }); };
       var lam = m.querySelector('#lamina');
       en('#v-dulce', function () { lam.innerHTML = '<div class="lamina-in"><img src="assets/vitrina/lamina_' + dulce[0] + '.webp" alt=""><b>' + nombreDulce(dulce) + '</b><small>' + T('toca_seguir') + '</small></div>'; lam.hidden = false; });
@@ -2683,9 +2759,20 @@
   var IC_MAPA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2.500 6 2.500 6-2.500v14.500l-6 2.500-6-2.500-6 2.500z" fill="#ffe7a8" stroke="#2a0f52" stroke-width="1.800" stroke-linejoin="round"/><path d="M9 3.500v14.500M15 6v14.500" stroke="#2a0f52" stroke-width="1.500"/></svg>';
   var IC_REPETIR = '<svg viewBox="0 0 24 24" fill="none" stroke="#2a0f52" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 13a7 7 0 1 1-2-5.500"/><path d="M18.500 3v5h-5"/></svg>';
   var IC_MARTILLO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.500 11l3 3L7 21a2 2 0 0 1-3-3z" fill="#e3a96f" stroke="#3b1f56" stroke-width="1.600" stroke-linejoin="round"/><path d="M9 6l4-3 8 8-3 4-3-3-1.500 1.500-4-4L11 8z" fill="#ffd34d" stroke="#3b1f56" stroke-width="1.600" stroke-linejoin="round"/></svg>';
-  function estrellasTotales() { var t = 0; for (var id in prog.niveles) { var p = prog.niveles[id]; t += (p.res ? 1 : 0) + (p.dom ? 1 : 0) + (p.ing ? 1 : 0); } return t; }
-  function estrellasLibres() { var g = 0; for (var i = 0; i < prog.obra && i < TODAS_ZONAS.length; i++) g += TODAS_ZONAS[i].z[6]; return Math.max(0, estrellasTotales() - g); }
-  function zonaSiguiente() { var q = TODAS_ZONAS[prog.obra]; return q ? { esc: q.esc, k: q.k, z: q.z, t: q.z[IDIOMA === 'en' ? 5 : 4], coste: q.z[6] } : null; }
+  function estrellasTotales() { var t = prog.extra || 0; for (var id in prog.niveles) { var p = prog.niveles[id]; t += (p.res ? 1 : 0) + (p.dom ? 1 : 0) + (p.ing ? 1 : 0); } return t; }
+  function estrellasLibres() { var g = 0; for (var i = 0; i < prog.obra && i < TODAS_ZONAS.length; i++) g += TODAS_ZONAS[i].z[6]; return Math.max(0, estrellasTotales() - g - COSTE_FIESTA * (prog.fiestas || 0)); }
+  function zonaSiguiente() { var q = TODAS_ZONAS[prog.obra]; return q ? { esc: q.esc, k: q.k, z: q.z, t: q.z[IDIOMA === 'en' ? 5 : 4], coste: q.z[6] } : { fiesta: true, esc: ESCENAS.length - 1, k: -1, z: [50, 50], t: T('fiesta'), coste: COSTE_FIESTA }; }
+  var COSTE_FIESTA = 20; // con todo reformado, las estrellas siguen sirviendo para celebrar fiestas (y dan ayudas)
+  // Regalo de cada reforma, en orden: dulces de la vitrina, mesas del obrador y ayudas
+  var REGALOS = ['p14', 'varita', 'p13', 'menta', 'p16', 'reloj', 'p15', 'p23', 'varita', 'p24', 'p26', 'reloj', 'p17', 'chocolate', 'p18', 'varita', 'p25', 'p19', 'reloj', 'p20', 'galaxia', 'p21', 'varita', 'p27', 'p28', 'reloj', 'p29', 'p22', 'p30'];
+  function regaloZona(num) {
+    var id = REGALOS[num - 1]; if (!id) return null;
+    if (/^p\d/.test(id) && !prog.vitrina[id]) { var d = TX.VITRINA.filter(function (p) { return p[0] === id; })[0]; return { id: id, dulce: true, t: nombreDulce(d), img: 'assets/vitrina/' + id + '.webp' }; }
+    var ms = TX.MESAS.filter(function (x) { return x[0] === id; })[0];
+    if (ms && !prog.mesas[id]) return { id: id, mesa: true, t: T('regalo_mesa', { t: IDIOMA === 'en' ? ms[2] : ms[1] }), img: 'assets/ic_tarta.webp' };
+    var a = id === 'reloj' ? 'reloj' : 'varita'; return { id: a, ayuda: true, t: T('regalo_' + a), img: 'assets/ic_' + a + '.webp' }; // si ya tenía el regalo, una ayuda
+  }
+  function darRegalo(g) { if (!g) return; if (g.dulce) prog.vitrina[g.id] = true; else if (g.mesa) prog.mesas[g.id] = true; else prog.ayudas[g.id]++; }
   var escActual = 0, obrando = false;
   function mascaraZona(z) { return 'radial-gradient(' + z[2] + '% ' + z[3] + '% at ' + z[0] + '% ' + z[1] + '%, #000 74%, transparent 100%)'; }
   function abrirObra() {
@@ -2710,18 +2797,18 @@
     var h = '<img class="esc-gris" src="' + src + '" alt="" draggable="false"' + (completa ? ' hidden' : '') + '><img class="esc-color" src="' + src + '" alt="" draggable="false" style="-webkit-mask-image:' + mk + ';mask-image:' + mk + '">';
     e.zonas.forEach(function (z, i) { if (i >= hechas) h += '<span class="tela' + (i % 2 ? ' inv' : '') + '" style="left:' + z[0] + '%;top:' + z[1] + '%">' + TELA + '</span>'; });
     e.vecinos.forEach(function (v) { if (prog.obra >= v[4]) h += '<button class="vecino" data-q="' + v[0] + '" style="left:' + v[1] + '%;top:' + v[2] + '%;height:' + v[3] + '%" aria-label="' + persNombre(v[0]) + '"><img src="' + RETRATO[v[0]] + '" alt="" style="' + (v[5] ? 'filter:hue-rotate(' + v[5] + 'deg)' : '') + '"></button>'; });
-    if (s && s.esc === escActual) h += '<button class="chincheta' + (estrellasLibres() >= s.coste ? ' lista' : '') + '" id="b-chincheta" style="left:' + s.z[0] + '%;top:' + s.z[1] + '%" aria-label="' + s.t + '">' + IC_MARTILLO + '</button>';
+    if (!s.fiesta && s.esc === escActual) h += '<button class="chincheta' + (estrellasLibres() >= s.coste ? ' lista' : '') + '" id="b-chincheta" style="left:' + s.z[0] + '%;top:' + s.z[1] + '%" aria-label="' + s.t + '">' + IC_MARTILLO + '</button>';
     $('obra-lienzo').innerHTML = h; medirObra();
     $('obra-titulo').innerHTML = '<b>' + e.t[IDIOMA === 'en' ? 1 : 0] + '</b><span class="barrita"><i style="width:' + 100 * hechas / e.zonas.length + '%"></i></span><small>' + T('obra_sub', { a: hechas, b: e.zonas.length }) + '</small>';
-    var libres = estrellasLibres(); $('obra-estrellas').innerHTML = estrellaSVG(true) + '<b>' + libres + '</b>'; $('obra-estrellas').setAttribute('aria-label', T('estrellas', { n: libres }));
+    var libres = estrellasLibres(); pintarEstrellas(); $('obra-estrellas').innerHTML = estrellaSVG(true) + '<b>' + libres + (libres < s.coste ? '<small>/' + s.coste + '</small>' : '') + '</b>'; $('obra-estrellas').setAttribute('aria-label', T('estrellas', { n: libres }));
     $('b-obra-ant').hidden = escActual === 0; $('b-obra-sig').hidden = escActual >= ESCENAS.length - 1;
     var t = $('obra-tarjeta'), prox = siguienteNivel();
-    if (!s) t.innerHTML = '<div><small>' + T('obra_fin_d') + '</small><b>' + T('obra_fin') + '</b></div>';
-    else if (escActual > s.esc) t.innerHTML = '<div class="con-candado">' + IC.candado + '<b>' + T('obra_bloq', { t: ESCENAS[escActual - 1].t[IDIOMA === 'en' ? 1 : 0] }) + '</b></div>';
+    if (escActual > s.esc) t.innerHTML = '<div class="con-candado">' + IC.candado + '<b>' + T('obra_bloq', { t: ESCENAS[escActual - 1].t[IDIOMA === 'en' ? 1 : 0] }) + '</b></div>';
     else {
       var puede = libres >= s.coste;
-      t.innerHTML = '<div><small>' + T('obra_sig') + '</small><b>' + s.t + '</b><span class="barrita"><i style="width:' + Math.min(100, 100 * libres / s.coste) + '%"></i></span>' + (puede ? '' : '<small>' + T('obra_falta', { n: s.coste - libres }) + '</small>') + '</div>' +
-        (puede ? '<button class="btn" id="b-restaurar">' + T('restaurar') + '<span class="precio">' + estrellaSVG(true) + s.coste + '</span></button>' : '<button class="btn" id="b-obra-jugar">' + (prox ? T('jugar_nivel', { n: prox.id }) : T('infinito')) + '</button>');
+      var rg = s.fiesta ? null : regaloZona(prog.obra + 1);
+      t.innerHTML = (rg ? '<span class="obra-regalo"><img src="' + rg.img + '" alt=""><small>' + T('regalo') + '</small></span>' : '') + '<div><small>' + T(s.fiesta ? 'obra_fin' : 'obra_sig') + '</small><b>' + s.t + '</b><span class="barrita"><i style="width:' + Math.min(100, 100 * libres / s.coste) + '%"></i></span>' + (puede ? '' : '<small>' + T('obra_falta', { n: s.coste - libres }) + '</small>') + '</div>' +
+        (puede ? '<button class="btn" id="b-restaurar">' + T(s.fiesta ? 'fiesta_b' : 'restaurar') + '<span class="precio">' + estrellaSVG(true) + s.coste + '</span></button>' : '<button class="btn" id="b-obra-jugar">' + (prox ? T('jugar_nivel', { n: prox.id }) : T('infinito')) + '</button>');
     }
     var on = function (id, f) { var b = $(id); if (b) b.onclick = f; };
     on('b-restaurar', restaurarZona); on('b-chincheta', function () { if (estrellasLibres() >= s.coste) restaurarZona(); else { SON.toque(); toast('<span class="toast-ic">' + estrellaSVG(true) + '</span><span><b>' + s.t + '</b><small>' + T('obra_falta', { n: s.coste - estrellasLibres() }) + '</small></span>'); } });
@@ -2729,16 +2816,20 @@
     $('obra-lienzo').querySelectorAll('.vecino').forEach(function (b) { b.onclick = function () { SON.burbuja(); vibrar(8); if (!reducido) b.querySelector('img').animate([{ transform: 'scale(1.08,.9)' }, { transform: 'translateY(-18%)', offset: 0.4 }, { transform: 'none' }], { duration: 480, easing: 'ease-out' }); frase({ grumble: 'bienvenida', zippy: 'genial', zappy: 'bien_hecho', miga: 'desperto' }[b.getAttribute('data-q')]); }; });
   }
   function restaurarZona() {
-    var s = zonaSiguiente(); if (!s || obrando || estrellasLibres() < s.coste) return;
+    var s = zonaSiguiente(); if (obrando || estrellasLibres() < s.coste) return;
+    if (s.fiesta) { celebrarFiesta(); return; }
+    var regalo = regaloZona(prog.obra + 1);
     obrando = true; if (escActual !== s.esc) { escActual = s.esc; pintarObra(); }
     $('obra-tarjeta').classList.add('ocupada'); enfocarZona(true);
-    prog.obra++; guardar();
+    prog.obra++; darRegalo(regalo); var titulos = subirRango(); guardar();
     var ch = $('b-chincheta'), l = $('obra-lienzo'), z = s.z, e = ESCENAS[s.esc];
-    [0, 260, 520].forEach(function (ms) { setTimeout(function () { SON.abre(); vibrar(22); if (ch && !reducido) ch.animate([{ transform: 'translate(-50%,-50%) rotate(-35deg) scale(1.15)' }, { transform: 'translate(-50%,-50%) rotate(25deg)' }], { duration: 200, easing: 'ease-in' }); }, 350 + ms); });
+    [0, 260, 520].forEach(function (ms) { setTimeout(function () { SON.abre(); vibrar(22); if (ch && !reducido) MAGIA.chispas(ch.getBoundingClientRect().left + 24 - document.querySelector('.escenario').getBoundingClientRect().left, ch.getBoundingClientRect().top + 24 - document.querySelector('.escenario').getBoundingClientRect().top, ['#ffd21f', '#ffffff'], 9, 190, 620), ch.animate([{ transform: 'translate(-50%,-50%) rotate(-35deg) scale(1.15)' }, { transform: 'translate(-50%,-50%) rotate(25deg)' }], { duration: 200, easing: 'ease-in' }); }, 350 + ms); });
     setTimeout(function () {
       if (ch) ch.remove();
       var im = document.createElement('img'); im.className = 'esc-nueva'; im.src = 'assets/escena_' + e.img + '.webp'; im.alt = ''; var mk = mascaraZona(z); im.style.webkitMaskImage = mk; im.style.maskImage = mk; l.insertBefore(im, l.querySelector('.tela'));
       SON.restaura(); vibrar([20, 40, 60]);
+      var lr = l.getBoundingClientRect(), er = document.querySelector('.escenario').getBoundingClientRect(), mx = lr.left - er.left + lr.width * z[0] / 100, my = lr.top - er.top + lr.height * z[1] / 100;
+      MAGIA.rayos(mx, my, '#ffe07a', 300, 1900); MAGIA.aro(mx, my, '#ffffff', 170, 800, 14); MAGIA.aro(mx, my, '#ffd21f', 260, 1100, 10); MAGIA.chispas(mx, my, ['#ffd21f', '#ff9dcb', '#ffffff', '#8fe8ff'], 46, 420, 1600); destelloBorde('#ffd21f');
       for (var i = 0; i < 26 && !reducido; i++) {
         var d = document.createElement('i'); d.className = 'polvo-magico'; d.style.left = z[0] + '%'; d.style.top = z[1] + '%'; if (i % 3 === 0) d.style.background = '#ff9dbb'; l.appendChild(d);
         var a = Math.random() * 6.283, q = 60 + Math.random() * 170;
@@ -2748,15 +2839,26 @@
     setTimeout(function () {
       obrando = false; $('obra-tarjeta').classList.remove('ocupada');
       if ($('pantalla-obra').hidden) return;
-      ganarMonedas(15); toast('<span class="toast-ic">' + IC.hecho + '</span><span><b>' + s.t + '</b><small>+15 ' + T('monedas').toLowerCase() + '</small></span>');
+      revisarLogros();
       var acabada = prog.obra >= e.desde + e.zonas.length;
       pintarObra();
-      if (!acabada) { setTimeout(function () { enfocarZona(true); }, 900); return; }
-      confeti(); SON.victoria(); prog.ayudas.varita++; ganarMonedas(60);
-      abrirModal('<div class="ayuda-grande"><img src="assets/ic_varita.webp" alt=""></div><h2>' + T('obra_escena', { t: e.t[IDIOMA === 'en' ? 1 : 0] }) + '</h2><p class="sub">' + T('obra_regalo', { m: 60 }) + '</p><div class="acciones"><button class="btn" id="b-esc-sig">' + T('siguiente') + '</button></div>', function (m) {
-        m.querySelector('#b-esc-sig').addEventListener('click', function () { SON.toque(); cerrarModal(); if (escActual < ESCENAS.length - 1) escActual++; pintarObra(); enfocarZona(false); });
+      if (acabada) { prog.ayudas.varita++; prog.ayudas.reloj++; guardar(); }
+      confeti(acabada ? 80 : 30); SON.victoria();
+      var tr = titulos.length ? titulos[titulos.length - 1] : 0;
+      abrirModal('<div class="v-rayos" aria-hidden="true"></div><div class="regalo-grande"><img src="' + regalo.img + '" alt=""></div><h2>' + (acabada ? T('obra_escena', { t: e.t[IDIOMA === 'en' ? 1 : 0] }) : T('mejora_hecha', { t: s.t })) + '</h2><p class="sub">' + T('regalo') + ': <b>' + regalo.t + '</b></p>' +
+        (acabada ? '<p class="sub">' + T('obra_regalo') + '</p>' : '') + (tr ? '<div class="v-extra uva">' + IC.trofeo + '<span><b>' + T('sube_rango', { r: nombreRango(tr) }) + '</b><small>' + premioTexto(RANGOS[tr][3]) + '</small></span></div>' : '') +
+        '<div class="acciones"><button class="btn" id="b-esc-sig">' + T('mejora_seguir') + '</button></div>', function (m) {
+        m.querySelector('.ventana').classList.add('mejora');
+        m.querySelector('#b-esc-sig').addEventListener('click', function () { SON.toque(); cerrarModal(); if (acabada && escActual < ESCENAS.length - 1) escActual++; pintarObra(); enfocarZona(!acabada); });
       });
     }, 2700);
+  }
+  function celebrarFiesta() {
+    prog.fiestas = (prog.fiestas || 0) + 1; prog.ayudas.varita++; prog.ayudas.reloj++; guardar();
+    SON.victoria(); confeti(90); destelloBorde('#ffd21f'); vibrar([20, 60, 20, 60, 50]); pintarObra();
+    abrirModal('<div class="v-rayos" aria-hidden="true"></div><div class="regalo-grande"><img src="assets/ic_varita.webp" alt=""><img src="assets/ic_reloj.webp" alt=""></div><h2>' + T('fiesta') + '</h2><p class="sub">' + T('fiesta_d') + '</p><div class="acciones"><button class="btn" id="b-esc-sig">' + T('mejora_seguir') + '</button></div>', function (m) {
+      m.querySelector('.ventana').classList.add('mejora'); m.querySelector('#b-esc-sig').addEventListener('click', function () { SON.toque(); cerrarModal(); });
+    });
   }
   function moverEscena(d) { if (obrando) return; SON.toque(); escActual = Math.max(0, Math.min(ESCENAS.length - 1, escActual + d)); pintarObra(); enfocarZona(false); }
   $('b-obra-ant').addEventListener('click', function () { moverEscena(-1); }); $('b-obra-sig').addEventListener('click', function () { moverEscena(1); });
@@ -2765,7 +2867,7 @@
   window.addEventListener('resize', function () { if (!$('pantalla-obra').hidden) { medirObra(); enfocarZona(false); } });
 
   // ───────────────────────── Misiones del día ─────────────────────────
-  var MISIONES = [['ganar', 3], ['estrellas', 6], ['servir', 6], ['cadena', 3], ['sinpistas', 2], ['puntos', 900], ['ganar', 5], ['servir', 10], ['cadena', 5]], PREMIO_MISION = 20;
+  var MISIONES = [['ganar', 3], ['estrellas', 6], ['servir', 6], ['cadena', 3], ['sinpistas', 2], ['puntos', 2], ['ganar', 5], ['servir', 10], ['cadena', 5]], PREMIO_MISION = 1;
   function misionesAbiertas() { return resuelto(3); }
   function misionesHoy() {
     var h = hoy(); if (prog.mis.fecha === h) return prog.mis;
@@ -2785,7 +2887,7 @@
   }
   function misionesPorCobrar() { if (!misionesAbiertas()) return 0; var m = misionesHoy(), c = m.ids.filter(function (k) { return !m.ok[k] && (m.p[k] || 0) >= MISIONES[k][1]; }).length; return c + (!m.todo && m.ids.every(function (k) { return m.ok[k]; }) ? 1 : 0); }
   function pintarAvisos() {
-    var nm = misionesPorCobrar(), z = zonaSiguiente(), lista = z && estrellasLibres() >= z.coste;
+    var nm = misionesPorCobrar(), z = zonaSiguiente(), lista = estrellasLibres() >= z.coste;
     $('b-misiones').classList.toggle('avisa', nm > 0); $('b-misiones').classList.toggle('bloq', !misionesAbiertas());
     ['b-obra', 'b-mapa-obra'].forEach(function (id) { $(id).classList.toggle('avisa', !!lista); });
   }
@@ -2796,13 +2898,13 @@
       v.querySelector('.ventana').innerHTML = '<button class="btn-redondo cerrar" aria-label="' + T('cerrar') + '">✕</button><h2>' + T('misiones_t') + '</h2><p class="sub">' + T('misiones_d') + '</p><div class="misiones">' +
         m.ids.map(function (k) {
           var q = MISIONES[k], a = m.p[k] || 0, fin = a >= q[1];
-          return '<div class="mision' + (m.ok[k] ? ' cobrada' : fin ? ' lista' : '') + '"><div><b>' + T('mis_' + q[0], { n: q[1] }) + '</b><span class="barrita"><i style="width:' + 100 * a / q[1] + '%"></i></span><small>' + a + '/' + q[1] + '</small></div>' + (m.ok[k] ? IC.hecho : fin ? '<button class="btn peq" data-k="' + k + '">' + T('mis_recoger') + '</button>' : '<span class="mis-premio">' + MONEDA_SVG + PREMIO_MISION + '</span>') + '</div>';
+          return '<div class="mision' + (m.ok[k] ? ' cobrada' : fin ? ' lista' : '') + '"><div><b>' + T('mis_' + q[0], { n: q[1] }) + '</b><span class="barrita"><i style="width:' + 100 * a / q[1] + '%"></i></span><small>' + a + '/' + q[1] + '</small></div>' + (m.ok[k] ? IC.hecho : fin ? '<button class="btn peq" data-k="' + k + '">' + T('mis_recoger') + '</button>' : '<span class="mis-premio">' + estrellaSVG(true) + PREMIO_MISION + '</span>') + '</div>';
         }).join('') +
         '<div class="mision gran' + (m.todo ? ' cobrada' : todas ? ' lista' : '') + '"><img src="assets/ic_varita.webp" alt=""><img src="assets/ic_reloj.webp" alt=""><div><b>' + T('mis_todas') + '</b><small>' + T('mis_premio') + '</small></div>' + (m.todo ? IC.hecho : todas ? '<button class="btn peq" data-k="todo">' + T('mis_recoger') + '</button>' : IC.candado) + '</div></div>';
       v.querySelector('.cerrar').addEventListener('click', function () { SON.toque(); cerrarModal(); });
       v.querySelectorAll('[data-k]').forEach(function (b) { b.addEventListener('click', function () {
         var k = b.getAttribute('data-k'), r = b.getBoundingClientRect();
-        if (k === 'todo') { m.todo = true; prog.ayudas.varita++; prog.ayudas.reloj++; SON.cofre(); confeti(); } else { m.ok[k] = 1; SON.moneda(0.6); ganarMonedas(PREMIO_MISION, { x: r.left + r.width / 2, y: r.top }); }
+        if (k === 'todo') { m.todo = true; prog.ayudas.varita++; prog.ayudas.reloj++; SON.cofre(); confeti(); } else { m.ok[k] = 1; SON.moneda(0.6); ganarEstrellas(PREMIO_MISION, { x: r.left + r.width / 2, y: r.top }); }
         guardar(); pintarAvisos(); dibujar(v);
       }); });
     }
@@ -2941,15 +3043,14 @@
   function infinitoAbierto() { return resuelto(48); }
   function diarioAbierto() { return resuelto(12); }
   // Al ganar en un modo: avanza la serie o marca el reto de hoy
-  function terminarModo(n, puntos) {
+  function terminarModo(n) {
     if (n.modo === 'infinito') {
-      prog.infinito.pts = (prog.infinito.pts || 0) + puntos;
       prog.infinito.mejor = Math.max(prog.infinito.mejor || 0, n.k);
       prog.infinito.nivel = n.k + 1; prog.infinito.actual = null; prog.infinito.actualEn = null;
     } else {
       var d = hoy(), ayer = hoy(new Date(Date.now() - 864e5));
       prog.diario.racha = prog.diario.hecho === ayer ? (prog.diario.racha || 0) + 1 : 1;
-      prog.diario.hecho = d; prog.diario.pts = (prog.diario.pts || 0) + puntos;
+      prog.diario.hecho = d;
     }
   }
   function pintarModos() {
@@ -2991,7 +3092,9 @@
     if (!resuelto(1)) cargarNivel(1); else abrirMapa(); // la primera vez, directo a jugar
   });
   $('b-vitrina').addEventListener('click', function () { SON.toque(); ventanaVitrina(); });
-  document.querySelectorAll('.b-rangos').forEach(function (b) { b.addEventListener('click', function () { SON.toque(); ventanaRangos(); }); });
+  document.querySelectorAll('.b-objetivo').forEach(function (b) { b.addEventListener('click', function () { SON.toque(); ventanaObjetivo(); }); });
+  $('portada-meta').addEventListener('click', function () { audio(); SON.toque(); if (estrellasLibres() >= zonaSiguiente().coste) abrirObra(); else ventanaObjetivo(); });
+  $('t-dominio').addEventListener('click', ventanaEstrellasNivel);
   document.querySelectorAll('.chapa-vidas').forEach(function (b) { b.addEventListener('click', function () { SON.toque(); if (vidas() < maxVidas()) ventanaSinVidas(); else toast('<span class="toast-ic">' + CORAZON_SVG + '</span><span><b>' + T('vidas_llenas') + '</b><small>' + T('vidas_info', { m: minutosRecarga() }) + '</small></span>'); }); });
   // Empezar de cero desde la portada (con confirmación)
   $('b-cero').addEventListener('click', function () {
@@ -3001,7 +3104,7 @@
       m.querySelector('#b-cero-no').addEventListener('click', function () { SON.toque(); cerrarModal(); });
       m.querySelector('#b-cero-si').addEventListener('click', function () {
         var idioma = prog.idioma; prog = BASE(); prog.idioma = idioma; guardar();
-        cerrarModal(); J = null; pintarMonedas(); pintarPortada(); mostrar('pantalla-portada', null, 'portada');
+        cerrarModal(); J = null; pintarEstrellas(); pintarPortada(); mostrar('pantalla-portada', null, 'portada');
         toast('<span class="toast-ic">' + IC.magdalena + '</span><span><b>' + T('cero_hecho') + '</b></span>');
       });
     });
@@ -3046,7 +3149,7 @@
     document.getAnimations().forEach(function (a) { try { if (a.playState === 'paused') a.play(); } catch (e) { /* ya terminada */ } });
     if (actx && actx.state === 'suspended' && !window.__mudo) actx.resume();
     if (J) J.ultimaAccion = Date.now();
-    ponerMusica();
+    ponerMusica(); MAGIA.sigue();
   }
   function silenciar(si) {
     window.__mudo = !!si;
@@ -3055,11 +3158,15 @@
   }
   window.Alquimia = { obra: abrirObra, misiones: ventanaMisiones, pausar: pausar, reanudar: reanudar, silenciar: silenciar, nivel: cargarNivel, mapa: abrirMapa, partida: function () { return J; }, idioma: cambiarIdioma, prog: function () { return prog; },
     accion: function (a) { if (a.t === 'g') { J.valv[a.g] = a.r; actualizarValvula(a.g); } ejecutar(a); } };
-  // Partidas guardadas antes de los puntos: cada nivel ganado recibe una puntuación estimada
-  Object.keys(prog.niveles).forEach(function (id) { var p = prog.niveles[id]; if (p.res && !p.pts) p.pts = 50 + 10 * Number(id) + 40 * (1 + (p.dom ? 1 : 0) + (p.ing ? 1 : 0)); });
+  // Partidas guardadas con monedas y puntos: las monedas se cambian por estrellas y las reformas hechas entregan sus regalos
+  if (prog.eco !== 2) {
+    prog.extra = (prog.extra || 0) + Math.min(40, Math.ceil((prog.monedas || 0) / 25));
+    for (var zi = 1; zi <= prog.obra; zi++) darRegalo(regaloZona(zi));
+    prog.eco = 2; delete prog.monedas; guardar();
+  }
   if (!prog.cont.combos) prog.cont.combos = 0;
   if (!prog.infinito.sal) { prog.infinito.sal = 1 + Math.floor(Math.random() * 2e9); guardar(); } // cada jugador tiene su propia serie infinita
   subirRango();
-  aplicarTextos(); pintarMonedas(); pintarPortada();
+  aplicarTextos(); pintarEstrellas(); pintarPortada();
   mostrar('pantalla-portada', null, 'portada');
 })();

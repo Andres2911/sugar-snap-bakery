@@ -51,7 +51,7 @@
         'If you empty the capsule, it loses weight and the bridge closes again. Think about the order.',
         'Capsules have no mouth: they can only be filled and emptied through pipes.',
         'From now on your moves are counted: check the counter at the top. If they run out before the sweets wake up, you lose the round.',
-        'Every lost round costs one life: check the hearts on the map. And every win gives points: they raise your rank and earn you prizes.'],
+        'Every lost round costs one life: check the hearts on the map. And every level you beat gives stars: use them to restore the bakery.'],
       fin: 'First cross the bridge, then empty the counterweight!',
       ingenio: 'Leave the first jar empty',
       nombres: { T2: 'The Mint Donut', T1: 'The Caramel Donut' }
@@ -69,7 +69,7 @@
     },
     6: {
       titulo: 'The Ancient Oven',
-      ensena: 'A hard chocolate seal blocks the mouth and the chimney. The heat of the caramel poured on top melts it, and none is used up.',
+      ensena: 'A hard chocolate seal blocks the mouth and the chimney. Caramel poured on top melts it and flows in; if there is no room, it dissolves with the chocolate.',
       intro: ['The Ancient Oven. My grandmother baked the Primordial Heart cake right here.'],
       guia: ['The still has a hard chocolate seal: it blocks the mouth and the chimney.',
         "Pour Caramel on top: its heat melts the seal and all the caramel goes in. That's exactly what the Spark is for!",

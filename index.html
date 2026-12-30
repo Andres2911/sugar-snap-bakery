@@ -121,12 +121,6 @@ img { max-width: 100%; }
   font-family: var(--f-display); font-size: 16px; white-space: nowrap; box-shadow: inset 0 -3px 0 rgba(62, 24, 120, .12), 0 3px 0 var(--borde-crema), 0 5px 10px var(--sombra);
 }
 .chapa img { width: 26px; height: 26px; }
-.chapa-monedas { padding: 5px 12px 5px 6px; font-variant-numeric: tabular-nums; }
-.chapa-monedas b { font-weight: 400; font-size: 18px; min-width: 2ch; text-align: right; }
-.moneda-ic { width: 26px; height: 26px; flex: none; display: block; }
-.chapa-monedas.salta { animation: salta .45s cubic-bezier(.3, 1.6, .5, 1); }
-.moneda-vuela { position: absolute; z-index: 45; width: 26px; height: 26px; pointer-events: none; }
-.moneda-vuela .moneda-ic { width: 100%; height: 100%; }
 
 /* Selector de idioma */
 .idioma { display: inline-flex; padding: 3px; gap: 2px; border-radius: 14px; background: var(--crema); box-shadow: inset 0 -3px 0 rgba(62, 24, 120, .12), 0 3px 0 var(--borde-crema), 0 5px 10px var(--sombra); }
@@ -289,8 +283,8 @@ img { max-width: 100%; }
   position: absolute; top: 100%; left: 50%; transform: translateX(-50%); display: flex; gap: .2em; padding: .2em .38em; margin-top: .2em;
   background: var(--crema); border-radius: 10px; box-shadow: 0 2px 4px var(--sombra);
 }
-.marcas i { width: .62em; height: .62em; border-radius: 50%; background: #d8c6ef; display: block; }
-.marcas i.si { background: var(--caramelo); box-shadow: 0 0 0 1px #c47a10 inset; }
+.marcas i { width: .84em; height: .84em; background: #d8c6ef; clip-path: polygon(50% 2%, 63% 35%, 98% 37%, 71% 59%, 80% 94%, 50% 74%, 20% 94%, 29% 59%, 2% 37%, 37% 35%); display: block; }
+.marcas i.si { background: #f59a00; }
 .mapa-pie {
   position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: center; gap: 14px;
   padding: 10px 16px calc(12px + env(safe-area-inset-bottom, 0px)); background: linear-gradient(#f9d9c4, var(--crema)); box-shadow: 0 -4px 10px var(--sombra);
@@ -1054,6 +1048,30 @@ img { max-width: 100%; }
 .objetivo { cursor: pointer; }
 @media (max-height: 700px) { .mostrador .bicho { height: calc(100% - 42px); } }
 @media (orientation: landscape) and (min-aspect-ratio: 5/4) { .escenario { background: #4a1fa8; } }
+/* ── Un solo premio: estrellas ── */
+.chapa-estrellas { border: 0; padding: 5px 12px 5px 6px; color: inherit; cursor: pointer; font-variant-numeric: tabular-nums; }
+.chapa-estrellas svg { width: 27px; height: 27px; flex: none; display: block; } .chapa-estrellas b { font-weight: 400; font-size: 20px; } .chapa-estrellas small, #obra-estrellas small { font-family: inherit; font-size: 14px; color: var(--cacao-suave); }
+.chapa-estrellas.lista { box-shadow: 0 0 0 3px #ffd21f, 0 5px 10px var(--sombra); animation: late-suave 1.1s ease-in-out infinite; } .chapa.salta, .v-obra.salta, .tarjeta.salta { animation: salta .4s cubic-bezier(.3, 1.6, .5, 1); }
+.estrella-vuela, .estela { position: absolute; z-index: 62; pointer-events: none; } .estrella-vuela { width: 44px; height: 44px; } .estrella-vuela svg { width: 100%; height: 100%; display: block; } .estela { width: 16px; height: 16px; border-radius: 50%; background: radial-gradient(#fff, #ffd21f 45%, transparent 70%); z-index: 61; }
+.v-obra { grid-template-columns: 36px minmax(0, 1fr) auto auto; } .v-obra small { display: block; font-size: 11.5px; font-weight: 900; color: #a03560; } .v-obra b { display: block; line-height: 1.15; } .v-obra-regalo { width: 42px; height: 42px; padding: 3px; border-radius: 12px; background: #fff; box-shadow: inset 0 0 0 2px #f4c4d2; } .v-obra-regalo img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.v-ganadas { margin: 8px 0 0; font-family: var(--f-display); font-size: 21px; line-height: 1.1; color: #b9560a; } .v-ganadas.cero { font-size: 16px; color: var(--cacao-suave); } .v-ganadas small { display: block; font-family: var(--f-cuerpo); font-size: 12.5px; font-weight: 900; color: #7b52d9; }
+.portada-meta { width: 100%; max-width: 420px; margin: 0; padding: 0; border: 0; background: none; font: inherit; color: var(--cacao); cursor: pointer; } .portada-meta .v-obra { margin-top: 0; background: #fff6ea; box-shadow: 0 4px 0 #e2b98a, 0 8px 14px var(--sombra); } #pantalla-portada.nueva .portada-meta { display: none; }
+.obj-pasos { display: grid; gap: 9px; margin: 14px 0 4px; } .obj-paso { display: flex; align-items: center; gap: 12px; padding: 9px 13px; border-radius: 17px; background: #fff; box-shadow: 0 3px 0 #dcc6f7; text-align: left; } .obj-paso > span { width: 46px; height: 46px; flex: none; } .obj-paso > span img, .obj-paso > span svg { width: 100%; height: 100%; object-fit: contain; display: block; } .obj-paso > div { flex: 1; min-width: 0; } .obj-paso b { display: block; font-family: var(--f-display); font-weight: 400; font-size: 18px; line-height: 1.12; } .obj-paso small { display: block; font-size: 13px; line-height: 1.25; color: var(--cacao-suave); } .obj-paso.hecho { background: #fff3c4; box-shadow: 0 3px 0 #ead08a; } .obj-paso .ic-ui { font-size: 24px; } .obj-mas { margin-top: 10px; }
+.regalo-grande { position: relative; display: flex; justify-content: center; gap: 6px; margin: 8px 0 4px; } .regalo-grande img { width: 132px; height: 132px; object-fit: contain; animation: regalo-sale .8s cubic-bezier(.3, 1.6, .5, 1) both; } .mejora > *:not(.v-rayos) { position: relative; } .mejora { overflow: hidden; }
+@keyframes regalo-sale { from { transform: scale(0) rotate(-40deg); } }
+.obra-regalo { display: grid; justify-items: center; flex: none; width: 54px; } .obra-regalo img { width: 48px; height: 48px; object-fit: contain; } .obra-tarjeta .obra-regalo small { font-size: 10.5px; }
+#t-dominio { border: 0; font: inherit; color: inherit; cursor: pointer; } #obra-estrellas { border: 0; color: inherit; cursor: pointer; }
+.logro em svg, .dia svg, .mis-premio svg { width: 20px; height: 20px; flex: none; } .nombre.bloq svg { width: 15px; height: 15px; vertical-align: -3px; margin-right: 3px; } .h-varita.sin-varitas img { opacity: .5; } .h-varita.sin-varitas .herr-n { background: #9181b8; }
+.mostrador.sin-energia .energia { display: none; }
+/* ── Inmersión ── */
+#magia { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 55; pointer-events: none; }
+.borde-luz { position: absolute; inset: 0; z-index: 19; pointer-events: none; opacity: 0; box-shadow: inset 0 0 90px 18px currentColor, inset 0 0 26px 4px currentColor; }
+#pantalla-nivel.tension::after { content: ''; position: absolute; inset: 0; z-index: 9; pointer-events: none; box-shadow: inset 0 0 70px 10px rgba(255, 40, 80, .75); animation: tension 1.1s ease-in-out infinite; } @keyframes tension { 0%, 100% { opacity: .25; } 50% { opacity: .85; } }
+#pantalla-nivel.gano #mesa::before { content: ''; position: absolute; left: 50%; top: 50%; width: 170%; aspect-ratio: 1; margin: -85% 0 0 -85%; border-radius: 50%; background: repeating-conic-gradient(rgba(255, 225, 110, .42) 0 10deg, transparent 10deg 20deg); -webkit-mask-image: radial-gradient(#000 10%, transparent 62%); mask-image: radial-gradient(#000 10%, transparent 62%); animation: gira 14s linear infinite, aparece .5s ease-out; pointer-events: none; } @keyframes aparece { from { opacity: 0; } }
+.objetivo.casi .bota { transform-box: fill-box; transform-origin: center; animation: casi .85s ease-in-out infinite; } @keyframes casi { 0%, 100% { transform: scale(1); } 40% { transform: scale(1.07); } }
+.cadena-fx.n3 b { font-size: 29px; } .cadena-fx.n4 b { font-size: 33px; } .cadena-fx.n5 b, .cadena-fx.n6 b { font-size: 38px; } .cadena-fx.n3 { background: linear-gradient(#ffd21f, #ff9d0a); box-shadow: 0 0 0 3px #fff, 0 5px 0 3px #a35a00, 0 12px 20px var(--sombra); } .cadena-fx.n4 { background: linear-gradient(#ff9d3a, #ff4d1f); box-shadow: 0 0 0 3px #fff, 0 5px 0 3px #9c2400, 0 12px 20px var(--sombra); } .cadena-fx.n5, .cadena-fx.n6 { background: linear-gradient(#ff5aa8, #b41fff); box-shadow: 0 0 0 3px #fff, 0 5px 0 3px #6a0a8f, 0 12px 20px var(--sombra); }
+@media (prefers-reduced-motion: reduce) { #magia { display: none; } #pantalla-nivel.tension::after, .objetivo.casi .bota { animation: none; } }
+@media (orientation: landscape) and (max-height: 520px) { .portada-meta { display: none; } #pantalla-mapa .titulo-barra { justify-content: flex-start; } }
 </style>
 
 <div id="app">
@@ -1063,8 +1081,7 @@ img { max-width: 100%; }
     <section id="pantalla-portada" class="pantalla" aria-labelledby="titulo-juego">
       <h1 class="oculto" id="titulo-juego" data-t="juego">Sugar-Snap Bakery</h1>
       <div class="portada-top">
-        <span class="chapa chapa-monedas"></span>
-        <button class="chapa chapa-vidas" type="button"></button><button class="chapa chapa-puntos b-rangos" type="button"></button>
+        <button class="chapa chapa-estrellas b-objetivo" type="button"></button><button class="chapa chapa-vidas" type="button"></button>
         <span class="hueco"></span>
         <div class="idioma idioma-portada" role="group" aria-label="Idioma / Language">
           <button data-idioma="es" lang="es">ES</button><button data-idioma="en" lang="en">EN</button>
@@ -1086,6 +1103,7 @@ img { max-width: 100%; }
       <div class="portada-panel">
         <p class="portada-texto" data-t="portada_texto">Mueve y transforma materia mágica para despertar los dulces dormidos de Auralia.</p>
         <button class="btn" id="b-jugar"><span data-t="jugar">Jugar</span><small id="b-jugar-sub">Nivel 1</small></button>
+        <button class="portada-meta" id="portada-meta" type="button"></button>
         <div class="fila">
           <button class="btn sec peq" id="b-obra"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 11l3 3L7 21a2 2 0 0 1-3-3z" fill="#e3a96f" stroke="#2a0f52" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 6l4-3 8 8-3 4-3-3-1.500 1.500-4-4L11 8z" fill="#ffd34d" stroke="#2a0f52" stroke-width="1.6" stroke-linejoin="round"/></svg><span data-t="pasteleria">Mi pastelería</span></button>
           <button class="btn sec peq" id="b-vitrina"><img src="assets/vitrina/p01.webp" alt=""><span data-t="vitrina">Vitrina</span></button>
@@ -1114,8 +1132,7 @@ img { max-width: 100%; }
         <button class="btn-redondo" id="b-mapa-volver" data-t-aria="volver" aria-label="Volver">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
         </button>
-        <div class="titulo-barra"><button class="chapa chapa-vidas" type="button"></button><button class="chapa chapa-puntos b-rangos" type="button"></button></div>
-        <span class="chapa chapa-monedas"></span>
+        <div class="titulo-barra"><button class="chapa chapa-estrellas b-objetivo" type="button"></button><button class="chapa chapa-vidas" type="button"></button></div>
         <button class="btn-redondo crema b-ajustes" data-t-aria="ajustes" aria-label="Ajustes">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.830-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.820-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
         </button>
@@ -1139,7 +1156,7 @@ img { max-width: 100%; }
       <div class="barra">
         <button class="btn-redondo" id="b-obra-volver" data-t-aria="volver" aria-label="Volver"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
         <div class="obra-titulo" id="obra-titulo" aria-live="polite"></div>
-        <span class="chapa" id="obra-estrellas"></span>
+        <button class="chapa b-objetivo" id="obra-estrellas" type="button"></button>
       </div>
       <div class="obra-flechas"><button class="btn-redondo crema" id="b-obra-ant" data-t-aria="volver" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button class="btn-redondo crema sig" id="b-obra-sig" data-t-aria="siguiente" aria-label="Siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button></div>
       <div class="obra-pie"><div class="obra-tarjeta" id="obra-tarjeta"></div><button class="btn sec btn-icono" id="b-obra-vitrina"><img src="assets/vitrina/p01.webp" alt=""><span data-t="vitrina">Vitrina</span></button></div>
@@ -1159,7 +1176,7 @@ img { max-width: 100%; }
       <div class="indicadores mostrador" id="mostrador">
         <div class="tarjeta" id="t-movs"><b data-t="quedan">Quedan</b><span>0</span></div>
         <div id="objetivos" role="group" data-t-aria="objetivos" aria-label="Objetivos"></div>
-        <div class="tarjeta" id="t-dominio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3.1 6.5 7.1.9-5.2 4.9 1.3 7.1L12 17.7l-6.3 3.5 1.3-7.1L1.8 9.200l7.1-.9Z" fill="#ffcf33" stroke="#b96f0c" stroke-width="1.500" stroke-linejoin="round"/></svg><span>≤2</span></div>
+        <button class="tarjeta" id="t-dominio" type="button" data-t-aria="est_nivel_t"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3.1 6.5 7.1.9-5.2 4.9 1.3 7.1L12 17.7l-6.3 3.5 1.3-7.1L1.8 9.200l7.1-.9Z" fill="#ffcf33" stroke="#b96f0c" stroke-width="1.500" stroke-linejoin="round"/></svg><span>≤2</span></button>
         <div class="energia" id="energia" role="progressbar" aria-valuemin="0" aria-valuemax="100" data-t-aria="energia" aria-label="Energía dulce"><u><i></i></u><img src="assets/ic_reloj.webp" alt=""></div>
       </div>
       <div class="mesa" id="mesa"></div>
@@ -1198,6 +1215,7 @@ img { max-width: 100%; }
     </div>
 
     <div id="modal" hidden></div>
+    <canvas id="magia" aria-hidden="true"></canvas>
   </div>
 </div>
 
