@@ -1108,6 +1108,16 @@ img { max-width: 100%; }
   #objetivos.n3 .ficha.cliente, #objetivos.n4 .ficha.cliente { max-width: none; } #objetivos.n3 .bocadillo, #objetivos.n4 .bocadillo { flex-direction: row; gap: 5px; padding: 3px 8px; border-radius: 13px; } #objetivos.n3 .bocadillo::after, #objetivos.n4 .bocadillo::after { display: none; }
   #objetivos.n3 .cliente .ficha-num, #objetivos.n4 .cliente .ficha-num { font-size: 17px !important; }
 }
+/* ── Estrellas claras: ★★★ = lo que logras en el nivel · ★ número = las que tienes para gastar ── */
+#t-dominio > b { white-space: nowrap; } .mostrador #t-dominio > b { font-size: 9px; letter-spacing: -.02em; } .mostrador #t-dominio.justo > b { font-size: 11px; } #t-dominio > i { gap: 0; } #t-dominio > i span { display: block; line-height: 0; } #t-dominio > i svg { width: 19px; height: 19px; } #t-dominio > i span:nth-child(2) svg { width: 23px; height: 23px; margin: 0 -2px; }
+#t-dominio .ojo svg { animation: late-suave .7s ease-in-out infinite; } #t-dominio.justo > b { color: #a34a00; } #t-dominio .cae svg { animation: estrella-cae .9s ease-out; }
+@keyframes estrella-cae { 0% { transform: scale(1); } 30% { transform: scale(1.7) rotate(-25deg); } 60% { transform: scale(.6) rotate(18deg); } 100% { transform: none; } }
+.v-obra-ic { display: grid; justify-items: center; } .v-obra-ic svg { width: 32px; height: 32px; } .v-obra-ic u { text-decoration: none; font-family: var(--f-display); font-size: 17px; line-height: 1; margin-top: 1px; font-variant-numeric: tabular-nums; }
+.v-obra strong { min-width: 40px; text-align: center; font-size: 20px; line-height: 1.05; } .v-obra strong .ic-ui { font-size: 26px; }
+.v-est > span { position: relative; display: block; line-height: 0; } .v-est em { position: absolute; right: -7px; top: 2px; padding: 3px 8px 4px; border-radius: 12px; font: 400 16px/1 var(--f-display); color: #fff; background: #35a81f; box-shadow: 0 0 0 2px #fff, 0 3px 5px rgba(60, 20, 90, .35); } .v-est u { display: block; text-decoration: none; color: #7b52d9; }
+.victoria .v-escena { margin-bottom: 8px; } .victoria .v-racha { margin-top: 9px; } .v-partes { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 6px 0 0; } .v-partes span { padding: 3px 11px 4px; border-radius: 12px; font-size: 13px; font-weight: 900; background: #fff0bd; box-shadow: 0 2px 0 #e6c878; } .v-partes b { font-family: var(--f-display); font-weight: 400; font-size: 15px; color: #b9560a; }
+.obj-paso.est-ya { background: #fff3c4; box-shadow: 0 3px 0 #ead08a; } .obj-paso.est-no { background: #eee6f5; box-shadow: 0 3px 0 #d5c6e4; } .obj-paso.est-no b { color: var(--cacao-suave); }
+@media (prefers-reduced-motion: reduce) { #t-dominio .ojo svg { animation: none; } }
 </style>
 
 <div id="app">
@@ -1212,7 +1222,7 @@ img { max-width: 100%; }
       <div class="indicadores mostrador" id="mostrador">
         <div class="tarjeta" id="t-movs"><b data-t="quedan">Quedan</b><span>0</span></div>
         <div id="objetivos" role="group" data-t-aria="objetivos" aria-label="Objetivos"></div>
-        <button class="tarjeta" id="t-dominio" type="button" data-t-aria="est_nivel_t"><b data-t="estrella">Estrella</b><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3.1 6.5 7.1.9-5.2 4.9 1.3 7.1L12 17.7l-6.3 3.5 1.3-7.1L1.8 9.200l7.1-.9Z" fill="#ffcf33" stroke="#b96f0c" stroke-width="1.500" stroke-linejoin="round"/></svg><span>2</span></i></button>
+        <button class="tarjeta" id="t-dominio" type="button" data-t-aria="est_nivel_t"><b data-t="estrellas_t">Estrellas</b><i></i></button>
         <div class="energia" id="energia" role="progressbar" aria-valuemin="0" aria-valuemax="100" data-t-aria="energia" aria-label="Energía dulce"><u><i></i></u><b class="en-premio" aria-hidden="true">+2</b></div>
       </div>
       <div class="mesa" id="mesa"></div>

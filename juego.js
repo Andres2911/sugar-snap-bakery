@@ -207,9 +207,10 @@
   // La barra «Próxima mejora»: el mismo dibujo en la portada, en la victoria y en la ventana del objetivo
   function barraMejora(z, libres, clase, id) {
     var lista = libres >= z.coste, rg = regaloZona(prog.obra + 1);
-    return '<div class="v-obra ' + clase + (lista ? ' lista' : '') + '"' + (id ? ' id="' + id + '"' : '') + '><span class="v-obra-ic">' + estrellaSVG(true) + '</span><div><small>' + T(lista ? 'lista_mejora' : 'a_por') + '</small><b>' + z.t + '</b><span class="barrita"><i style="width:0" data-a="' + Math.min(100, 100 * libres / z.coste) + '"></i></span></div><strong>' + Math.min(libres, z.coste) + '/' + z.coste + '</strong>' +
+    return '<div class="v-obra ' + clase + (lista ? ' lista' : '') + '"' + (id ? ' id="' + id + '"' : '') + '><span class="v-obra-ic">' + estrellaSVG(true) + '<u>' + libres + '</u></span><div><small>' + T(lista ? 'lista_mejora' : 'a_por', { n: z.coste }) + '</small><b>' + z.t + '</b><span class="barrita"><i style="width:0" data-a="' + Math.min(100, 100 * libres / z.coste) + '"></i></span></div><strong>' + faltanHTML(libres, z.coste) + '</strong>' +
       (rg && !z.fiesta ? '<span class="v-obra-regalo" title="' + rg.t + '"><img src="' + rg.img + '" alt="' + T('regalo') + ': ' + rg.t + '"></span>' : '') + '</div>';
   }
+  function faltanHTML(tengo, coste) { return tengo >= coste ? IC.hecho : '<small>' + T('faltan') + '</small>' + (coste - tengo); }
   function nEstrellas(n) { return n === 1 ? T('una_estrella') : T('n_estrellas', { n: n }); }
 
   // ───────────────────────── Idioma ─────────────────────────
@@ -528,7 +529,7 @@
   function pintarEstrellas() {
     var z = zonaSiguiente(), n = estrellasLibres();
     document.querySelectorAll('.chapa-estrellas').forEach(function (c) {
-      c.innerHTML = estrellaSVG(true) + '<b>' + n + (n < z.coste ? '<small>/' + z.coste + '</small>' : '') + '</b>'; c.classList.toggle('lista', n >= z.coste);
+      c.innerHTML = estrellaSVG(true) + '<b>' + n + '</b>'; c.classList.toggle('lista', n >= z.coste);
       c.setAttribute('aria-label', T('estrellas_aria', { a: n, b: z.coste, t: z.t }));
     });
     var pm = $('portada-meta'); if (pm) { pm.innerHTML = barraMejora(z, n, 'en-portada'); var i = pm.querySelector('[data-a]'); i.style.width = i.getAttribute('data-a') + '%'; }
@@ -631,7 +632,7 @@
     var listo = cofreListo(), dia = listo ? diaRacha() : prog.cofre.racha;
     var dias = TX.COFRE.map(function (m, i) {
       var cls = i + 1 < dia || (!listo && i + 1 === dia) ? ' hecho' : (i + 1 === dia ? ' hoy' : '');
-      return '<div class="dia' + cls + '"><small>' + (IDIOMA === 'en' ? 'Day ' : 'Día ') + (i + 1) + '</small>' + estrellaSVG(true) + '<b>' + m + '</b>' + (i === 6 ? '<em>' + IC.magdalena + '</em>' : '') + '</div>';
+      return '<div class="dia' + cls + '"><small>' + (IDIOMA === 'en' ? 'Day ' : 'Día ') + (i + 1) + '</small>' + estrellaSVG(true) + '<b>+' + m + '</b>' + (i === 6 ? '<em>' + IC.magdalena + '</em>' : '') + '</div>';
     }).join('');
     abrirModal('<button class="btn-redondo cerrar" aria-label="' + T('cerrar') + '">✕</button><h2>' + T('cofre_titulo') + '</h2>' +
       '<p class="sub">' + T('cofre_explica') + '</p>' +
@@ -773,7 +774,7 @@
       var d = logroDatos(l), hecho = !!prog.logros[l[0]], meta = l[6], prc = meta ? Math.min(meta, progresoLogro(l[0])) : 0;
       return '<div class="logro' + (hecho ? ' hecho' : '') + '"><span class="logro-ic">' + (hecho ? IC.trofeo : IC.candado) + '</span><div><b>' + d.t + '</b><small>' + d.d + '</small>' +
         (meta && !hecho ? '<span class="barrita"><i style="width:' + Math.round(100 * prc / meta) + '%"></i></span><small class="cuenta">' + prc + '/' + meta + '</small>' : '') +
-        '</div><em>' + (hecho ? T('log_hecho') : estrellaSVG(true) + l[5]) + '</em></div>';
+        '</div><em>' + (hecho ? T('log_hecho') : '+' + l[5] + estrellaSVG(true)) + '</em></div>';
     }).join('');
     var n = Object.keys(prog.logros).length;
     abrirModal('<button class="btn-redondo cerrar" aria-label="' + T('cerrar') + '">✕</button><h2>' + T('logros') + '</h2>' +
@@ -1058,11 +1059,37 @@
     aplicarTextos();
   }
   var MOLINILLO_SVG = '<svg viewBox="-12 -12 24 24" aria-hidden="true">' + [0, 90, 180, 270].map(function (r, i) { return '<path d="M0,0 Q1.5,-10 9,-8 Q6,-2 0,0Z" fill="' + (i % 2 ? '#fff6ea' : '#ff2e7e') + '" stroke="#2a0f52" stroke-width="1.4" transform="rotate(' + r + ')"/>'; }).join('') + '<circle r="2.6" fill="#ffd877" stroke="#2a0f52" stroke-width="1.2"/></svg>';
+  // La estrella del reto especial: ¿sigue siendo posible? («vacía» sólo se sabe al terminar)
+  function retoEnPie(final) {
+    var ig = J.n.ingenio || { tipo: 'sinPistas' };
+    if (ig.tipo === 'sinTrasvasar') return J.trasvases === 0;
+    if (ig.tipo === 'vacia') return !final || J.s.v[ig.id].length === 0;
+    if (ig.tipo === 'intacto') return !J.tocados[ig.id];
+    return J.pistas === 0;
+  }
+  // Las 3 estrellas tal como quedarían al ganar ahora: 'ya' (de otra partida), 'si' (en juego) o 'no' (perdida en esta partida)
+  function estrellasEnJuego() {
+    var ya = J.n.modo ? {} : prog.niveles[J.n.id] || {}, tiempo = J.movs < J.limite || (J.movs === J.limite && M.ganado(J.n, J.s));
+    return [ya.res ? 'ya' : 'si', ya.dom ? 'ya' : tiempo ? 'si' : 'no', ya.ing ? 'ya' : retoEnPie() ? 'si' : 'no'];
+  }
+  function pintarEstrellasNivel() {
+    var c = $('t-dominio'), e = estrellasEnJuego(), antes = J.estAntes, quedan = J.limite - J.movs, justo = e[1] === 'si' && J.movs > 0 && quedan <= 2 && quedan > 0;
+    if (J.fin && antes) return;
+    c.querySelector('i').innerHTML = e.map(function (x, i) { return '<span class="' + (x === 'no' ? 'no' : '') + (i === 1 && justo ? ' ojo' : '') + '">' + estrellaSVG(x !== 'no') + '</span>'; }).join('');
+    c.querySelector('b').textContent = justo ? T(quedan === 1 ? 'un_mov' : 'n_movs', { n: quedan }) : T('estrellas_t');
+    c.classList.toggle('justo', justo);
+    c.setAttribute('aria-label', T('est_nivel_t') + ': ' + e.filter(function (x) { return x !== 'no'; }).length + '/3');
+    J.estAntes = e;
+    var caidas = antes ? [1, 2].filter(function (i) { return antes[i] === 'si' && e[i] === 'no'; }) : [];
+    if (!caidas.length) return;
+    if (!reducido) caidas.forEach(function (i) { c.querySelectorAll('i span')[i].classList.add('cae'); });
+    if (!prog.notas.estrella && !J.guia) { prog.notas.estrella = Date.now(); guardar(); avisar(T('est_cae'), 'zippy', 4200); }
+  }
   // Qué hay que hacer para cada una de las 3 estrellas del nivel (se abre al tocar la estrella del marcador)
   function ventanaEstrellasNivel() {
     if (!J || J.guia || J.ocupado || !$('modal').hidden) return; SON.toque();
-    var ya = J.n.modo ? {} : prog.niveles[J.n.id] || {}, fila = function (si, t) { return '<div class="obj-paso' + (si ? ' hecho' : '') + '"><span>' + estrellaSVG(si) + '</span><div><b>' + t + '</b></div>' + (si ? IC.hecho : '') + '</div>'; };
-    abrirModal('<button class="btn-redondo cerrar" aria-label="' + T('cerrar') + '">✕</button><h2>' + T('est_nivel_t') + '</h2><div class="obj-pasos">' + fila(ya.res, T('est_1')) + fila(ya.dom, T('est_2', { n: J.limite })) + fila(ya.ing, TN(J.n).ingenio || T('s_ingenio')) + '</div>' +
+    var e = estrellasEnJuego(), quedan = J.limite - J.movs, fila = function (i, t, d) { return '<div class="obj-paso est-' + e[i] + '"><span>' + estrellaSVG(e[i] !== 'no') + '</span><div><b>' + t + '</b><small>' + (e[i] === 'ya' ? T('est_ya') : e[i] === 'no' ? T('est_no') : d) + '</small></div>' + (e[i] === 'ya' ? IC.hecho : '') + '</div>'; };
+    abrirModal('<button class="btn-redondo cerrar" aria-label="' + T('cerrar') + '">✕</button><h2>' + T('est_nivel_t') + '</h2><div class="obj-pasos">' + fila(0, T('est_1'), T('est_1d')) + fila(1, T('est_2', { n: J.limite }), T(quedan === 1 ? 'est_2d1' : 'est_2d', { n: quedan })) + fila(2, TN(J.n).ingenio || T('s_ingenio'), T('est_3d')) + '</div><p class="sub obj-mas">' + T(J.n.modo ? 'est_pie_modo' : 'est_pie') + '</p>' +
       '<div class="acciones"><button class="btn" id="b-en-ok">' + T('seguir_jugando') + '</button></div>', function (m) { m.querySelector('#b-en-ok').addEventListener('click', function () { SON.toque(); cerrarModal(); }); });
   }
   // El mostrador: un cliente por dulce, con su pedido en el bocadillo. Los vecinos cambian de un nivel a otro
@@ -1888,9 +1915,7 @@
     $('t-movs').classList.toggle('pocos', pocos); $('pantalla-nivel').classList.toggle('tension', pocos && J.movs > 0);
     $('mostrador').classList.toggle('sin-cuenta', !J.max);
     if (!J.fin) animoClientes(pocos && J.movs ? 'nervioso' : null);
-    $('t-dominio').querySelector('span').textContent = J.movs > J.limite ? '–' : J.limite - J.movs;
-    $('t-dominio').classList.toggle('justo', J.movs <= J.limite && J.limite - J.movs <= 2 && J.movs > 0);
-    $('t-dominio').classList.toggle('pasado', J.movs > J.limite);
+    pintarEstrellasNivel();
     pintarObjetivos();
   }
 
@@ -2698,13 +2723,9 @@
   function victoria() {
     var libresAntes = estrellasLibres();
     J.fin = true; callarAviso(); animoClientes('fiesta'); vibrar([20, 60, 20, 60, 50]);
-    var n = J.n, s = J.s, tx = TN(n);
+    var n = J.n, tx = TN(n);
     var dom = J.movs <= J.limite;
-    var ing = false, ig = n.ingenio || { tipo: 'sinPistas' };
-    if (ig.tipo === 'sinPistas') ing = J.pistas === 0;
-    else if (ig.tipo === 'sinTrasvasar') ing = J.trasvases === 0;
-    else if (ig.tipo === 'vacia') ing = s.v[ig.id].length === 0;
-    else if (ig.tipo === 'intacto') ing = !J.tocados[ig.id];
+    var ing = retoEnPie(true);
     var antes = n.modo ? {} : prog.niveles[n.id] || {}, primera = !antes.res;
     var reg = { res: 1, dom: antes.dom || (dom ? 1 : 0), ing: antes.ing || (ing ? 1 : 0), mejor: Math.min(antes.mejor || 999, J.movs) };
     if (!n.modo) prog.niveles[n.id] = reg;
@@ -2734,7 +2755,7 @@
       SON.victoria(); confeti(80); MAGIA.fuegos(7); destelloBorde('#ffd21f'); $('pantalla-nivel').classList.add('gano'); setTimeout(function () { $('pantalla-nivel').classList.remove('gano'); }, 2600);
       J.n.objetivos.forEach(function (o, i) { var g = R.obj[o.id].g; if (!reducido) g.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(-22px) rotate(-7deg) scale(1.080)', offset: 0.35 }, { transform: 'translateY(0) rotate(4deg)', offset: 0.7 }, { transform: 'none' }], { duration: 620, delay: i * 130, iterations: 2, easing: 'ease-in-out' }); });
       setTimeout(function () {
-        if (J === partida) ventanaVictoria(n, dom, ing, primera, dulce, dulceNuevo, logrosNuevos, { antes: libresAntes, vida: vidaGanada, regalo: regaloRacha, cadena: partida.mejorCadena });
+        if (J === partida) ventanaVictoria(n, dom, ing, primera, dulce, dulceNuevo, logrosNuevos, { antes: libresAntes, nivel: nuevas, jefe: primera && n.jefe && !n.modo ? 2 : 0, previas: [antes.res, antes.dom, antes.ing], vida: vidaGanada, regalo: regaloRacha, cadena: partida.mejorCadena });
       }, 1150);
     }, 450);
   }
@@ -2757,7 +2778,14 @@
   function avance(n) { return n.region !== J.n.region ? T('nueva_region', { r: regionNombre(n.region) }) : n.jefe ? T('desafio_t') + ' · ' + TN(n).titulo : esSorpresa(n) ? T('sorpresa_t') : TN(n).titulo; }
   function ventanaVictoria(n, dom, ing, primera, dulce, dulceNuevo, logrosNuevos, pt) {
     var sig = n.modo ? (n.modo === 'infinito' ? { id: 'inf' } : null) : NIVELES.filter(function (x) { return x.id === n.id + 1; })[0], tx = TN(n);
-    var est = function (si, txt, i) { return '<span class="v-est' + (si ? ' si' : '') + (i === 1 ? ' centro' : '') + '" style="animation-delay:' + (0.25 + i * 0.24) + 's">' + estrellaSVG(si) + '<small>' + txt + '</small></span>'; };
+    // Se ve lo mismo que en el mapa: las de otras partidas siguen encendidas y las nuevas llevan su «+1»
+    var logradas = [true, dom, ing], encendidas = logradas.map(function (x, i) { return !!(x || pt.previas[i]); }), faltan = encendidas.filter(function (x) { return !x; }).length, vale = n.modo === 'diario' ? 2 : 1;
+    var est = function (txt, i) {
+      var si = encendidas[i], nueva = si && !pt.previas[i];
+      return '<span class="v-est' + (si ? ' si' : '') + (nueva ? ' nueva' : '') + (i === 1 ? ' centro' : '') + '" style="animation-delay:' + (0.25 + i * 0.24) + 's"><span>' + estrellaSVG(si) + (nueva ? '<em>+' + vale + '</em>' : '') + '</span><small>' + txt + (si && !nueva ? '<u>' + T('v_ya') + '</u>' : '') + '</small></span>';
+    };
+    var deLogros = logrosNuevos.reduce(function (t, l) { return t + l[5]; }, 0);
+    var partes = [[n.modo === 'diario' ? 'v_de_reto' : 'v_de_nivel', pt.nivel], ['v_de_jefe', pt.jefe], ['v_de_logros', deLogros]].filter(function (x) { return x[1]; });
     var pasos = pt.regalo ? 3 : prog.racha % 3, zona = zonaSiguiente(), disp = estrellasLibres(), sumadas = Math.max(0, disp - pt.antes), lista = disp >= zona.coste;
     var destacar = lista && prog.obra < 3; // las primeras mejoras se celebran en grande
     var icAyuda = function (a) { return '<img class="ic-ayuda" src="assets/ic_' + a + '.webp" alt="">'; };
@@ -2770,10 +2798,11 @@
     logrosNuevos.forEach(function (l) { extras.push('<div class="v-extra">' + IC.trofeo + '<span><b>' + logroDatos(l).t + '</b><small>' + nEstrellas(l[5]) + '</small></span></div>'); });
     abrirModal('<div class="v-rayos" aria-hidden="true"></div>' +
       '<div class="v-cinta"><h2>' + T(n.jefe ? 'v_titulo_jefe' : 'v_ventana') + '</h2></div>' +
-      '<div class="v-estrellas">' + est(true, T('v_estrella1'), 0) + est(dom, T('v_estrella2', { n: J.limite }), 1) + est(ing, tx.ingenio || T('s_ingenio'), 2) + '</div>' +
+      '<div class="v-estrellas">' + est(T('v_estrella1'), 0) + est(T('v_estrella2', { n: J.limite }), 1) + est(tx.ingenio || T('s_ingenio'), 2) + '</div>' +
       '<div class="v-escena"><span class="v-bicho"><img src="' + RETRATO[vecino[0]] + '" alt="" style="' + (vecino[1] ? 'filter:hue-rotate(' + vecino[1] + 'deg)' : '') + '">' + (obj ? '<img class="v-plato" src="assets/' + obj.img + '.webp" alt="">' : '') + '</span>' +
       '<div class="v-dicho"><b>' + persNombre(tx.fin.q) + '</b><p>' + tx.fin.t + '</p></div></div>' +
-      '<p class="v-ganadas' + (sumadas ? '' : ' cero') + '">' + (sumadas ? T('v_ganadas', { e: nEstrellas(sumadas) }) : T('v_sin_nuevas')) + (n.modo === 'diario' ? '<small>' + T('v_doble') + '</small>' : n.jefe && primera && !n.modo ? '<small>' + T('v_jefe') + '</small>' : '') + '</p>' +
+      '<p class="v-ganadas' + (sumadas ? '' : ' cero') + '">' + (sumadas ? nEstrellas(sumadas) : faltan ? T(faltan === 1 ? 'v_falta_una' : 'v_faltan_n', { n: faltan }) : T('v_sin_nuevas')) + (n.modo === 'diario' ? '<small>' + T('v_doble') + '</small>' : '') + '</p>' +
+      (partes.length > 1 || (partes.length && !pt.nivel) ? '<div class="v-partes">' + partes.map(function (x) { return '<span>' + T(x[0]) + ' <b>+' + x[1] + '</b></span>'; }).join('') + '</div>' : '') +
       barraMejora(zona, pt.antes, '', 'v-meta') +
       (!primera && !n.modo ? '' : '<div class="v-racha" role="img" aria-label="' + T('racha') + ' ' + pasos + '/3"><span>' + T('racha') + '</span><i class="' + (pasos > 0 ? 'si' : '') + '"></i><i class="' + (pasos > 1 ? 'si' : '') + '"></i><i class="regalo ' + (pasos > 2 ? 'si' : '') + '">' + COFRE_SVG + '</i></div>') +
       extras.slice(0, 2).join('') +
@@ -2782,19 +2811,19 @@
       (lista && !destacar && sig ? '<button class="btn-redondo uva late" id="b-v-obra" aria-label="' + T('v_restaurar', { t: zona.t }) + '">' + IC_MARTILLO + '</button>' : '<button class="btn-redondo crema" id="b-v-repetir" aria-label="' + T('v_repetir') + '">' + IC_REPETIR + '</button>') + '</div>' +
       '<div class="lamina" id="lamina" hidden></div>', function (m) {
       m.querySelector('.ventana').classList.add('victoria');
-      [true, dom, ing].forEach(function (si, i) { if (si) setTimeout(function () { var x = m.querySelectorAll('.v-est')[i]; if (!$('modal').hidden && x) { SON.sello(i); vibrar(14); var q = x.querySelector('svg').getBoundingClientRect(), e = document.querySelector('.escenario').getBoundingClientRect(), px = q.left + q.width / 2 - e.left, py = q.top + q.height / 2 - e.top; MAGIA.aro(px, py, '#ffd21f', q.width * 0.85, 520, 9); MAGIA.chispas(px, py, ['#ffd21f', '#fff6c4', '#ff8fd0'], 16, 250, 950); } }, 420 + i * 240); });
+      encendidas.forEach(function (si, i) { if (si) setTimeout(function () { var x = m.querySelectorAll('.v-est')[i]; if (!$('modal').hidden && x) { SON.sello(i); vibrar(14); var q = x.querySelector('svg').getBoundingClientRect(), e = document.querySelector('.escenario').getBoundingClientRect(), px = q.left + q.width / 2 - e.left, py = q.top + q.height / 2 - e.top; MAGIA.aro(px, py, '#ffd21f', q.width * 0.85, 520, 9); MAGIA.chispas(px, py, ['#ffd21f', '#fff6c4', '#ff8fd0'], 16, 250, 950); } }, 420 + i * 240); });
       if (logrosNuevos.length || pt.regalo) setTimeout(function () { if (!$('modal').hidden) SON.logro(); }, 2500);
       var partida = J;
       setTimeout(function () { bajarMusica(false); if (J === partida && !$('modal').hidden && m.querySelector('.victoria')) decir(tx.fin.id); }, 1500);
       // Las estrellas ganadas vuelan una a una hasta la próxima mejora y llenan su barra
-      var meta = m.querySelector('#v-meta'), num = meta.querySelector('strong'), rel = meta.querySelector('.barrita i'), cuenta = pt.antes;
-      var poner = function (x) { rel.style.width = Math.min(100, 100 * x / zona.coste) + '%'; num.textContent = Math.min(x, zona.coste) + '/' + zona.coste; };
+      var meta = m.querySelector('#v-meta'), num = meta.querySelector('strong'), saldo = meta.querySelector('.v-obra-ic u'), rel = meta.querySelector('.barrita i'), cuenta = pt.antes;
+      var poner = function (x) { rel.style.width = Math.min(100, 100 * x / zona.coste) + '%'; saldo.textContent = x; num.innerHTML = faltanHTML(x, zona.coste); };
       setTimeout(function () { poner(pt.antes); }, 60);
       setTimeout(function () {
         if ($('modal').hidden || !meta.isConnected) return;
-        var origen = [].map.call(m.querySelectorAll('.v-est.si svg'), function (x) { var q = x.getBoundingClientRect(); return { x: q.left + q.width / 2, y: q.top + q.height / 2 }; });
+        var origen = [].map.call(m.querySelectorAll(pt.nivel ? '.v-est.nueva svg' : '.v-ganadas'), function (x) { var q = x.getBoundingClientRect(); return { x: q.left + q.width / 2, y: q.top + q.height / 2 }; });
         var vuelan = Math.min(12, sumadas);
-        estrellasVolando(origen, meta, vuelan, function () { poner(disp); if (lista) { meta.classList.add('lista'); meta.querySelector('small').textContent = T('lista_mejora'); if (sumadas) SON.logro(); } }, function (i) { cuenta = Math.round(pt.antes + sumadas * (i + 1) / vuelan); poner(cuenta); latido(meta); });
+        estrellasVolando(origen, meta, vuelan, function () { poner(disp); if (lista) { meta.classList.add('lista'); meta.querySelector('div small').textContent = T('lista_mejora', { n: zona.coste }); if (sumadas) SON.logro(); } }, function (i) { cuenta = Math.round(pt.antes + sumadas * (i + 1) / vuelan); poner(cuenta); latido(meta); });
         if (!vuelan) poner(disp);
       }, 1250);
       var en = function (id, f) { var b = m.querySelector(id); if (b) b.addEventListener('click', function () { SON.toque(); callarVoz(); f(); }); };
@@ -2875,15 +2904,15 @@
     if (!s.fiesta && s.esc === escActual) h += '<button class="chincheta' + (estrellasLibres() >= s.coste ? ' lista' : '') + '" id="b-chincheta" style="left:' + s.z[0] + '%;top:' + s.z[1] + '%" aria-label="' + s.t + '">' + IC_MARTILLO + '</button>';
     $('obra-lienzo').innerHTML = h; medirObra();
     $('obra-titulo').innerHTML = '<b>' + e.t[IDIOMA === 'en' ? 1 : 0] + '</b><span class="barrita"><i style="width:' + 100 * hechas / e.zonas.length + '%"></i></span><small>' + T('obra_sub', { a: hechas, b: e.zonas.length }) + '</small>';
-    var libres = estrellasLibres(); pintarEstrellas(); $('obra-estrellas').innerHTML = estrellaSVG(true) + '<b>' + libres + (libres < s.coste ? '<small>/' + s.coste + '</small>' : '') + '</b>'; $('obra-estrellas').setAttribute('aria-label', T('estrellas', { n: libres }));
+    var libres = estrellasLibres(); pintarEstrellas(); $('obra-estrellas').innerHTML = estrellaSVG(true) + '<b>' + libres + '</b>'; $('obra-estrellas').setAttribute('aria-label', T('estrellas', { n: libres }));
     $('b-obra-ant').hidden = escActual === 0; $('b-obra-sig').hidden = escActual >= ESCENAS.length - 1;
     var t = $('obra-tarjeta'), prox = siguienteNivel();
     if (escActual > s.esc) t.innerHTML = '<div class="con-candado">' + IC.candado + '<b>' + T('obra_bloq', { t: ESCENAS[escActual - 1].t[IDIOMA === 'en' ? 1 : 0] }) + '</b></div>';
     else {
       var puede = libres >= s.coste;
       var rg = s.fiesta ? null : regaloZona(prog.obra + 1);
-      t.innerHTML = (rg ? '<span class="obra-regalo"><img src="' + rg.img + '" alt=""><small>' + T('regalo') + '</small></span>' : '') + '<div><small>' + T(s.fiesta ? 'obra_fin' : 'obra_sig') + '</small><b>' + s.t + '</b><span class="barrita"><i style="width:' + Math.min(100, 100 * libres / s.coste) + '%"></i></span>' + (puede ? '' : '<small>' + T('obra_falta', { n: s.coste - libres }) + '</small>') + '</div>' +
-        (puede ? '<button class="btn" id="b-restaurar">' + T(s.fiesta ? 'fiesta_b' : 'restaurar') + '<span class="precio">' + estrellaSVG(true) + s.coste + '</span></button>' : '<button class="btn" id="b-obra-jugar">' + (prox ? T('jugar_nivel', { n: prox.id }) : T('infinito')) + '</button>');
+      t.innerHTML = (rg ? '<span class="obra-regalo"><img src="' + rg.img + '" alt=""><small>' + T('regalo') + '</small></span>' : '') + '<div><small>' + (s.fiesta ? T('obra_fin') : T('a_por', { n: s.coste })) + '</small><b>' + s.t + '</b><span class="barrita"><i style="width:' + Math.min(100, 100 * libres / s.coste) + '%"></i></span>' + (puede ? '' : '<small>' + T('obra_falta', { n: s.coste - libres }) + '</small>') + '</div>' +
+        (puede ? '<button class="btn" id="b-restaurar">' + T(s.fiesta ? 'fiesta_b' : 'restaurar') + '<span class="precio">−' + s.coste + estrellaSVG(true) + '</span></button>' : '<button class="btn" id="b-obra-jugar">' + (prox ? T('jugar_nivel', { n: prox.id }) : T('infinito')) + '</button>');
     }
     var on = function (id, f) { var b = $(id); if (b) b.onclick = f; };
     on('b-restaurar', restaurarZona); on('b-chincheta', function () { if (estrellasLibres() >= s.coste) restaurarZona(); else { SON.toque(); toast('<span class="toast-ic">' + estrellaSVG(true) + '</span><span><b>' + s.t + '</b><small>' + T('obra_falta', { n: s.coste - estrellasLibres() }) + '</small></span>'); } });
@@ -2896,7 +2925,10 @@
     var regalo = regaloZona(prog.obra + 1);
     obrando = true; if (escActual !== s.esc) { escActual = s.esc; pintarObra(); }
     $('obra-tarjeta').classList.add('ocupada'); enfocarZona(true);
+    var saldo = $('obra-estrellas'), sr = saldo.getBoundingClientRect();
+    if ($('b-chincheta')) estrellasVolando({ x: sr.left + 20, y: sr.top + sr.height / 2 }, $('b-chincheta'), Math.min(5, s.coste));
     prog.obra++; darRegalo(regalo); var titulos = subirRango(); guardar();
+    saldo.querySelector('b').textContent = estrellasLibres(); latido(saldo);
     var ch = $('b-chincheta'), l = $('obra-lienzo'), z = s.z, e = ESCENAS[s.esc];
     [0, 260, 520].forEach(function (ms) { setTimeout(function () { SON.abre(); vibrar(22); if (ch && !reducido) MAGIA.chispas(ch.getBoundingClientRect().left + 24 - document.querySelector('.escenario').getBoundingClientRect().left, ch.getBoundingClientRect().top + 24 - document.querySelector('.escenario').getBoundingClientRect().top, ['#ffd21f', '#ffffff'], 9, 190, 620), ch.animate([{ transform: 'translate(-50%,-50%) rotate(-35deg) scale(1.15)' }, { transform: 'translate(-50%,-50%) rotate(25deg)' }], { duration: 200, easing: 'ease-in' }); }, 350 + ms); });
     setTimeout(function () {
@@ -2973,7 +3005,7 @@
       v.querySelector('.ventana').innerHTML = '<button class="btn-redondo cerrar" aria-label="' + T('cerrar') + '">✕</button><h2>' + T('misiones_t') + '</h2><p class="sub">' + T('misiones_d') + '</p><div class="misiones">' +
         m.ids.map(function (k) {
           var q = MISIONES[k], a = m.p[k] || 0, fin = a >= q[1];
-          return '<div class="mision' + (m.ok[k] ? ' cobrada' : fin ? ' lista' : '') + '"><div><b>' + T('mis_' + q[0], { n: q[1] }) + '</b><span class="barrita"><i style="width:' + 100 * a / q[1] + '%"></i></span><small>' + a + '/' + q[1] + '</small></div>' + (m.ok[k] ? IC.hecho : fin ? '<button class="btn peq" data-k="' + k + '">' + T('mis_recoger') + '</button>' : '<span class="mis-premio">' + estrellaSVG(true) + PREMIO_MISION + '</span>') + '</div>';
+          return '<div class="mision' + (m.ok[k] ? ' cobrada' : fin ? ' lista' : '') + '"><div><b>' + T('mis_' + q[0], { n: q[1] }) + '</b><span class="barrita"><i style="width:' + 100 * a / q[1] + '%"></i></span><small>' + a + '/' + q[1] + '</small></div>' + (m.ok[k] ? IC.hecho : fin ? '<button class="btn peq" data-k="' + k + '">' + T('mis_recoger') + '</button>' : '<span class="mis-premio">+' + PREMIO_MISION + estrellaSVG(true) + '</span>') + '</div>';
         }).join('') +
         '<div class="mision gran' + (m.todo ? ' cobrada' : todas ? ' lista' : '') + '"><img src="assets/ic_varita.webp" alt=""><img src="assets/ic_reloj.webp" alt=""><div><b>' + T('mis_todas') + '</b><small>' + T('mis_premio') + '</small></div>' + (m.todo ? IC.hecho : todas ? '<button class="btn peq" data-k="todo">' + T('mis_recoger') + '</button>' : IC.candado) + '</div></div>';
       v.querySelector('.cerrar').addEventListener('click', function () { SON.toque(); cerrarModal(); });
