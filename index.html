@@ -192,7 +192,7 @@ img { max-width: 100%; }
   filter: drop-shadow(0 4px 3px rgba(62, 24, 120, .45)); animation: avatar-flota 1.8s ease-in-out infinite; }
 .avatar-mapa.mira-izq { scale: -1 1; }
 .avatar-mapa.andando { animation: none; }
-@keyframes avatar-flota { 50% { margin-top: -5px; } }
+@keyframes avatar-flota { 50% { translate: 0 -5px; } }
 /* Vidas y puntos */
 .chapa-vidas, .chapa-puntos { padding: 5px 11px 5px 7px; gap: 5px; font-variant-numeric: tabular-nums; }
 .chapa-vidas b, .chapa-puntos b { font-weight: 400; font-size: 18px; }
@@ -1118,6 +1118,15 @@ img { max-width: 100%; }
 .victoria .v-escena { margin-bottom: 8px; } .victoria .v-racha { margin-top: 9px; } .v-partes { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 6px 0 0; } .v-partes span { padding: 3px 11px 4px; border-radius: 12px; font-size: 13px; font-weight: 900; background: #fff0bd; box-shadow: 0 2px 0 #e6c878; } .v-partes b { font-family: var(--f-display); font-weight: 400; font-size: 15px; color: #b9560a; }
 .obj-paso.est-ya { background: #fff3c4; box-shadow: 0 3px 0 #ead08a; } .obj-paso.est-no { background: #eee6f5; box-shadow: 0 3px 0 #d5c6e4; } .obj-paso.est-no b { color: var(--cacao-suave); }
 @media (prefers-reduced-motion: reduce) { #t-dominio .ojo svg { animation: none; } }
+/* ── Fluidez ── */
+#magia { display: none; }
+.aire { position: absolute; inset: 0; z-index: 8; overflow: hidden; pointer-events: none; contain: strict; } .aire i { position: absolute; background: center / contain no-repeat; will-change: transform, opacity; }
+/* Teléfonos: sin sombras calculadas sobre lo que se mueve y sin adornos que obliguen a repintar el tablero */
+.ligero .avatar-mapa, .ligero .avatar-mapa img, .ligero .bicho img, .ligero .portada-personajes img, .ligero .vecino img, .ligero .energia img, .ligero .dulce-vuela, .ligero .v-est svg, .ligero .v-plato, .ligero .fragmento img { filter: none; }
+.ligero .capa-tubos, .ligero .capa-objetivos { will-change: transform; }
+.ligero .destello { animation: none; opacity: .6; transform: scale(.8) rotate(20deg); }
+.ligero .llama, .ligero .fuego-resplandor, .ligero .brasa, .ligero .flecha-in { animation-timing-function: steps(5, end); }
+.ligero .chispa-fuego, .ligero .burbuja-vapor { animation-timing-function: steps(14, end); }
 </style>
 
 <div id="app">
