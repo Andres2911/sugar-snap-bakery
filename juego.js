@@ -778,13 +778,17 @@
     abrirModal('<button class="btn-redondo cerrar" aria-label="' + T('cerrar') + '">✕</button><h2>' + T('ajustes') + '</h2>' +
       '<div class="ajustes">' +
       '<div class="ajuste"><span>' + T('aj_idioma') + '</span><div class="idioma"><button data-idioma="es">ES</button><button data-idioma="en">EN</button></div></div>' +
-      interruptor('aj-musica', 'aj_musica', prog.musica) + interruptor('aj-efectos', 'aj_efectos', prog.efectos) + interruptor('aj-voces', 'aj_voces', prog.voces) + (navigator.vibrate ? interruptor('aj-vibra', 'aj_vibra', prog.vibra) : '') +
+      interruptor('aj-musica', 'aj_musica', prog.musica) + interruptor('aj-efectos', 'aj_efectos', prog.efectos) + interruptor('aj-voces', 'aj_voces', prog.voces) + (navigator.vibrate ? interruptor('aj-vibra', 'aj_vibra', prog.vibra) : '') + muestrasMesa() +
       '</div>' +
       '<div class="zona-peligro"><button class="btn sec peq" id="aj-borrar">' + T('aj_borrar') + '</button><div id="aj-confirmar" hidden><p class="sub">' + T('aj_borrar_aviso') + '</p>' +
       '<div class="acciones"><button class="btn sec peq" id="aj-cancelar">' + T('aj_cancelar') + '</button><button class="btn peq peligro" id="aj-si">' + T('aj_borrar_seguro') + '</button></div></div></div>',
     function (m) {
       aplicarTextos();
       m.querySelectorAll('.idioma button').forEach(function (b) { b.addEventListener('click', function () { cambiarIdioma(b.getAttribute('data-idioma')); ventanaAjustes(); }); });
+      m.querySelectorAll('[data-color]').forEach(function (b) { b.addEventListener('click', function () {
+        prog.mesa = b.getAttribute('data-color'); guardar(); aplicarMesa(); SON.toque(); $('aj-color-n').textContent = nombreMesa();
+        m.querySelectorAll('[data-color]').forEach(function (o) { o.setAttribute('aria-pressed', o === b); });
+      }); });
       var alternar = function (id, campo) {
         m.querySelector('#' + id).addEventListener('click', function (e) {
           prog[campo] = !prog[campo]; guardar();
@@ -830,8 +834,8 @@
           '<span class="rareza">' + T('rareza_' + rz) + '</span>' + pie + '</div>';
       }).join('');
       var mesas = TX.MESAS.map(function (x) {
-        var tiene = !!prog.mesas[x[0]], usa = prog.mesa === x[0];
-        return '<div class="mesa-opcion mesa-' + x[0] + (usa ? ' usa' : '') + '"><span class="muestra"></span><b>' + (IDIOMA === 'en' ? x[2] : x[1]) + '</b>' +
+        var tiene = tieneMesa(x), usa = (prog.mesa || 'madera') === x[0];
+        return '<div class="mesa-opcion mesa-' + x[0] + (x[4] ? ' tono-' + x[0] : '') + (usa ? ' usa' : '') + '"><span class="muestra"></span><b>' + (IDIOMA === 'en' ? x[2] : x[1]) + '</b>' +
           (usa ? '<em>' + T('vit_en_uso') + '</em>' : tiene ? '<button class="btn sec peq" data-mesa="' + x[0] + '">' + T('vit_usar') + '</button>' : pieBloq(x[0])) + '</div>';
       }).join('');
       m.querySelector('.ventana').innerHTML = '<button class="btn-redondo cerrar" aria-label="' + T('cerrar') + '">✕</button>' +
@@ -857,7 +861,23 @@
       });
     });
   }
-  function aplicarMesa() { $('pantalla-nivel').setAttribute('data-mesa', prog.mesa || 'madera'); }
+  // Colores del tablero. En automático, cada región estrena uno y a mitad de región cambia a otro.
+  var TONOS = { 1: ['uva', 'laguna'], 2: ['bosque', 'terracota'], 3: ['hielo', 'frambuesa'], 4: ['violeta', 'pistacho'], 5: ['magenta', 'hielo'], 6: ['laguna', 'violeta'], 7: ['frambuesa', 'noche'], 8: ['pistacho', 'magenta'], 9: ['granate', 'uva'], 10: ['terracota', 'bosque'], 11: ['noche', 'violeta'] };
+  function tonoNivel(n) {
+    var par = TONOS[n.region] || TONOS[1]; if (n.modo) return par[(n.k || 0) % 2];
+    var ids = NIVELES.filter(function (x) { return x.region === n.region; }).map(function (x) { return x.id; });
+    return par[ids.indexOf(n.id) >= ids.length / 2 ? 1 : 0];
+  }
+  function tieneMesa(x) { return !!(prog.mesas[x[0]] || x[3] === 0); }
+  function aplicarMesa() {
+    var x = TX.MESAS.filter(function (q) { return q[0] === prog.mesa; })[0] || TX.MESAS[0], p = $('pantalla-nivel');
+    p.setAttribute('data-mesa', x[4] ? 'madera' : x[0]); p.setAttribute('data-tono', x[4] ? x[0] : J ? tonoNivel(J.n) : 'uva');
+  }
+  function muestrasMesa() {
+    return '<div class="ajuste ajuste-color"><span>' + T('aj_tablero') + '<small id="aj-color-n">' + nombreMesa() + '</small></span><div class="colores" role="group" aria-label="' + T('aj_tablero') + '">' + TX.MESAS.filter(tieneMesa).map(function (x) {
+      var usa = (prog.mesa || 'madera') === x[0]; return '<button class="mesa-' + x[0] + (x[4] ? ' tono-' + x[0] : '') + '" data-color="' + x[0] + '" aria-pressed="' + usa + '" aria-label="' + (IDIOMA === 'en' ? x[2] : x[1]) + '"><i class="muestra"></i></button>'; }).join('') + '</div></div>';
+  }
+  function nombreMesa() { var x = TX.MESAS.filter(function (q) { return q[0] === prog.mesa; })[0] || TX.MESAS[0]; return IDIOMA === 'en' ? x[2] : x[1]; }
 
   // ───────────────────────── Portada ─────────────────────────
   function pintarPortada() {
@@ -2913,7 +2933,39 @@
   function darRegalo(g) { if (!g) return; if (g.dulce) prog.vitrina[g.id] = true; else if (g.mesa) prog.mesas[g.id] = true; else prog.ayudas[g.id]++; }
   var escActual = 0, obrando = false;
   function mascaraZona(z) { return 'radial-gradient(' + z[2] + '% ' + z[3] + '% at ' + z[0] + '% ' + z[1] + '%, #000 74%, transparent 100%)'; }
+  function hechasEn(i) { var e = ESCENAS[i]; return Math.max(0, Math.min(e.zonas.length, prog.obra - e.desde)); }
+  // La escena a oscuras y, encima, a todo color sólo lo ya reformado
+  function capasEscena(i) {
+    var e = ESCENAS[i], n = hechasEn(i), todo = n >= e.zonas.length, src = 'assets/escena_' + e.img + '.webp';
+    var mk = todo ? 'none' : n ? e.zonas.slice(0, n).map(mascaraZona).join(',') : 'linear-gradient(transparent,transparent)';
+    return '<img class="esc-gris" src="' + src + '" alt="" draggable="false"' + (todo ? ' hidden' : '') + '><img class="esc-color" src="' + src + '" alt="" draggable="false" style="-webkit-mask-image:' + mk + ';mask-image:' + mk + '">';
+  }
+  // Vista de conjunto: las cuatro escenas a la vez, con lo hecho y lo pendiente. Si sobra sitio, las listas salen abiertas.
+  function abrirPlano() {
+    if (obrando) return;
+    var en = IDIOMA === 'en', total = TODAS_ZONAS.length, hechas = Math.min(prog.obra, total), costo = 0, caja = $('pantalla-obra'), aLaVista = caja.clientWidth >= 680 && caja.clientHeight > caja.clientWidth; SON.toque(); callarAviso();
+    TODAS_ZONAS.forEach(function (q, i) { if (i >= prog.obra) costo += q.z[6]; });
+    var h = '<div class="plano-cab"><div><b>' + T('plano_t') + '</b><span class="barrita"><i style="width:' + 100 * hechas / total + '%"></i></span><small>' + T('obra_sub', { a: hechas, b: total }) + (costo ? ' · ' + T('plano_costo', { n: costo }) + ' ' + estrellaSVG(true) : ' · ' + T('plano_fin')) + '</small></div><button class="btn-redondo crema" id="b-plano-x" aria-label="' + T('cerrar') + '">✕</button></div><div class="plano-lista">';
+    ESCENAS.forEach(function (e, i) {
+      var n = hechasEn(i), falta = e.zonas.length - n, pins = '', filas = '';
+      e.zonas.forEach(function (z, k) {
+        var num = e.desde + k, est = k < n ? 'ok' : num === prog.obra ? 'sig' : 'pte';
+        pins += '<i class="pin ' + est + '" style="left:' + z[0] + '%;top:' + z[1] + '%">' + (est === 'ok' ? '✓' : k + 1) + '</i>';
+        if (est !== 'ok') filas += '<li><button data-ir="' + i + ',' + k + '"' + (est === 'sig' ? ' class="sig"' : '') + '><i class="pin ' + est + '">' + (k + 1) + '</i><span>' + z[en ? 5 : 4] + '</span><em>' + z[6] + estrellaSVG(true) + '</em></button></li>';
+      });
+      var gente = e.vecinos.filter(function (v) { return prog.obra >= v[4]; }).map(function (v) { return '<img class="plano-vecino" src="' + RETRATO[v[0]] + '" alt="" style="left:' + v[1] + '%;top:' + v[2] + '%;height:' + v[3] + '%' + (v[5] ? ';filter:hue-rotate(' + v[5] + 'deg)' : '') + '">'; }).join('');
+      h += '<article class="plano-esc' + (falta ? '' : ' completa') + '"><button class="plano-foto" data-ir="' + i + ',-1" style="aspect-ratio:' + e.asp.toFixed(3) + '" aria-label="' + e.t[en ? 1 : 0] + '. ' + T('obra_sub', { a: n, b: e.zonas.length }) + '">' + capasEscena(i) + gente + pins + '</button>' +
+        (falta ? '<details' + (aLaVista ? ' open' : '') + '><summary><b>' + e.t[en ? 1 : 0] + '</b><small>' + n + '/' + e.zonas.length + '</small><em>' + T('plano_faltan', { n: falta }) + '</em></summary><ul>' + filas + '</ul></details>' : '<p class="plano-ok"><b>' + e.t[en ? 1 : 0] + '</b><em>' + T('plano_hecha') + '</em></p>') + '</article>';
+    });
+    var p = $('obra-plano'); p.innerHTML = h + '</div>'; p.hidden = false; p.scrollTop = 0; $('b-plano-x').focus({ preventScroll: true });
+    $('b-plano-x').onclick = function () { SON.toque(); cerrarPlano(); };
+    p.querySelectorAll('[data-ir]').forEach(function (b) { b.onclick = function () {
+      var q = b.getAttribute('data-ir').split(','), k = +q[1]; SON.toque(); cerrarPlano(); escActual = +q[0]; pintarObra(); enfocarZona(false, k >= 0 ? ESCENAS[escActual].zonas[k] : null);
+    }; });
+  }
+  function cerrarPlano() { $('obra-plano').hidden = true; $('obra-plano').innerHTML = ''; }
   function abrirObra() {
+    cerrarPlano();
     J = null; callarAviso(); obrando = false;
     mostrar('pantalla-obra', 'assets/suave_taller.jpg', 'portada');
     var s = zonaSiguiente(); escActual = s ? s.esc : ESCENAS.length - 1;
@@ -2924,21 +2976,21 @@
     var c = $('obra-scroll'), l = $('obra-lienzo'), a = ESCENAS[escActual].asp, h = Math.max(c.clientHeight * (c.clientWidth > c.clientHeight ? 1.3 : 1), c.clientWidth / a);
     l.style.height = h + 'px'; l.style.width = h * a + 'px'; c.scrollTop = (h - c.clientHeight) / 2;
   }
-  function enfocarZona(suave) {
-    var s = zonaSiguiente(), c = $('obra-scroll'), l = $('obra-lienzo'), z = s && s.esc === escActual ? s.z : [50, 50];
+  function enfocarZona(suave, zona) {
+    var s = zonaSiguiente(), c = $('obra-scroll'), l = $('obra-lienzo'), z = zona || (s && s.esc === escActual ? s.z : [50, 50]);
     c.scrollTo({ left: l.clientWidth * z[0] / 100 - c.clientWidth / 2, top: l.clientHeight * z[1] / 100 - c.clientHeight * 0.46, behavior: suave && !reducido ? 'smooth' : 'auto' });
   }
   var TELA = '<svg viewBox="0 0 60 60" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="1.100" stroke-linecap="round"><path d="M2 2L56 10M2 2L48 32M2 2L32 48M2 2L10 56"/><path d="M20 4.500Q18 10 18.500 13 13 14 13 18 8 17 4.600 20M36 7Q32 16 33 22 24 24 22 32 14 31 7.400 37M50 9Q45 21 45 30 33 33 30 45 19 44 9.500 51"/></g></svg>';
   function pintarObra() {
     var e = ESCENAS[escActual], hechas = Math.max(0, Math.min(e.zonas.length, prog.obra - e.desde)), s = zonaSiguiente(), completa = hechas >= e.zonas.length;
-    var src = 'assets/escena_' + e.img + '.webp', mk = completa ? 'none' : hechas ? e.zonas.slice(0, hechas).map(mascaraZona).join(',') : 'linear-gradient(transparent,transparent)';
-    var h = '<img class="esc-gris" src="' + src + '" alt="" draggable="false"' + (completa ? ' hidden' : '') + '><img class="esc-color" src="' + src + '" alt="" draggable="false" style="-webkit-mask-image:' + mk + ';mask-image:' + mk + '">';
+    var h = capasEscena(escActual);
     e.zonas.forEach(function (z, i) { if (i >= hechas) h += '<span class="tela' + (i % 2 ? ' inv' : '') + '" style="left:' + z[0] + '%;top:' + z[1] + '%">' + TELA + '</span>'; });
     e.vecinos.forEach(function (v) { if (prog.obra >= v[4]) h += '<button class="vecino" data-q="' + v[0] + '" style="left:' + v[1] + '%;top:' + v[2] + '%;height:' + v[3] + '%" aria-label="' + persNombre(v[0]) + '"><img src="' + RETRATO[v[0]] + '" alt="" style="' + (v[5] ? 'filter:hue-rotate(' + v[5] + 'deg)' : '') + '"></button>'; });
     if (!s.fiesta && s.esc === escActual) h += '<button class="chincheta' + (estrellasLibres() >= s.coste ? ' lista' : '') + '" id="b-chincheta" style="left:' + s.z[0] + '%;top:' + s.z[1] + '%" aria-label="' + s.t + '">' + IC_MARTILLO + '</button>';
     $('obra-lienzo').innerHTML = h; medirObra();
     $('obra-titulo').innerHTML = '<b>' + e.t[IDIOMA === 'en' ? 1 : 0] + '</b><span class="barrita"><i style="width:' + 100 * hechas / e.zonas.length + '%"></i></span><small>' + T('obra_sub', { a: hechas, b: e.zonas.length }) + '</small>';
     var libres = estrellasLibres(); pintarEstrellas(); $('obra-estrellas').innerHTML = estrellaSVG(true) + '<b>' + libres + '</b>'; $('obra-estrellas').setAttribute('aria-label', T('estrellas', { n: libres }));
+    $('b-plano').querySelector('small').textContent = Math.min(prog.obra, TODAS_ZONAS.length) + '/' + TODAS_ZONAS.length;
     $('b-obra-ant').hidden = escActual === 0; $('b-obra-sig').hidden = escActual >= ESCENAS.length - 1;
     var t = $('obra-tarjeta'), prox = siguienteNivel();
     if (escActual > s.esc) t.innerHTML = '<div class="con-candado">' + IC.candado + '<b>' + T('obra_bloq', { t: ESCENAS[escActual - 1].t[IDIOMA === 'en' ? 1 : 0] }) + '</b></div>';
@@ -3003,6 +3055,8 @@
   }
   function moverEscena(d) { if (obrando) return; SON.toque(); escActual = Math.max(0, Math.min(ESCENAS.length - 1, escActual + d)); pintarObra(); enfocarZona(false); }
   $('b-obra-ant').addEventListener('click', function () { moverEscena(-1); }); $('b-obra-sig').addEventListener('click', function () { moverEscena(1); });
+  $('b-plano').addEventListener('click', abrirPlano); $('obra-titulo').addEventListener('click', abrirPlano);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('obra-plano').hidden) cerrarPlano(); });
   $('b-obra-volver').addEventListener('click', function () { if (!obrando) { SON.toque(); abrirMapa(); } });
   $('b-obra-vitrina').addEventListener('click', function () { SON.toque(); ventanaVitrina(); });
   window.addEventListener('resize', function () { if (!$('pantalla-obra').hidden) { medirObra(); enfocarZona(false); } });
@@ -3297,7 +3351,7 @@
     if (si) { callarVoz(); if (musica.el) { musica.el.pause(); musica.el = null; musica.pista = null; } }
     else ponerMusica();
   }
-  window.Alquimia = { obra: abrirObra, misiones: ventanaMisiones, pausar: pausar, reanudar: reanudar, silenciar: silenciar, nivel: cargarNivel, mapa: abrirMapa, partida: function () { return J; }, idioma: cambiarIdioma, prog: function () { return prog; },
+  window.Alquimia = { obra: abrirObra, plano: abrirPlano, misiones: ventanaMisiones, pausar: pausar, reanudar: reanudar, silenciar: silenciar, nivel: cargarNivel, mapa: abrirMapa, partida: function () { return J; }, idioma: cambiarIdioma, prog: function () { return prog; },
     accion: function (a) { if (a.t === 'g') { J.valv[a.g] = a.r; actualizarValvula(a.g); } ejecutar(a); } };
   // Partidas guardadas con monedas y puntos: las monedas se cambian por estrellas y las reformas hechas entregan sus regalos
   if (prog.eco !== 2) {

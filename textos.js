@@ -21,6 +21,7 @@
       varita_t: 'Varita de Grumble', varita_d: 'Grumble hace por ti los 3 próximos movimientos, y siempre son los mejores.', varita_usa: '¡Allá va! Mira y aprende.', varita_no: 'No te quedan varitas. Consigue más con las misiones del día, el cofre y las mejoras de la pastelería.',
       sigue_t: '¡Casi lo tienes!', sigue_d: 'Con {n} movimientos más se puede terminar. ¿Sigues desde donde estás?', sigue_b: '+{n} movimientos', sigue_gratis: 'Gratis · te quedan {n}', sigue_hecho: '¡{n} movimientos más!', rendirse: 'Empezar de nuevo',
       sin_coste: 'Esta partida no cuesta vidas: prueba sin miedo.',
+      plano_t: 'Toda la reforma', plano_b: 'Ver todo', plano_costo: 'faltan {n}', plano_fin: '¡Todo reformado!', plano_faltan: 'Pendientes: {n}', plano_hecha: 'Terminada', aj_tablero: 'Color del tablero',
       pasteleria: 'Mi pastelería', obra_sub: 'Mejoras {a}/{b}', obra_sig: 'Siguiente mejora', restaurar: 'Reformar', obra_falta: 'Te faltan {n} para esta mejora', obra_jugar: 'Conseguir estrellas', obra_fin: '¡Todo el reino vuelve a brillar!', obra_fin_d: 'Has restaurado cada rincón de Auralia.',
       obra_hola: 'Esta es la pastelería de mi familia. Lleva cien años a oscuras… Cada estrella que ganes le devuelve la luz. ¡Empieza por el cartel!', obra_escena: '¡{t}, como nueva!', obra_regalo: 'Escena completa: te llevas una Varita y un Reloj de regalo.', obra_bloq: 'Se abre al terminar «{t}»',
       obra_lista: '¡Ya puedes reformar!', estrellas: 'Estrellas para reformar: {n}',
@@ -156,6 +157,7 @@
       varita_t: "Grumble's Wand", varita_d: 'Grumble makes your next 3 moves for you, and they are always the best ones.', varita_usa: 'Here goes! Watch and learn.', varita_no: 'You have no wands left. Get more from the daily missions, the chest and the bakery upgrades.',
       sigue_t: 'So close!', sigue_d: 'It can be finished with {n} more moves. Carry on from here?', sigue_b: '+{n} moves', sigue_gratis: 'Free · {n} left', sigue_hecho: '{n} more moves!', rendirse: 'Start again',
       sin_coste: 'This round costs no lives: try freely.',
+      plano_t: 'The whole makeover', plano_b: 'See all', plano_costo: '{n} to go', plano_fin: 'All restored!', plano_faltan: 'To do: {n}', plano_hecha: 'Finished', aj_tablero: 'Board colour',
       pasteleria: 'My bakery', obra_sub: 'Upgrades {a}/{b}', obra_sig: 'Next upgrade', restaurar: 'Restore', obra_falta: '{n} more for this upgrade', obra_jugar: 'Earn stars', obra_fin: 'The whole kingdom shines again!', obra_fin_d: 'You have restored every corner of Auralia.',
       obra_hola: 'This is my family\'s bakery. It has been dark for a hundred years… Every star you earn brings back its light. Start with the sign!', obra_escena: '{t}, good as new!', obra_regalo: 'Scene complete: you get a free Wand and a free Clock.', obra_bloq: 'Opens when you finish “{t}”',
       obra_lista: 'Ready to restore!', estrellas: 'Stars to restore with: {n}',
@@ -416,10 +418,14 @@
 
   // Mesas del obrador (aspecto del tablero)
   var MESAS = [
-    ['madera', 'Noche de caramelo', 'Candy night', 0],
+    ['madera', 'Automático: cambia con los niveles', 'Automatic: changes as you play', 0],
     ['menta', 'Baldosas de menta', 'Mint tiles', 80],
     ['chocolate', 'Chocolate negro', 'Dark chocolate', 120],
-    ['galaxia', 'Noche galáctica', 'Galactic night', 200]
+    ['galaxia', 'Noche galáctica', 'Galactic night', 200],
+    ['laguna', 'Laguna turquesa', 'Turquoise lagoon', 0, 1],
+    ['frambuesa', 'Frambuesa', 'Raspberry', 0, 1],
+    ['pistacho', 'Pistacho', 'Pistachio', 0, 1],
+    ['terracota', 'Caramelo tostado', 'Toasted caramel', 0, 1]
   ];
 
   // Logros: [id, título ES, descripción ES, título EN, descripción EN, estrellas, meta numérica (o 0)]

@@ -955,14 +955,18 @@ img { max-width: 100%; }
 .lazo small { color: #fff; font-weight: 800; }
 .btn-redondo.crema { color: #6a22d6; }
 
-/* Tablero: vidrio nocturno con marco de caramelo; cada región tiene su color */
-#pantalla-nivel { --t1: #7a3bf0; --t2: #4517a8; --t3: #260a6b; --m1: #ff5fa8; --m2: #e0186f; --m3: #8f0a4b; }
-#pantalla-nivel[data-region="2"], #pantalla-nivel[data-region="8"] { --t1: #1c8f7a; --t2: #0d5a63; --t3: #0a2f4a; --m1: #a4ec3b; --m2: #4fbb1b; --m3: #22700c; }
-#pantalla-nivel[data-region="3"], #pantalla-nivel[data-region="6"] { --t1: #2f7bf0; --t2: #1b3fb5; --t3: #121c74; --m1: #5fe6ff; --m2: #14a8ec; --m3: #0a5a9c; }
-#pantalla-nivel[data-region="4"], #pantalla-nivel[data-region="10"] { --t1: #9a3be8; --t2: #5a189f; --t3: #2c0a5e; --m1: #ffd84a; --m2: #ff9d0a; --m3: #a84a00; }
-#pantalla-nivel[data-region="5"], #pantalla-nivel[data-region="7"] { --t1: #c02f9b; --t2: #7a1789; --t3: #3b0a63; --m1: #ffb14a; --m2: #ff6a1a; --m3: #a33300; }
-#pantalla-nivel[data-region="9"] { --t1: #a82a5c; --t2: #64164f; --t3: #2f0a3a; --m1: #ffc23a; --m2: #ff5a1a; --m3: #982000; }
-#pantalla-nivel[data-region="11"] { --t1: #3a3fd6; --t2: #201f8c; --t3: #0f0d4d; --m1: #ffe36b; --m2: #f0b012; --m3: #8a5a00; }
+/* Tablero: vidrio nocturno con marco de caramelo; once colores (ver TONOS en juego.js) */
+[data-tono="uva"], .tono-uva { --t1: #7a3bf0; --t2: #4517a8; --t3: #260a6b; --m1: #ff5fa8; --m2: #e0186f; --m3: #8f0a4b; }
+[data-tono="bosque"], .tono-bosque { --t1: #1c8f7a; --t2: #0d5a63; --t3: #0a2f4a; --m1: #a4ec3b; --m2: #4fbb1b; --m3: #22700c; }
+[data-tono="hielo"], .tono-hielo { --t1: #2f7bf0; --t2: #1b3fb5; --t3: #121c74; --m1: #5fe6ff; --m2: #14a8ec; --m3: #0a5a9c; }
+[data-tono="violeta"], .tono-violeta { --t1: #9a3be8; --t2: #5a189f; --t3: #2c0a5e; --m1: #ffd84a; --m2: #ff9d0a; --m3: #a84a00; }
+[data-tono="magenta"], .tono-magenta { --t1: #c02f9b; --t2: #7a1789; --t3: #3b0a63; --m1: #ffb14a; --m2: #ff6a1a; --m3: #a33300; }
+[data-tono="granate"], .tono-granate { --t1: #a82a5c; --t2: #64164f; --t3: #2f0a3a; --m1: #ffc23a; --m2: #ff5a1a; --m3: #982000; }
+[data-tono="noche"], .tono-noche { --t1: #3a3fd6; --t2: #201f8c; --t3: #0f0d4d; --m1: #ffe36b; --m2: #f0b012; --m3: #8a5a00; }
+[data-tono="laguna"], .tono-laguna { --t1: #12a3b8; --t2: #0a6382; --t3: #082f52; --m1: #ffa3b8; --m2: #ff5c84; --m3: #a01c48; }
+[data-tono="frambuesa"], .tono-frambuesa { --t1: #d8407a; --t2: #931c58; --t3: #480b3c; --m1: #8ff3de; --m2: #22c3a6; --m3: #0a6858; }
+[data-tono="pistacho"], .tono-pistacho { --t1: #5fa338; --t2: #2c6b34; --t3: #12383a; --m1: #e0b0ff; --m2: #a95cf0; --m3: #5a1f9c; }
+[data-tono="terracota"], .tono-terracota { --t1: #c9603c; --t2: #85342f; --t3: #40142f; --m1: #8fe4ff; --m2: #2aa9ea; --m3: #125a94; }
 .mesa { background:
     radial-gradient(70% 38% at 50% 0%, rgba(255, 255, 255, .3), transparent),
     radial-gradient(circle at 50% 50%, rgba(255, 255, 255, .07) 0 5px, transparent 6px) 0 0 / 34px 34px, radial-gradient(circle at 50% 50%, rgba(255, 255, 255, .05) 0 3px, transparent 4px) 17px 17px / 34px 34px,
@@ -1127,6 +1131,27 @@ img { max-width: 100%; }
 .ligero .destello { animation: none; opacity: .6; transform: scale(.8) rotate(20deg); }
 .ligero .llama, .ligero .fuego-resplandor, .ligero .brasa, .ligero .flecha-in { animation-timing-function: steps(5, end); }
 .ligero .chispa-fuego, .ligero .burbuja-vapor { animation-timing-function: steps(14, end); }
+/* ── Color del tablero en Ajustes ── */
+[class*="tono-"] .muestra { background: radial-gradient(circle, rgba(255, 255, 255, .13) 0 3px, transparent 4px) 0 0 / 16px 16px, radial-gradient(120% 90% at 50% 0%, var(--t1), var(--t2) 60%, var(--t3)); box-shadow: inset 0 0 0 3px var(--m2); }
+.mesa-madera .muestra { background: conic-gradient(#d8407a, #c9603c, #5fa338, #12a3b8, #2f7bf0, #7a3bf0, #d8407a); }
+.ajuste-color { flex-wrap: wrap; gap: 10px; } .ajuste-color > span small { display: block; font-size: 12px; font-weight: 800; color: var(--cacao-suave); } .colores { display: flex; flex-wrap: wrap; gap: 9px; width: 100%; }
+.colores button { width: 44px; height: 44px; padding: 0; border-radius: 50%; } .colores .muestra { display: block; width: 100%; height: 100%; border-radius: 50%; } .colores button[aria-pressed="true"] { box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--verde); }
+/* ── Plano general de la reforma ── */
+.obra-ver { position: absolute; z-index: 3; left: 14px; top: calc(92px + env(safe-area-inset-top, 0px)); display: flex; align-items: center; gap: 7px; min-height: 44px; padding: 6px 16px 8px; border-radius: 22px; background: #6a22d6; color: #fff; font-family: var(--f-display); font-weight: 400; font-size: 17px; -webkit-text-stroke: 0; text-shadow: none; box-shadow: inset 0 2px 0 rgba(255, 255, 255, .35), 0 0 0 3px #fff, 0 5px 0 3px #3a1470, 0 10px 18px rgba(0, 0, 0, .4); } .obra-ver svg { width: 20px; height: 20px; } .obra-ver small { font-family: var(--f-cuerpo); font-weight: 900; font-size: 13px; opacity: .9; }
+.obra-ver:active { transform: translateY(3px); } @media (max-width: 360px) { .obra-ver small { display: none; } } #obra-titulo { cursor: pointer; }
+.obra-plano { position: absolute; inset: 0; z-index: 12; overflow-y: auto; overscroll-behavior: contain; background: linear-gradient(#4b1fa8, #2a0f62); }
+.plano-cab { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 12px; padding: calc(10px + env(safe-area-inset-top, 0px)) 14px 12px; background: #4b1fa8; color: #fff; box-shadow: 0 5px 14px rgba(20, 0, 70, .45); } .plano-cab > div { flex: 1; min-width: 0; } .plano-cab b { display: block; font-family: var(--f-display); font-weight: 400; font-size: 22px; line-height: 1.1; } .plano-cab .barrita { display: block; height: 11px; margin: 5px 0 4px; } .plano-cab small { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; font-size: 13px; font-weight: 900; } .plano-cab small svg { width: 16px; height: 16px; }
+.plano-lista { display: grid; gap: 14px; align-items: start; padding: 14px 14px calc(20px + env(safe-area-inset-bottom, 0px)); max-width: 1500px; margin-inline: auto; }
+.plano-esc { border-radius: 20px; overflow: hidden; background: #fff; box-shadow: 0 0 0 3px #ffd21f, 0 7px 0 2px #1c0848; } .plano-esc.completa { box-shadow: 0 0 0 3px #6fd43a, 0 7px 0 2px #1c0848; }
+.plano-foto { position: relative; display: block; width: 100%; padding: 0; overflow: hidden; background: #2b2147; border-radius: 0; } .plano-foto > .esc-gris, .plano-foto > .esc-color { position: absolute; inset: 0; width: 100%; height: 100%; } .plano-vecino { position: absolute; transform: translate(-50%, -100%); width: auto; max-width: none; }
+.pin { display: grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: 50%; font: 900 13px/1 var(--f-cuerpo); font-style: normal; color: #fff; background: #57468a; box-shadow: 0 0 0 2px #fff, 0 2px 5px rgba(0, 0, 0, .5); } .plano-foto .pin { position: absolute; transform: translate(-50%, -50%); } .pin.ok { width: 18px; height: 18px; font-size: 11px; background: #4aa51f; } .pin.sig { background: #e0186f; } .plano-foto .pin.sig { width: 32px; height: 32px; font-size: 16px; box-shadow: 0 0 0 3px #fff, 0 0 0 6px #ffd21f; }
+.plano-esc summary, .plano-ok { display: flex; align-items: center; gap: 9px; margin: 0; padding: 10px 14px 11px; min-height: 44px; box-sizing: border-box; cursor: pointer; list-style: none; color: #3a1470; } .plano-esc summary::-webkit-details-marker { display: none; } .plano-esc summary::after { content: ''; width: 9px; height: 9px; border: solid #6a22d6; border-width: 0 3px 3px 0; transform: rotate(45deg) translate(-2px, -2px); } .plano-esc details[open] summary::after { transform: rotate(225deg) translate(-3px, -3px); }
+.plano-esc summary b, .plano-ok b { flex: 1; min-width: 0; font-family: var(--f-display); font-weight: 400; font-size: 18px; line-height: 1.1; } .plano-esc summary small { font-size: 13px; font-weight: 900; } .plano-esc summary em, .plano-ok em { font-style: normal; font-weight: 900; font-size: 12.5px; padding: 3px 10px 4px; border-radius: 12px; background: #ece2ff; white-space: nowrap; } .plano-ok { cursor: default; } .plano-ok em { background: #dff5cd; color: #2f7410; }
+.plano-esc ul { list-style: none; margin: 0; padding: 0 10px 12px; display: grid; gap: 6px; } .plano-esc li button { display: flex; width: 100%; align-items: center; gap: 10px; min-height: 44px; padding: 5px 11px 5px 10px; border-radius: 13px; background: #f5efff; color: #3a1470; text-align: left; font-size: 14.5px; font-weight: 800; } .plano-esc li button.sig { background: #fff0bd; } .plano-esc li span { flex: 1; min-width: 0; line-height: 1.15; } .plano-esc li em { display: flex; align-items: center; gap: 3px; font-style: normal; font-weight: 900; } .plano-esc li svg { width: 18px; height: 18px; }
+@media (orientation: landscape) { .plano-lista { max-width: max(640px, calc((100dvh - 230px) * 1.8)); } }
+
+@media (min-width: 680px) { .plano-lista { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (orientation: landscape) and (max-height: 500px) { .obra-ver { top: 78px; min-height: 40px; font-size: 15px; } .plano-cab b { font-size: 18px; } .plano-cab { padding-block: 6px 8px; } }
 </style>
 
 <div id="app">
@@ -1213,8 +1238,10 @@ img { max-width: 100%; }
         <div class="obra-titulo" id="obra-titulo" aria-live="polite"></div>
         <button class="chapa b-objetivo" id="obra-estrellas" type="button"></button>
       </div>
+      <button class="obra-ver" id="b-plano" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span data-t="plano_b">Ver todo</span><small></small></button>
       <div class="obra-flechas"><button class="btn-redondo crema" id="b-obra-ant" data-t-aria="volver" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button class="btn-redondo crema sig" id="b-obra-sig" data-t-aria="siguiente" aria-label="Siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button></div>
       <div class="obra-pie"><div class="obra-tarjeta" id="obra-tarjeta"></div><button class="btn sec btn-icono" id="b-obra-vitrina"><img src="assets/vitrina/p01.webp" alt=""><span data-t="vitrina">Vitrina</span></button></div>
+      <div class="obra-plano" id="obra-plano" role="dialog" aria-label="Toda la reforma" hidden></div>
     </section>
 
     <!-- NIVEL -->
